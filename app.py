@@ -102,12 +102,12 @@ init_db()
 
 
 AVAILABLE_MODELS = [
-    {"id": "gemini-3.5-flash-lite", "label": "⚡ Nhanh", "desc": "Phản hồi siêu tốc, tiết kiệm hạn mức"},
-    {"id": "gemini-3.5-flash", "label": "⚖ Cân bằng", "desc": "Cân bằng giữa tốc độ và độ sâu"},
-    {"id": "gemini-3.8-flash", "label": "🧠 Thông minh", "desc": "Suy luận sâu, phân tích phức tạp tốt nhất"},
+    {"id": "gemini-3.5-flash-lite", "label": "Nhanh", "desc": "Phản hồi siêu tốc, tiết kiệm hạn mức"},
+    {"id": "gemini-3.5-flash", "label": "Cân bằng", "desc": "Cân bằng giữa tốc độ và độ sâu"},
+    {"id": "gemini-3.8-flash", "label": "Thông minh", "desc": "Suy luận sâu, phân tích phức tạp tốt nhất"},
 ]
 if not any(m["id"] == MODEL for m in AVAILABLE_MODELS):
-    AVAILABLE_MODELS.insert(0, {"id": MODEL, "label": f"★ {MODEL}", "desc": "Model mặc định trong .env"})
+    AVAILABLE_MODELS.insert(0, {"id": MODEL, "label": MODEL, "desc": "Model mặc định trong .env"})
 
 ALLOWED_MODEL_IDS = {m["id"] for m in AVAILABLE_MODELS}
 

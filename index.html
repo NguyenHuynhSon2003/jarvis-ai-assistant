@@ -24,6 +24,9 @@
       --accent-hover: #007d00;
       --accent-text: #006400;
       --accent-soft: rgba(0, 100, 0, 0.12);
+      --accent-border: rgba(0, 100, 0, 0.28);
+      --accent-glow: rgba(0, 100, 0, 0.32);
+      --scroll-thumb: rgba(0, 100, 0, 0.24);
       --purple: #008000;
       --purple-soft: rgba(0, 128, 0, 0.12);
       --user-bg: linear-gradient(135deg, #006400, #007f00);
@@ -44,15 +47,18 @@
       --bg-elevated: #041807;
       --bg-sidebar: #021104;
       --bg-subtle: #07250c;
-      --text: #e9f7ec;
+      --text: #f3f4f6;
       --text-secondary: #85ad8c;
       --border: #0d3314;
       --accent: #006400;
       --accent-hover: #007d00;
       --accent-text: #4ade80;
       --accent-soft: rgba(0, 100, 0, 0.38);
-      --purple: #34d399;
-      --purple-soft: rgba(52, 211, 153, 0.16);
+      --accent-border: rgba(74, 222, 128, 0.32);
+      --accent-glow: rgba(0, 128, 0, 0.42);
+      --scroll-thumb: rgba(74, 222, 128, 0.24);
+      --purple: #4ade80;
+      --purple-soft: rgba(0, 100, 0, 0.38);
       --user-bg: linear-gradient(135deg, #006400, #008200);
       --user-text: #ffffff;
       --code-bg: #010802;
@@ -118,7 +124,7 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 2px 10px rgba(0, 100, 0, 0.38);
+      box-shadow: 0 2px 10px var(--accent-glow);
       transition: opacity 0.15s, transform 0.1s;
     }
 
@@ -185,7 +191,7 @@
     .session-item:hover { background: var(--bg-subtle); }
     .session-item.active {
       background: var(--accent-soft);
-      border-color: rgba(74, 222, 128, 0.32);
+      border-color: var(--accent-border);
     }
 
     .session-info {
@@ -304,7 +310,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 0 14px rgba(0, 128, 0, 0.45);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
 
     .brand-sub {
@@ -364,8 +370,184 @@
       justify-content: center;
     }
 
-    /* Chat Area */
+    /* Chat Area & Living Background */
+    .main-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .main-bg-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.22;
+      background: var(--accent);
+      will-change: transform;
+    }
+
+    .bg-orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -60px;
+      animation: orbDriftA 16s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -80px;
+      right: 40px;
+      background: var(--accent-text);
+      opacity: 0.14;
+      animation: orbDriftB 19s ease-in-out infinite alternate;
+    }
+
+    .bg-starfield {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bg-spark {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--accent-text);
+      opacity: 0;
+      animation: sparkTwinkle 5s ease-in-out infinite;
+    }
+
+    .bg-spark.white {
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .bg-spark.accent {
+      background: var(--accent-text);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .bg-spark.star4 {
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--accent-text);
+      font-size: 11px;
+      line-height: 1;
+      text-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    /* Zero-Gravity Floating Cartoon Astronaut */
+    .astro-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .astro-mascot {
+      position: absolute;
+      top: 12%;
+      left: 8%;
+      width: 108px;
+      height: 126px;
+      opacity: 0.48;
+      filter: drop-shadow(0 10px 22px var(--accent-glow));
+      will-change: transform;
+      animation: astroDrift 42s ease-in-out infinite;
+      transition: opacity 0.3s ease;
+    }
+
+    body.jarvis-busy .astro-mascot {
+      opacity: 0.68;
+    }
+
+    .astro-arm-l {
+      transform-box: fill-box;
+      transform-origin: 85% 25%;
+      animation: astroSwayL 5.2s ease-in-out infinite;
+    }
+
+    .astro-arm-r {
+      transform-box: fill-box;
+      transform-origin: 15% 25%;
+      animation: astroSwayR 4.6s ease-in-out infinite;
+    }
+
+    .astro-leg-l {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: astroKickL 6s ease-in-out infinite;
+    }
+
+    .astro-leg-r {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: astroKickR 6s ease-in-out infinite;
+    }
+
+    .astro-led {
+      animation: antennaGlow 2.2s ease-in-out infinite;
+    }
+
+    body.jarvis-busy .astro-led {
+      animation-duration: 0.55s;
+    }
+
+    @keyframes orbDriftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(55px, 38px) scale(1.12); }
+    }
+    @keyframes orbDriftB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-48px, -32px) scale(1.15); }
+    }
+    @keyframes sparkTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+      45% { opacity: 0.55; transform: scale(1.25) translateY(-10px); }
+      75% { opacity: 0.15; transform: scale(0.9) translateY(-18px); }
+    }
+    @keyframes astroDrift {
+      0%   { transform: translate(0vw, 0vh) rotate(-10deg); }
+      22%  { transform: translate(58vw, 6vh) rotate(12deg); }
+      48%  { transform: translate(66vw, 48vh) rotate(-8deg); }
+      74%  { transform: translate(12vw, 54vh) rotate(15deg); }
+      100% { transform: translate(0vw, 0vh) rotate(-10deg); }
+    }
+    @keyframes astroSwayL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(14deg); }
+    }
+    @keyframes astroSwayR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes astroKickL {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes astroKickR {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes antennaGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
     main {
+      position: relative;
+      z-index: 1;
       flex: 1;
       overflow-y: auto;
       scroll-behavior: smooth;
@@ -404,7 +586,7 @@
       color: #fff;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 24px rgba(0, 128, 0, 0.45);
+      box-shadow: 0 0 24px var(--accent-glow);
     }
 
     .welcome-badge {
@@ -436,39 +618,97 @@
     }
 
     .suggestions {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
       gap: 10px;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
     .suggestion-chip {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-elevated);
       color: var(--text);
       font-size: 13.5px;
-      line-height: 1.45;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+      transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
       box-shadow: var(--shadow-sm);
     }
 
-    .suggestion-chip:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .suggestion-chip:hover,
+    .suggestion-chip:focus-visible {
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+      outline: 0;
     }
 
-    .suggestion-chip span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--accent-text);
-      margin-bottom: 4px;
+    .suggestion-chip .chip-ico {
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .suggestion-chip:hover .chip-ico {
+      transform: scale(1.18);
+    }
+
+    .suggestion-preview {
+      max-width: 600px;
+      height: 82px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+
+    .suggestion-preview.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .suggestion-preview-desc {
+      font-size: 13.5px;
       font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .suggestion-preview-sample {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 680px) {
+      .suggestions { flex-wrap: wrap; }
     }
 
     /* Message Rows */
@@ -572,7 +812,7 @@
       place-items: center;
       flex-shrink: 0;
       margin-top: 2px;
-      border: 1px solid rgba(74, 222, 128, 0.28);
+      border: 1px solid var(--accent-border);
     }
 
     .bubble {
@@ -588,7 +828,7 @@
       color: var(--user-text);
       padding: 11px 16px;
       border-bottom-right-radius: 4px;
-      box-shadow: 0 2px 10px rgba(0, 100, 0, 0.35);
+      box-shadow: 0 2px 10px var(--accent-glow);
       white-space: pre-wrap;
     }
 
@@ -1127,17 +1367,17 @@
       max-height: 160px;
       overflow-y: hidden;
       scrollbar-width: thin;
-      scrollbar-color: rgba(74, 222, 128, 0.22) transparent;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
 
     textarea::-webkit-scrollbar { width: 5px; }
     textarea::-webkit-scrollbar-track { background: transparent; }
     textarea::-webkit-scrollbar-thumb {
-      background: rgba(74, 222, 128, 0.22);
+      background: var(--scroll-thumb);
       border-radius: 99px;
     }
     textarea::-webkit-scrollbar-thumb:hover {
-      background: rgba(74, 222, 128, 0.42);
+      background: var(--accent-border);
     }
     textarea::-webkit-scrollbar-button { display: none; }
 
@@ -1415,20 +1655,144 @@
     .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
 
     /* Model Selector & Settings Modal */
-    .model-select {
+    .model-picker {
+      position: relative;
+    }
+
+    .model-trigger {
       height: 36px;
-      padding: 0 10px;
+      min-width: 136px;
+      padding: 0 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
-      outline: 0;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .model-select:hover, .model-select:focus { border-color: var(--accent-text); }
+
+    .model-trigger:hover,
+    .model-picker.open .model-trigger {
+      border-color: var(--accent-text);
+      background: var(--bg-subtle);
+    }
+
+    .model-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .model-trigger-left svg {
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .model-chevron {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .model-picker.open .model-chevron {
+      transform: rotate(180deg);
+    }
+
+    .model-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 264px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 40;
+    }
+
+    .model-picker.open .model-menu {
+      display: flex;
+      animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .model-option {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .model-option:hover {
+      background: var(--bg-subtle);
+    }
+
+    .model-option.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .model-opt-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .model-option.active .model-opt-ico {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .model-opt-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .model-opt-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .model-opt-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .model-opt-check {
+      color: var(--accent-text);
+      flex-shrink: 0;
+      opacity: 0;
+    }
+
+    .model-option.active .model-opt-check { opacity: 1; }
 
     .modal-backdrop {
       position: fixed;
@@ -1681,8 +2045,133 @@
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatCore {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes corePulse {
+      0%, 100% { box-shadow: 0 0 14px var(--accent-soft), 0 0 0 0 var(--accent-soft); }
+      50% { box-shadow: 0 0 24px var(--accent-soft), 0 0 0 7px transparent; }
+    }
+    @keyframes statusRadar {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* J.A.R.V.I.S Micro-Animations */
+    .brand-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .brand-icon svg {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand:hover .brand-icon {
+      transform: scale(1.06);
+      box-shadow: 0 0 20px var(--accent-soft);
+    }
+    .brand:hover .brand-icon svg {
+      transform: rotate(90deg);
+    }
+
+    .status-dot {
+      animation: statusRadar 2.2s ease-out infinite;
+    }
+
+    .welcome-core {
+      animation: floatCore 3.6s ease-in-out infinite, corePulse 2.8s ease-in-out infinite;
+    }
+    .welcome-core svg {
+      animation: spin 18s linear infinite;
+    }
+
+    .suggestion-chip {
+      opacity: 0;
+      animation: slideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .suggestion-chip:nth-child(1) { animation-delay: 0.04s; }
+    .suggestion-chip:nth-child(2) { animation-delay: 0.1s; }
+    .suggestion-chip:nth-child(3) { animation-delay: 0.16s; }
+    .suggestion-chip:nth-child(4) { animation-delay: 0.22s; }
+
+    .new-chat-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .new-chat-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.55s ease;
+    }
+    .new-chat-btn:hover::after { transform: translateX(100%); }
+    .new-chat-btn svg { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .new-chat-btn:hover svg { transform: rotate(90deg); }
+
+    #settings-btn svg { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    #settings-btn:hover svg { transform: rotate(65deg); }
+
+    #reload-btn svg { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    #reload-btn:hover:not(.restarting) svg { transform: rotate(135deg); }
+
+    .composer-icon-btn svg,
+    .mode-toggle svg,
+    .send-btn svg {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .composer-icon-btn:hover { transform: translateY(-1px); }
+    .composer-icon-btn:hover svg { transform: scale(1.12); }
+    .mode-toggle:hover svg { transform: scale(1.1); }
+    .send-btn:hover:not(:disabled):not(.stop) svg { transform: translate(2px, -2px) scale(1.06); }
+
+    .session-item {
+      position: relative;
+      transition: background 0.15s, border-color 0.15s, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .session-item:hover { transform: translateX(3px); }
+    .session-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--accent-text);
+    }
+
+    .msg-row {
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .msg-row.bot:has(.loading-wrap) .avatar svg {
+      animation: spin 3s linear infinite;
+    }
+
+    .followup-btn {
+      transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.15s ease;
+    }
+    .followup-btn:hover { transform: translateY(-1px); }
+
+    .modal-backdrop.open .modal-card,
+    .lightbox.open .lightbox-inner {
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     @media (max-width: 768px) {
@@ -1705,6 +2194,7 @@
       .sources-grid { grid-template-columns: 1fr; }
       .images-grid { grid-template-columns: repeat(2, 1fr); }
       .user-actions { opacity: 1; }
+      .astro-mascot { width: 74px; height: 86px; opacity: 0.32; }
     }
   </style>
 </head>
@@ -1760,7 +2250,18 @@
             </svg>
             <span class="btn-label">Cài App</span>
           </button>
-          <select id="model-select" class="model-select" title="Chọn model Gemini" aria-label="Chọn model Gemini"></select>
+          <div id="model-picker" class="model-picker">
+            <button id="model-trigger" class="model-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" title="Chọn model Gemini">
+              <span class="model-trigger-left">
+                <span id="model-trigger-icon" aria-hidden="true"></span>
+                <span id="model-trigger-label">Nhanh</span>
+              </span>
+              <svg class="model-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="model-menu" class="model-menu" role="listbox"></div>
+          </div>
           <button id="reload-btn" class="icon-btn square" type="button" title="Khởi động lại server & tải lại bản mới" aria-label="Khởi động lại server & tải lại bản mới">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
@@ -1776,9 +2277,72 @@
         </div>
       </header>
 
-      <main id="main">
-        <div id="chat" class="chat-container"></div>
-      </main>
+      <div class="main-stage">
+        <div class="main-bg-fx" aria-hidden="true">
+          <div class="bg-orb bg-orb-1"></div>
+          <div class="bg-orb bg-orb-2"></div>
+          <div id="bg-starfield" class="bg-starfield"></div>
+
+          <!-- Floating Zero-Gravity Cartoon Astronaut -->
+          <div class="astro-orbit">
+            <svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Life-support backpack -->
+              <rect x="33" y="64" width="64" height="44" rx="12" fill="var(--bg-subtle)" stroke="var(--accent-text)" stroke-width="2.5"/>
+              <!-- Antenna on backpack -->
+              <line x1="90" y1="64" x2="96" y2="45" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="astro-led" cx="97" cy="43" r="4" fill="var(--accent-text)"/>
+              <!-- Left floating leg -->
+              <g class="astro-leg-l">
+                <rect x="44" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
+                <rect x="41" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+              </g>
+              <!-- Right floating leg -->
+              <g class="astro-leg-r">
+                <rect x="70" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
+                <rect x="68" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+              </g>
+              <!-- Left floating arm -->
+              <g class="astro-arm-l">
+                <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="21" cy="95" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+              </g>
+              <!-- Right waving arm -->
+              <g class="astro-arm-r">
+                <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
+                <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="108" cy="43" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+              </g>
+              <!-- Spacesuit torso -->
+              <rect x="39" y="64" width="52" height="44" rx="16" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
+              <!-- Belt -->
+              <rect x="40" y="94" width="50" height="7" rx="3.5" fill="var(--accent)"/>
+              <!-- Chest control pack -->
+              <rect x="51" y="73" width="28" height="15" rx="5" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2"/>
+              <circle class="astro-led" cx="59" cy="80.5" r="2.8" fill="var(--accent-text)"/>
+              <rect x="65" y="78" width="9" height="5" rx="2" fill="var(--accent)"/>
+              <!-- Space Helmet -->
+              <circle cx="65" cy="40" r="27" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
+              <!-- Helmet ear joints -->
+              <rect x="34" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
+              <rect x="90" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
+              <!-- Dark glossy visor -->
+              <rect x="44" y="24" width="42" height="30" rx="14" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2.2"/>
+              <!-- Visor reflection shine -->
+              <path d="M51 31 Q58 27 66 29" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="72" cy="31" r="1.8" fill="#ffffff" fill-opacity="0.6"/>
+              <!-- Subtle smiling eyes inside visor -->
+              <circle cx="57" cy="41" r="2.6" fill="var(--accent-text)"/>
+              <circle cx="73" cy="41" r="2.6" fill="var(--accent-text)"/>
+              <path d="M61 46 Q65 49 69 46" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+        </div>
+
+        <main id="main">
+          <div id="chat" class="chat-container"></div>
+        </main>
+      </div>
 
       <footer>
         <div class="composer-wrap">
@@ -1969,7 +2533,11 @@
   const attachBar = document.getElementById("attach-bar");
   const micBtn = document.getElementById("mic-btn");
   const dropOverlay = document.getElementById("drop-overlay");
-  const modelSelect = document.getElementById("model-select");
+  const modelPicker = document.getElementById("model-picker");
+  const modelTrigger = document.getElementById("model-trigger");
+  const modelTriggerIcon = document.getElementById("model-trigger-icon");
+  const modelTriggerLabel = document.getElementById("model-trigger-label");
+  const modelMenu = document.getElementById("model-menu");
   const reloadBtn = document.getElementById("reload-btn");
   const settingsBtn = document.getElementById("settings-btn");
   const settingsModal = document.getElementById("settings-modal");
@@ -2047,7 +2615,13 @@
     const accentHover = mixHex(accent, "#ffffff", 0.14);
     const accentGrad2 = mixHex(accent, "#ffffff", 0.16);
     const accentText = isDark ? mixHex(accent, "#ffffff", 0.55) : mixHex(accent, "#000000", 0.08);
+    const atRgb = hexToRgb(accentText);
     const accentSoft = `rgba(${acRgb.r}, ${acRgb.g}, ${acRgb.b}, ${isDark ? 0.34 : 0.12})`;
+    const accentBorder = `rgba(${atRgb.r}, ${atRgb.g}, ${atRgb.b}, ${isDark ? 0.34 : 0.28})`;
+    const accentGlow = `rgba(${acRgb.r}, ${acRgb.g}, ${acRgb.b}, ${isDark ? 0.44 : 0.26})`;
+    const scrollThumb = `rgba(${atRgb.r}, ${atRgb.g}, ${atRgb.b}, 0.26)`;
+    const textMain = isDark ? "#f3f4f6" : "#111827";
+    const textSecondary = isDark ? mixHex("#9ca3af", accentText, 0.22) : mixHex("#525c68", accent, 0.2);
 
     let bgSidebar, bgElevated, bgSubtle, border, codeBg;
     if (isDark) {
@@ -2064,6 +2638,8 @@
       codeBg = mixHex(bg, "#000000", 0.045);
     }
 
+    root.style.setProperty("--text", textMain);
+    root.style.setProperty("--text-secondary", textSecondary);
     root.style.setProperty("--bg", bg);
     root.style.setProperty("--bg-sidebar", bgSidebar);
     root.style.setProperty("--bg-elevated", bgElevated);
@@ -2074,6 +2650,11 @@
     root.style.setProperty("--accent-hover", accentHover);
     root.style.setProperty("--accent-text", accentText);
     root.style.setProperty("--accent-soft", accentSoft);
+    root.style.setProperty("--accent-border", accentBorder);
+    root.style.setProperty("--accent-glow", accentGlow);
+    root.style.setProperty("--scroll-thumb", scrollThumb);
+    root.style.setProperty("--purple", accentText);
+    root.style.setProperty("--purple-soft", accentSoft);
     root.style.setProperty("--user-bg", `linear-gradient(135deg, ${accent}, ${accentGrad2})`);
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -2189,50 +2770,109 @@
     applyAppearance(draftAppearance.theme, draftAppearance.accent_color, draftAppearance.bg_color);
   });
 
+  const MODEL_ICONS = {
+    fast: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+    balanced: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="2" y1="14" x2="6" y2="14"></line><line x1="10" y1="8" x2="14" y2="8"></line><line x1="18" y1="16" x2="22" y2="16"></line></svg>`,
+    smart: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>`,
+    check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+  };
+
+  function getModelIcon(modelId) {
+    const id = (modelId || "").toLowerCase();
+    if (id.includes("lite")) return MODEL_ICONS.fast;
+    if (id.includes("3.8") || id.includes("pro")) return MODEL_ICONS.smart;
+    return MODEL_ICONS.balanced;
+  }
+
+  function cleanModelLabel(label) {
+    return String(label || "").replace(/^[^\p{L}\p{N}]+/u, "").trim() || label;
+  }
+
+  let availableModels = [];
+
+  function renderModelPicker() {
+    modelMenu.innerHTML = "";
+    const active = availableModels.find(m => m.id === selectedModel) || availableModels[0];
+    if (active) {
+      modelTriggerIcon.innerHTML = getModelIcon(active.id);
+      modelTriggerLabel.textContent = cleanModelLabel(active.label);
+    }
+    availableModels.forEach(m => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "model-option" + (m.id === selectedModel ? " active" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String(m.id === selectedModel));
+      btn.innerHTML = `
+        <span class="model-opt-ico">${getModelIcon(m.id)}</span>
+        <span class="model-opt-text">
+          <div class="model-opt-label">${escapeHtml(cleanModelLabel(m.label))}</div>
+          <div class="model-opt-desc">${escapeHtml(m.desc || m.id)}</div>
+        </span>
+        <span class="model-opt-check">${MODEL_ICONS.check}</span>
+      `;
+      btn.addEventListener("click", async () => {
+        selectedModel = m.id;
+        modelPicker.classList.remove("open");
+        modelTrigger.setAttribute("aria-expanded", "false");
+        renderModelPicker();
+        try {
+          await fetch("/api/settings", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: selectedModel }),
+          });
+        } catch (_) {}
+      });
+      modelMenu.appendChild(btn);
+    });
+  }
+
+  modelTrigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const opening = !modelPicker.classList.contains("open");
+    modelPicker.classList.toggle("open", opening);
+    modelTrigger.setAttribute("aria-expanded", String(opening));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!modelPicker.contains(e.target)) {
+      modelPicker.classList.remove("open");
+      modelTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      modelPicker.classList.remove("open");
+      modelTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
   async function loadSettings() {
     try {
       const res = await fetch("/api/settings");
       if (!res.ok) return;
       const data = await res.json();
       const s = data.settings || {};
-      const models = data.available_models || [];
-
-      modelSelect.innerHTML = "";
-      models.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m.id;
-        opt.textContent = m.label;
-        opt.title = m.desc || m.id;
-        modelSelect.appendChild(opt);
-      });
-      selectedModel = s.model || (models[0]?.id || "");
-      modelSelect.value = selectedModel;
+      availableModels = data.available_models || [];
+      selectedModel = s.model || (availableModels[0]?.id || "");
+      renderModelPicker();
 
       setTitleInput.value = s.user_title || "";
       setStyleSelect.value = s.style || "jarvis";
       setMemoryInput.value = s.custom_instructions || "";
 
       savedAppearance = {
-        theme: s.theme || "dark",
-        accent_color: s.accent_color || "#006400",
-        bg_color: s.bg_color || (s.theme === "light" ? "#eef6ef" : "#010c03"),
+        theme: s.theme || savedAppearance.theme || "dark",
+        accent_color: s.accent_color || savedAppearance.accent_color || "#006400",
+        bg_color: s.bg_color || savedAppearance.bg_color || ((s.theme || savedAppearance.theme) === "light" ? "#eef6ef" : "#010c03"),
       };
       draftAppearance = { ...savedAppearance };
       syncAppearanceInputs(savedAppearance);
       applyAppearance(savedAppearance.theme, savedAppearance.accent_color, savedAppearance.bg_color, true);
     } catch (_) {}
   }
-
-  modelSelect.addEventListener("change", async () => {
-    selectedModel = modelSelect.value;
-    try {
-      await fetch("/api/settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ model: selectedModel }),
-      });
-    } catch (_) {}
-  });
 
   function openSettingsModal() {
     settingsStatus.textContent = "";
@@ -2306,10 +2946,30 @@
   });
 
   const SUGGESTIONS = [
-    { tag: "Tìm kiếm web", text: "Tóm tắt các tin công nghệ và AI nổi bật nhất hôm nay" },
-    { tag: "Tìm ảnh trên mạng", text: "Tìm hình ảnh đẹp về Vịnh Hạ Long và giới thiệu ngắn gọn" },
-    { tag: "Tạo ảnh AI", text: "Vẽ một thành phố tương lai ban đêm phong cách cyberpunk ánh sáng neon xanh" },
-    { tag: "Lập trình", text: "Viết hàm Python bất đồng bộ gọi nhiều API song song có xử lý timeout" }
+    {
+      icon: "🔍",
+      tag: "Tìm kiếm web",
+      desc: "Tra cứu thông tin mới nhất trên Internet và tổng hợp kèm nguồn trích dẫn [1], [2]...",
+      text: "Tóm tắt các tin công nghệ và AI nổi bật nhất hôm nay"
+    },
+    {
+      icon: "🖼️",
+      tag: "Tìm ảnh trên mạng",
+      desc: "Tìm bộ sưu tập hình ảnh thực tế liên quan trực tiếp trên web, bấm phóng to Lightbox.",
+      text: "Tìm hình ảnh đẹp về Vịnh Hạ Long và giới thiệu ngắn gọn"
+    },
+    {
+      icon: "🎨",
+      tag: "Tạo ảnh AI",
+      desc: "Tự viết prompt chuyên sâu và sáng tạo hình ảnh minh họa bằng AI kèm nút tải xuống.",
+      text: "Vẽ một thành phố tương lai ban đêm phong cách cyberpunk ánh sáng neon xanh"
+    },
+    {
+      icon: "💻",
+      tag: "Lập trình",
+      desc: "Hỗ trợ viết code, giải thích thuật toán, sửa lỗi và tối ưu trực tiếp (không cần tìm web).",
+      text: "Viết hàm Python bất đồng bộ gọi nhiều API song song có xử lý timeout"
+    }
   ];
 
   // --- Icons ---
@@ -2704,15 +3364,36 @@
       <h1>Xin chào, tôi là J.A.R.V.I.S</h1>
       <p>Tôi có thể tìm kiếm thông tin &amp; hình ảnh thực tế trên web, tạo hình ảnh bằng AI, phân tích video YouTube qua link, và tự động lưu toàn bộ lịch sử trò chuyện.</p>
       <div class="suggestions"></div>
+      <div class="suggestion-preview" id="suggestion-preview" aria-live="polite">
+        <div class="suggestion-preview-desc"></div>
+        <div class="suggestion-preview-sample"></div>
+      </div>
     `;
     const grid = wrap.querySelector(".suggestions");
+    const preview = wrap.querySelector("#suggestion-preview");
+    const previewDesc = preview.querySelector(".suggestion-preview-desc");
+    const previewSample = preview.querySelector(".suggestion-preview-sample");
+
+    const showPreview = (item) => {
+      previewDesc.textContent = `${item.icon} ${item.desc}`;
+      previewSample.textContent = `Bấm để thử: “${item.text}”`;
+      preview.classList.add("visible");
+    };
+    const hidePreview = () => preview.classList.remove("visible");
+
     SUGGESTIONS.forEach(item => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "suggestion-chip";
-      btn.innerHTML = `<span>${escapeHtml(item.tag)}</span>${escapeHtml(item.text)}`;
+      btn.innerHTML = `<span class="chip-ico">${item.icon}</span><span>${escapeHtml(item.tag)}</span>`;
+      btn.addEventListener("mouseenter", () => showPreview(item));
+      btn.addEventListener("focus", () => showPreview(item));
       btn.addEventListener("click", () => submitQuestion(item.text));
       grid.appendChild(btn);
+    });
+    grid.addEventListener("mouseleave", hidePreview);
+    grid.addEventListener("focusout", (e) => {
+      if (!grid.contains(e.relatedTarget)) hidePreview();
     });
     chat.appendChild(wrap);
   }
@@ -3442,6 +4123,7 @@
 
   function setLoadingState(loading) {
     isLoading = loading;
+    document.body.classList.toggle("jarvis-busy", loading);
     if (loading) {
       send.type = "button";
       send.disabled = false;
@@ -3717,6 +4399,35 @@
   }
 
   init();
+
+  // --- Populate Twinkling Starfield ---
+  (function initStarfield() {
+    const field = document.getElementById("bg-starfield");
+    if (!field) return;
+    const count = 42;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("span");
+      const isStar4 = i % 6 === 0;
+      const isWhite = !isStar4 && i % 2 === 0;
+      s.className = "bg-spark " + (isStar4 ? "star4" : (isWhite ? "white" : "accent"));
+      if (isStar4) {
+        s.textContent = "✦";
+        s.style.fontSize = (9 + (i % 5)) + "px";
+      } else {
+        const sz = 2 + (i % 4);
+        s.style.width = sz + "px";
+        s.style.height = sz + "px";
+      }
+      // Phân bố đều khắp màn hình theo chuỗi giả ngẫu nhiên mượt
+      const left = ((i * 37 + 11) % 96) + 2;
+      const top = ((i * 53 + 7) % 94) + 3;
+      s.style.left = left + "%";
+      s.style.top = top + "%";
+      s.style.animationDuration = (3.4 + (i % 6) * 0.85).toFixed(2) + "s";
+      s.style.animationDelay = ((i * 0.43) % 6.2).toFixed(2) + "s";
+      field.appendChild(s);
+    }
+  })();
 
   // --- PWA Registration & Install Prompt ---
   const installBtn = document.getElementById("install-btn");
