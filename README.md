@@ -21,13 +21,14 @@
    - Gemini: https://aistudio.google.com
    - Tavily: https://tavily.com
 2. Cài đặt môi trường:
-   ```bash
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   copy .env.example .env
-   ```
+   - **Windows (nhanh nhất — 1 click)**: Click đúp **`setup.bat`** để tự tạo `.venv`, cài thư viện và mở sẵn file `.env` điền 2 API key.
+   - **Thủ công (Windows / macOS / Linux)**:
+     ```bash
+     python -m venv .venv
+     # Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
+     pip install -r requirements.txt
+     copy .env.example .env            # macOS/Linux: cp .env.example .env
+     ```
 3. Mở `.env` và điền `GEMINI_API_KEY`, `TAVILY_API_KEY`.
 4. Chạy ứng dụng:
    ```bash
