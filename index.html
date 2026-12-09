@@ -2078,7 +2078,7 @@
       box-shadow: 0 0 20px var(--accent-soft);
     }
     .brand:hover .brand-icon svg {
-      transform: rotate(90deg);
+      transform: scale(1.08) rotate(-4deg);
     }
 
     .status-dot {
@@ -2087,9 +2087,6 @@
 
     .welcome-core {
       animation: floatCore 3.6s ease-in-out infinite, corePulse 2.8s ease-in-out infinite;
-    }
-    .welcome-core svg {
-      animation: spin 18s linear infinite;
     }
 
     .suggestion-chip {
@@ -2153,7 +2150,7 @@
       animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .msg-row.bot:has(.loading-wrap) .avatar svg {
-      animation: spin 3s linear infinite;
+      animation: corePulse 1.4s ease-in-out infinite;
     }
 
     .followup-btn {
@@ -2228,10 +2225,10 @@
           </button>
           <div class="brand">
             <div class="brand-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+              <svg width="22" height="22" viewBox="0 0 128 128" fill="none">
+                <path d="M50 24 H84 L74 38 H50 Z" fill="currentColor" fill-opacity="0.45"/>
+                <path d="M74 38 L84 24 V78 C84 95 72 106 54 106 C41 106 31 99 26 88 L41 82 C44 88 48 91 54 91 C63 91 68 86 68 76 V38 Z" fill="currentColor"/>
+                <path d="M68 38 H84 V52 L68 44 Z" fill="#000000" fill-opacity="0.28"/>
               </svg>
             </div>
             <div>
@@ -2975,7 +2972,7 @@
   // --- Icons ---
   const SUN_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>`;
   const MOON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
-  const JARVIS_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path></svg>`;
+  const JARVIS_SVG = `<svg width="20" height="20" viewBox="0 0 128 128" fill="none"><path d="M50 24 H84 L74 38 H50 Z" fill="currentColor" fill-opacity="0.45"/><path d="M74 38 L84 24 V78 C84 95 72 106 54 106 C41 106 31 99 26 88 L41 82 C44 88 48 91 54 91 C63 91 68 86 68 76 V38 Z" fill="currentColor"/><path d="M68 38 H84 V52 L68 44 Z" fill="#000000" fill-opacity="0.28"/></svg>`;
   const EDIT_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>`;
   const COPY_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>`;
   const SEND_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"></path><path d="m22 2-7 20-4-9-9-4Z"></path></svg>`;
