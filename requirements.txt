@@ -3,3 +3,6 @@ uvicorn[standard]
 google-genai
 httpx
 python-dotenv
+python-docx
+openpyxl
+fpdf2

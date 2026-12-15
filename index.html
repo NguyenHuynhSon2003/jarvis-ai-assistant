@@ -1110,6 +1110,87 @@
       flex: 1;
     }
 
+    /* Generated File Download Card */
+    .gen-file-card {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--accent-border);
+      border-radius: 13px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 460px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .gen-file-card:hover {
+      border-color: var(--accent-text);
+      transform: translateY(-1px);
+    }
+
+    .gen-file-badge {
+      min-width: 46px;
+      height: 44px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .gen-file-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .gen-file-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gen-file-size {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .gen-file-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .gen-file-dl:hover { background: var(--accent-hover); }
+    .gen-file-dl:active { transform: scale(0.96); }
+
+    .code-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     /* Web Image Gallery */
     .images-section {
       margin-top: 14px;
@@ -3086,9 +3167,66 @@
     return `${dd}/${mm}/${d.getFullYear()}`;
   }
 
+  const LATEX_SYMBOLS = {
+    rightarrow: "→", to: "→", longrightarrow: "⟶",
+    leftarrow: "←", longleftarrow: "⟵",
+    leftrightarrow: "↔", longleftrightarrow: "⟷",
+    Rightarrow: "⇒", Longrightarrow: "⟹", implies: "⇒",
+    Leftarrow: "⇐", Longleftarrow: "⟸",
+    Leftrightarrow: "⇔", iff: "⇔",
+    uparrow: "↑", downarrow: "↓",
+    approx: "≈", sim: "∼", equiv: "≡", neq: "≠", ne: "≠",
+    leq: "≤", le: "≤", geq: "≥", ge: "≥",
+    times: "×", cdot: "·", div: "÷", pm: "±", mp: "∓",
+    infty: "∞", degree: "°", circ: "°",
+    in: "∈", notin: "∉", subset: "⊂", subseteq: "⊆", cup: "∪", cap: "∩",
+    forall: "∀", exists: "∃", therefore: "∴", because: "∵",
+    alpha: "α", beta: "β", gamma: "γ", delta: "δ", Delta: "Δ",
+    epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π",
+    sigma: "σ", Sigma: "Σ", phi: "φ", omega: "ω", Omega: "Ω",
+    sum: "∑", prod: "∏", int: "∫", partial: "∂", nabla: "∇",
+    bullet: "•", ldots: "…", cdots: "⋯", checkmark: "✓"
+  };
+
+  function convertLatexExpr(expr) {
+    let e = expr.trim();
+    e = e.replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^}]*)\}/g, "$1");
+    e = e.replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)");
+    e = e.replace(/\\sqrt\{([^}]*)\}/g, "√($1)");
+    e = e.replace(/\\([A-Za-z]+)\b/g, (m, cmd) => (LATEX_SYMBOLS[cmd] !== undefined ? LATEX_SYMBOLS[cmd] : m));
+    e = e.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
+    e = e.replace(/\^([0-9A-Za-z+\-])/g, "<sup>$1</sup>");
+    e = e.replace(/_\{([^}]+)\}/g, "<sub>$1</sub>");
+    e = e.replace(/_([0-9A-Za-z])/g, "<sub>$1</sub>");
+    e = e.replace(/[{}]/g, "");
+    return e;
+  }
+
+  function renderLatexInline(text) {
+    let s = text;
+    // Display & inline LaTeX delimiters: $$...$$, \[...\], \(...\), $...$
+    s = s.replace(/\$\$([^$]+)\$\$/g, (_, inner) => convertLatexExpr(inner));
+    s = s.replace(/\\\[([\s\S]+?)\\\]/g, (_, inner) => convertLatexExpr(inner));
+    s = s.replace(/\\\(([\s\S]+?)\\\)/g, (_, inner) => convertLatexExpr(inner));
+    s = s.replace(/\$([^$\n]+?)\$/g, (match, inner) => {
+      // Tránh đụng nhầm giá tiền kiểu "$100 đến $200"
+      if (/^\d[\d.,]*$/.test(inner.trim())) return match;
+      if (!/[\\^_]|^[A-Za-z0-9\s+\-*/=<>(),.%]+$/.test(inner)) return match;
+      return convertLatexExpr(inner);
+    });
+    // Ký hiệu LaTeX đứng rời không có dấu $
+    s = s.replace(/\\([A-Za-z]+)\b/g, (m, cmd) => (LATEX_SYMBOLS[cmd] !== undefined ? LATEX_SYMBOLS[cmd] : m));
+    return s;
+  }
+
   function formatInline(escaped, sourceMap) {
-    let s = escaped;
-    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    const inlineCodes = [];
+    let s = escaped.replace(/`([^`]+)`/g, (_, code) => {
+      const idx = inlineCodes.length;
+      inlineCodes.push(`<code>${code}</code>`);
+      return `@@INLINECODE_${idx}@@`;
+    });
+    s = renderLatexInline(s);
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, "$1<em>$2</em>");
     s = s.replace(/\[(\d+)\]/g, (match, num) => {
@@ -3096,6 +3234,7 @@
       if (!url) return match;
       return `<a class="cite" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Mở nguồn [${num}]">${num}</a>`;
     });
+    s = s.replace(/@@INLINECODE_(\d+)@@/g, (_, idx) => inlineCodes[Number(idx)] || "");
     return s;
   }
 
@@ -3145,7 +3284,7 @@
         const block = codeBlocks[Number(cbMatch[1])];
         html.push(
           `<div class="code-wrap">` +
-          `<div class="code-header"><span>${escapeHtml(block.lang)}</span><button type="button" class="code-copy-btn" data-code-idx="${cbMatch[1]}">Sao chép</button></div>` +
+          `<div class="code-header"><span>${escapeHtml(block.lang)}</span><div class="code-header-actions"><button type="button" class="code-copy-btn" data-code-idx="${cbMatch[1]}">Sao chép</button><button type="button" class="code-copy-btn code-dl-btn" data-code-idx="${cbMatch[1]}" title="Tải đoạn mã này thành tệp">⬇ Tải</button></div></div>` +
           `<pre><code>${escapeHtml(block.code)}</code></pre></div>`
         );
         continue;
@@ -3605,6 +3744,11 @@
       pill.className = "query-pill youtube";
       pill.textContent = "▶ Phân tích video YouTube";
       pillsRow.appendChild(pill);
+    } else if (data.action === "create_file" && data.generated_file) {
+      const pill = document.createElement("div");
+      pill.className = "query-pill direct";
+      pill.textContent = `📄 Đã tạo tệp .${(data.generated_file.ext || "file").toUpperCase()}`;
+      pillsRow.appendChild(pill);
     } else if (data.action === "url_reader" && data.article) {
       const pill = document.createElement("div");
       pill.className = "query-pill direct";
@@ -3686,7 +3830,7 @@
     const rendered = renderMarkdown(data.answer || "", data.sources || []);
     body.innerHTML = rendered.html;
 
-    body.querySelectorAll(".code-copy-btn").forEach(btn => {
+    body.querySelectorAll(".code-copy-btn:not(.code-dl-btn)").forEach(btn => {
       btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-code-idx"));
         const codeText = rendered.codeBlocks[idx]?.code || "";
@@ -3697,7 +3841,47 @@
         } catch (_) {}
       });
     });
+
+    const LANG_TO_EXT = {
+      python: "py", py: "py", javascript: "js", js: "js", typescript: "ts", ts: "ts",
+      html: "html", css: "css", json: "json", sql: "sql", csv: "csv", xml: "xml",
+      markdown: "md", md: "md", bash: "sh", sh: "sh", powershell: "ps1", ps1: "ps1",
+      java: "java", cpp: "cpp", c: "c", csharp: "cs", go: "go", rust: "rs", php: "php"
+    };
+    body.querySelectorAll(".code-dl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-code-idx"));
+        const block = rendered.codeBlocks[idx];
+        if (!block) return;
+        const ext = LANG_TO_EXT[(block.lang || "").toLowerCase()] || "txt";
+        const blob = new Blob([block.code || ""], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jarvis-code.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    });
     bubble.appendChild(body);
+
+    if (data.generated_file && typeof data.generated_file.download_url === "string" && data.generated_file.download_url.startsWith("/api/files/")) {
+      const gf = data.generated_file;
+      const card = document.createElement("div");
+      card.className = "gen-file-card";
+      const sizeKb = gf.size_bytes ? (gf.size_bytes < 1024 ? `${gf.size_bytes} B` : `${(gf.size_bytes / 1024).toFixed(1)} KB`) : "";
+      card.innerHTML = `
+        <div class="gen-file-badge">${escapeHtml((gf.ext || "FILE").toUpperCase())}</div>
+        <div class="gen-file-info">
+          <div class="gen-file-name" title="${escapeHtml(gf.filename || "")}">${escapeHtml(gf.filename || "jarvis_file")}</div>
+          <div class="gen-file-size">${escapeHtml(sizeKb ? `Kích thước: ${sizeKb}` : "Sẵn sàng tải xuống")}</div>
+        </div>
+        <a class="gen-file-dl" href="${escapeHtml(gf.download_url)}" download="${escapeHtml(gf.filename || "")}">⬇ Tải xuống</a>
+      `;
+      bubble.appendChild(card);
+    }
 
     if (data.generated_image && typeof data.generated_image.data_url === "string" && data.generated_image.data_url.startsWith("data:image/")) {
       const gen = data.generated_image;
@@ -4289,7 +4473,7 @@
             } else if (ev.type === "meta") {
               currentMeta = ev;
               if (ev.session_id) setActiveSession(ev.session_id);
-              if (ev.action !== "generate_image") {
+              if (ev.action !== "generate_image" && ev.action !== "create_file") {
                 renderStreamingShell(pendingRow, currentMeta, streamedText);
               }
             } else if (ev.type === "delta") {
