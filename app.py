@@ -448,9 +448,38 @@ FILE_INTENT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Nhận diện câu HỎI (hỏi khả năng / hỏi cách làm / hỏi lý thuyết) để KHÔNG ép chạy lệnh thực thi
+QUESTION_INQUIRY_RE = re.compile(
+    r"(?:\b(?:làm sao|làm thế nào|như thế nào|cách để|cách nào|hướng dẫn cách|tại sao|vì sao|là gì|"
+    r"có chức năng|có hỗ trợ|có thể\b.{0,40}\b(?:không|chưa|ko)\b|"
+    r"có\b.{0,35}\b(?:được không|không|chưa)\b|"
+    r"how to|how do i|can you|do you support|what is|why does)\b)",
+    re.IGNORECASE,
+)
+
+POLITE_COMMAND_RE = re.compile(
+    r"\b(?:hãy|giúp tôi|giúp mình|cho tôi|cho mình|làm giúp|tạo giúp|xuất giúp|please)\b",
+    re.IGNORECASE,
+)
+
+
+def is_inquiry_question(text: str) -> bool:
+    """True nếu là câu hỏi thông tin/khả năng/cách làm (không phải câu lệnh yêu cầu thực thi ngay)."""
+    stripped = text.strip()
+    if QUESTION_INQUIRY_RE.search(stripped):
+        # Ngoại lệ: lời nhờ lịch sự có đối tượng cụ thể kiểu "Bạn có thể tạo giúp tôi file Word về AI không?"
+        if POLITE_COMMAND_RE.search(stripped) and re.search(r"\b(?:về|nội dung|chủ đề|bảng|danh sách|báo cáo|kế hoạch|nội dung trên|ở trên)\b", stripped, re.IGNORECASE):
+            return False
+        return True
+    if stripped.endswith("?") and not POLITE_COMMAND_RE.search(stripped):
+        return True
+    return False
+
 
 def detect_file_type_hint(text: str) -> str | None:
-    """Phát hiện chắc chắn yêu cầu tạo/xuất file (Word, Excel, PDF, CSV, code...) từ câu lệnh người dùng."""
+    """Chỉ trả về đuôi file khi chắc chắn đây là CÂU LỆNH tạo/xuất file (bỏ qua câu hỏi)."""
+    if is_inquiry_question(text):
+        return None
     if not FILE_INTENT_RE.search(text):
         return None
     low = text.lower()
@@ -489,7 +518,14 @@ def plan_action(question: str, history: list[Message], deep_search: bool, mode: 
     system = (
         f"Bạn là bộ định tuyến thông minh của trợ lý AI J.A.R.V.I.S. "
         f"Thời gian hiện tại: {current_time_str()}.\n"
-        "Phân tích câu hỏi mới nhất của người dùng (kèm lịch sử nếu có) và trả về JSON với đúng 5 trường:\n"
+        "QUY TẮC QUAN TRỌNG — PHÂN BIỆT CÂU HỎI vs CÂU LỆNH THỰC THI:\n"
+        "- Nếu người dùng chỉ HỎI KHẢ NĂNG ('bạn có tạo được file Word không?', 'có vẽ ảnh được không?', 'có chức năng ... chưa?'), "
+        "HỎI CÁCH LÀM ('làm sao để tạo file PDF bằng Python?', 'cách xuất Excel?', 'prompt vẽ ảnh thế nào cho đẹp?'), "
+        "hoặc HỎI LÝ THUYẾT ('file CSV là gì?', 'so sánh PDF và DOCX') → BẮT BUỘC chọn \"direct\" (hoặc \"web_search\" nếu cần tin mới). "
+        "TUYỆT ĐỐI KHÔNG chọn \"create_file\", \"generate_image\", hay \"image_search\" cho câu hỏi!\n"
+        "- Chỉ chọn \"create_file\", \"generate_image\", hoặc \"image_search\" khi người dùng RA LỆNH / YÊU CẦU THỰC THI NGAY "
+        "với một chủ đề hoặc nội dung cụ thể (ví dụ: 'Tạo file Word báo cáo AI', 'Xuất nội dung trên ra PDF', 'Vẽ một con mèo vũ trụ', 'Tìm ảnh Vịnh Hạ Long').\n\n"
+        "Trả về JSON với đúng 5 trường:\n"
         '- "action": một trong 5 giá trị: "direct", "web_search", "image_search", "generate_image", "create_file".\n'
         '  * "create_file": khi người dùng yêu cầu TẠO FILE, XUẤT FILE tải về '
         '(ví dụ: "tạo file Word/docx...", "xuất file Excel/xlsx...", "tạo file PDF...", "tạo file CSV/HTML/Python/TXT/MD/JSON...").\n'
@@ -884,6 +920,10 @@ def generate_answer(
         system = (
             f"Bạn là J.A.R.V.I.S — trợ lý AI thông minh, lịch thiệp, sắc bén và chủ động. "
             f"Thời gian hiện tại: {current_time_str()}.\n"
+            "Các khả năng thực tế bạn ĐANG CÓ trong hệ thống J.A.R.V.I.S: tìm kiếm web trực tiếp có trích dẫn nguồn, "
+            "tìm hình ảnh trên mạng, tạo ảnh AI, phân tích video YouTube qua link, đọc nội dung mọi link bài báo, "
+            "đọc ảnh/PDF/tệp đính kèm, và TẠO FILE tải xuống thật (.docx Word, .xlsx Excel, .pdf, .csv, .html, .py, .js, .txt, .md, .json...). "
+            "Nếu người dùng chỉ hỏi bạn có làm được tính năng nào đó không, hãy xác nhận chính xác và hướng dẫn họ câu lệnh mẫu để dùng.\n"
             "Trả lời bằng ngôn ngữ của người dùng một cách ĐẦY ĐỦ, CHI TIẾT, chính xác và có cấu trúc rõ ràng "
             "(giải thích cặn kẽ, nêu ví dụ minh họa, dùng Markdown, tiêu đề mục và khối mã khi phù hợp; "
             "chỉ trả lời ngắn khi là lời chào xã giao đơn giản). Không tự bịa số trích dẫn [1], [2] vì lượt này không tìm web."
@@ -1052,6 +1092,10 @@ def _build_synthesis_inputs(
         system = (
             f"Bạn là J.A.R.V.I.S — trợ lý AI thông minh, lịch thiệp, sắc bén và chủ động. "
             f"Thời gian hiện tại: {current_time_str()}.\n"
+            "Các khả năng thực tế bạn ĐANG CÓ trong hệ thống J.A.R.V.I.S: tìm kiếm web trực tiếp có trích dẫn nguồn, "
+            "tìm hình ảnh trên mạng, tạo ảnh AI, phân tích video YouTube qua link, đọc nội dung mọi link bài báo, "
+            "đọc ảnh/PDF/tệp đính kèm, và TẠO FILE tải xuống thật (.docx Word, .xlsx Excel, .pdf, .csv, .html, .py, .js, .txt, .md, .json...). "
+            "Nếu người dùng chỉ hỏi bạn có làm được tính năng nào đó không, hãy xác nhận chính xác và hướng dẫn họ câu lệnh mẫu để dùng.\n"
             "Trả lời bằng ngôn ngữ của người dùng một cách ĐẦY ĐỦ, CHI TIẾT, chính xác và có cấu trúc rõ ràng "
             "(giải thích cặn kẽ, nêu ví dụ minh họa, dùng Markdown, tiêu đề mục và khối mã khi phù hợp; "
             "chỉ trả lời ngắn khi là lời chào xã giao đơn giản). Không tự bịa số trích dẫn [1], [2] vì lượt này không tìm web."
