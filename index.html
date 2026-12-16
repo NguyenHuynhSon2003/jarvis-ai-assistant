@@ -230,6 +230,230 @@
       opacity: 1;
     }
 
+    .sess-btn.pinned {
+      color: var(--accent-text);
+    }
+
+    .pin-badge {
+      display: inline-block;
+      margin-right: 4px;
+      color: var(--accent-text);
+      font-size: 11px;
+    }
+
+    /* Live Preview Modal & Memory List */
+    .preview-card {
+      width: min(920px, 94vw);
+      height: min(82vh, 720px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .memory-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .memory-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .memory-add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .memory-add-row input {
+      flex: 1;
+    }
+
+    /* Floating Scroll-to-Bottom Button */
+    .scroll-bottom-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 16px;
+      z-index: 8;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-elevated);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s;
+    }
+
+    .scroll-bottom-btn.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .scroll-bottom-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Slash Command Palette */
+    .composer-wrap { position: relative; }
+
+    .slash-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% + 8px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 35;
+    }
+
+    .slash-menu.open {
+      display: flex;
+      animation: modalPop 0.14s ease;
+    }
+
+    .slash-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .slash-item:hover,
+    .slash-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .slash-cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      min-width: 86px;
+      color: var(--accent-text);
+    }
+
+    .slash-desc {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      flex: 1;
+    }
+
+    /* Header Badge & Hands-Free Active State */
+    .icon-btn.with-badge { position: relative; }
+    .btn-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      place-items: center;
+    }
+    .btn-badge.show { display: grid; }
+
+    .icon-btn.active-mode {
+      background: var(--accent-soft);
+      border-color: var(--accent-text);
+      color: var(--accent-text);
+    }
+
+    /* Tasks & KB Lists */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .task-title { flex: 1; min-width: 0; word-break: break-word; }
+
+    .model-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+    }
+
     .sess-btn {
       width: 26px;
       height: 26px;
@@ -457,15 +681,86 @@
 
     .astro-mascot {
       position: absolute;
-      top: 12%;
-      left: 8%;
+      top: 0;
+      left: 0;
       width: 108px;
       height: 126px;
       opacity: 0.48;
       filter: drop-shadow(0 10px 22px var(--accent-glow));
       will-change: transform;
-      animation: astroDrift 42s ease-in-out infinite;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .astro-mascot.dragging {
+      opacity: 0.92 !important;
+      filter: drop-shadow(0 14px 30px var(--accent-glow)) brightness(1.08);
+    }
+
+    body.mascot-dragging {
+      user-select: none;
+      cursor: grabbing !important;
+    }
+
+    /* Planet Earth & Iconic Character Collectible */
+    .bg-earth {
+      position: absolute;
+      right: 34px;
+      bottom: 24px;
+      width: 112px;
+      height: 112px;
+      opacity: 0.62;
+      pointer-events: none;
+      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, opacity 0.3s ease;
+    }
+
+    .bg-earth.earth-celebrate {
+      transform: scale(1.13);
+      filter: drop-shadow(0 0 34px rgba(74, 222, 128, 0.78));
+      opacity: 0.9;
+    }
+
+    .earth-clouds {
+      animation: earthFloat 10s ease-in-out infinite;
+    }
+
+    @keyframes earthFloat {
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(4px); }
+    }
+
+    .mascot-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 46px;
+      height: 46px;
+      pointer-events: none;
+      will-change: transform;
+      opacity: 0.85;
+      filter: drop-shadow(0 4px 12px var(--accent-glow));
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .mascot-item.dragging {
+      opacity: 1;
+      filter: drop-shadow(0 8px 18px rgba(250, 204, 21, 0.65));
+    }
+
+    .mascot-item.carried {
+      opacity: 0.96;
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
+    }
+
+    .mascot-item svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .bg-earth { width: 78px; height: 78px; right: 14px; bottom: 14px; opacity: 0.48; }
+      .mascot-item { width: 36px; height: 36px; }
     }
 
     body.jarvis-busy .astro-mascot {
@@ -502,6 +797,197 @@
 
     body.jarvis-busy .astro-led {
       animation-duration: 0.55s;
+    }
+
+    body.jarvis-paused .astro-mascot,
+    body.jarvis-paused .astro-arm-l,
+    body.jarvis-paused .astro-arm-r,
+    body.jarvis-paused .astro-leg-l,
+    body.jarvis-paused .astro-leg-r,
+    body.jarvis-paused .astro-led,
+    body.jarvis-paused .mascot-propeller,
+    body.jarvis-paused .mascot-thruster,
+    body.jarvis-paused .mascot-cape,
+    body.jarvis-paused .mascot-cloud,
+    body.jarvis-paused .bg-orb,
+    body.jarvis-paused .bg-star {
+      animation-play-state: paused !important;
+    }
+
+    /* Non-blocking Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 84px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: min(360px, calc(100vw - 36px));
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .toast.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .toast.out {
+      animation: toastOut 0.2s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(6px) scale(0.96); }
+    }
+
+    .mascot-propeller {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mascotPropeller 0.32s linear infinite;
+    }
+
+    .mascot-thruster {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: mascotFlame 0.5s ease-in-out infinite alternate;
+    }
+
+    .mascot-cape {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: mascotCape 3.2s ease-in-out infinite;
+    }
+
+    .mascot-cloud {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mascotCloud 3.8s ease-in-out infinite;
+    }
+
+    .mascot-custom-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 116px;
+      height: 116px;
+    }
+
+    .mascot-custom-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .mascot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mascot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      background: var(--bg-elevated);
+    }
+
+    .mascot-card.active {
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent-text), 0 6px 16px var(--accent-glow);
+    }
+
+    .mascot-thumb {
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-thumb svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .mascot-thumb img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .mascot-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .mascot-cat {
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1;
+    }
+
+    .mascot-upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes mascotPropeller {
+      0%   { transform: scaleX(1); }
+      50%  { transform: scaleX(0.18); }
+      100% { transform: scaleX(1); }
+    }
+    @keyframes mascotFlame {
+      0%   { transform: scaleY(0.8); opacity: 0.72; }
+      100% { transform: scaleY(1.22); opacity: 1; }
+    }
+    @keyframes mascotCape {
+      0%, 100% { transform: skewX(-4deg) scaleY(1); }
+      50%      { transform: skewX(5deg) scaleY(1.04); }
+    }
+    @keyframes mascotCloud {
+      0%, 100% { transform: translateY(0px) scaleX(1); }
+      50%      { transform: translateY(3px) scaleX(1.04); }
     }
 
     @keyframes orbDriftA {
@@ -2340,6 +2826,32 @@
             </button>
             <div id="model-menu" class="model-menu" role="listbox"></div>
           </div>
+          <button id="voice-mode-btn" class="icon-btn square" type="button" title="Chế độ hội thoại rảnh tay (tự đọc & tự nghe tiếp)" aria-label="Hội thoại rảnh tay">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>
+          </button>
+          <button id="tasks-btn" class="icon-btn square with-badge" type="button" title="Sổ ghi chú & Việc cần làm" aria-label="Việc cần làm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span id="tasks-badge" class="btn-badge">0</span>
+          </button>
+          <button id="kb-btn" class="icon-btn square with-badge" type="button" title="Kho tài liệu cá nhân (RAG)" aria-label="Kho tài liệu cá nhân">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            </svg>
+            <span id="kb-badge" class="btn-badge">0</span>
+          </button>
+          <button id="export-btn" class="icon-btn square" type="button" style="display:none" title="Xuất cuộc trò chuyện ra file Markdown (.md)" aria-label="Xuất Markdown">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+          </button>
           <button id="reload-btn" class="icon-btn square" type="button" title="Khởi động lại server & tải lại bản mới" aria-label="Khởi động lại server & tải lại bản mới">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
@@ -2361,69 +2873,62 @@
           <div class="bg-orb bg-orb-2"></div>
           <div id="bg-starfield" class="bg-starfield"></div>
 
-          <!-- Floating Zero-Gravity Cartoon Astronaut -->
-          <div class="astro-orbit">
-            <svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Life-support backpack -->
-              <rect x="33" y="64" width="64" height="44" rx="12" fill="var(--bg-subtle)" stroke="var(--accent-text)" stroke-width="2.5"/>
-              <!-- Antenna on backpack -->
-              <line x1="90" y1="64" x2="96" y2="45" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round"/>
-              <circle class="astro-led" cx="97" cy="43" r="4" fill="var(--accent-text)"/>
-              <!-- Left floating leg -->
-              <g class="astro-leg-l">
-                <rect x="44" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
-                <rect x="41" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+          <!-- Stylized Planet Earth -->
+          <div id="bg-earth" class="bg-earth" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="earthOcean" cx="35%" cy="32%" r="70%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="55%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#0c4a6e"/>
+                </radialGradient>
+                <clipPath id="earthClip">
+                  <circle cx="60" cy="60" r="46"/>
+                </clipPath>
+              </defs>
+              <!-- Atmosphere outer glow -->
+              <circle cx="60" cy="60" r="53" fill="#38bdf8" fill-opacity="0.14"/>
+              <circle cx="60" cy="60" r="46" fill="url(#earthOcean)" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="1.6"/>
+              <!-- Continents -->
+              <g clip-path="url(#earthClip)">
+                <path d="M22 44 C30 34, 48 34, 52 44 C56 54, 44 62, 46 72 C48 80, 36 86, 28 78 C20 70, 16 54, 22 44 Z" fill="#22c55e" fill-opacity="0.88"/>
+                <path d="M68 24 C82 22, 98 34, 96 48 C94 58, 82 60, 76 54 C68 48, 60 32, 68 24 Z" fill="#16a34a" fill-opacity="0.9"/>
+                <path d="M70 68 C80 64, 94 72, 92 84 C90 94, 74 96, 68 88 C64 80, 62 72, 70 68 Z" fill="#4ade80" fill-opacity="0.82"/>
+                <!-- Soft clouds -->
+                <g class="earth-clouds">
+                  <rect x="26" y="34" width="26" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55"/>
+                  <rect x="60" y="54" width="32" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.5"/>
+                  <rect x="34" y="80" width="24" height="6" rx="3" fill="#ffffff" fill-opacity="0.45"/>
+                </g>
+                <!-- Subtle shadow crescent -->
+                <path d="M72 14 A46 46 0 0 1 72 106 A38 46 0 0 0 72 14 Z" fill="#082f49" fill-opacity="0.34"/>
               </g>
-              <!-- Right floating leg -->
-              <g class="astro-leg-r">
-                <rect x="70" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
-                <rect x="68" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
-              </g>
-              <!-- Left floating arm -->
-              <g class="astro-arm-l">
-                <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
-                <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
-                <circle cx="21" cy="95" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
-              </g>
-              <!-- Right waving arm -->
-              <g class="astro-arm-r">
-                <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
-                <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
-                <circle cx="108" cy="43" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
-              </g>
-              <!-- Spacesuit torso -->
-              <rect x="39" y="64" width="52" height="44" rx="16" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
-              <!-- Belt -->
-              <rect x="40" y="94" width="50" height="7" rx="3.5" fill="var(--accent)"/>
-              <!-- Chest control pack -->
-              <rect x="51" y="73" width="28" height="15" rx="5" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2"/>
-              <circle class="astro-led" cx="59" cy="80.5" r="2.8" fill="var(--accent-text)"/>
-              <rect x="65" y="78" width="9" height="5" rx="2" fill="var(--accent)"/>
-              <!-- Space Helmet -->
-              <circle cx="65" cy="40" r="27" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
-              <!-- Helmet ear joints -->
-              <rect x="34" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
-              <rect x="90" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
-              <!-- Dark glossy visor -->
-              <rect x="44" y="24" width="42" height="30" rx="14" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2.2"/>
-              <!-- Visor reflection shine -->
-              <path d="M51 31 Q58 27 66 29" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="72" cy="31" r="1.8" fill="#ffffff" fill-opacity="0.6"/>
-              <!-- Subtle smiling eyes inside visor -->
-              <circle cx="57" cy="41" r="2.6" fill="var(--accent-text)"/>
-              <circle cx="73" cy="41" r="2.6" fill="var(--accent-text)"/>
-              <path d="M61 46 Q65 49 69 46" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Glossy highlight -->
+              <path d="M32 34 Q46 20 66 22" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
+
+          <!-- Collectible Iconic Item -->
+          <div id="mascot-item" class="mascot-item" aria-hidden="true"></div>
+
+          <!-- Floating Background Mascot -->
+          <div class="astro-orbit" id="mascot-orbit"></div>
         </div>
 
         <main id="main">
           <div id="chat" class="chat-container"></div>
         </main>
+        <button id="scroll-bottom-btn" class="scroll-bottom-btn" type="button" title="Cuộn xuống cuối" aria-label="Cuộn xuống cuối">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"></path>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </button>
       </div>
 
       <footer>
         <div class="composer-wrap">
+          <div id="slash-menu" class="slash-menu" role="listbox"></div>
           <div id="attach-bar" class="attach-bar"></div>
           <form id="form" class="composer">
             <input id="file-input" type="file" multiple hidden accept="image/*,.pdf,.txt,.md,.py,.js,.ts,.jsx,.tsx,.html,.css,.json,.csv,.xml,.yaml,.yml,.sql,.log">
@@ -2463,7 +2968,7 @@
             </button>
           </form>
           <div class="composer-hint">
-            <span>Enter gửi • Shift+Enter xuống dòng • Hỗ trợ dán ảnh (Ctrl+V), PDF, kéo thả &amp; Micro</span>
+            <span>Gõ <b>/</b> mở lệnh nhanh • Enter gửi • Ctrl+K phiên mới • Hỗ trợ dán ảnh, PDF &amp; Micro</span>
             <span id="char-count">0 / 1000</span>
           </div>
         </div>
@@ -2560,6 +3065,15 @@
             </div>
           </div>
         </div>
+        <div class="field">
+          <label>Nhân vật bay trên nền</label>
+          <div id="mascot-grid" class="mascot-grid"></div>
+          <div class="mascot-upload-row">
+            <input id="mascot-file-input" type="file" accept="image/png,image/gif,image/webp,image/svg+xml,image/jpeg" hidden>
+            <button id="mascot-upload-btn" class="mini-btn" type="button">📷 Tải ảnh / GIF nhân vật riêng</button>
+            <span class="field-hint">Hỗ trợ PNG nền trong suốt hoặc GIF động</span>
+          </div>
+        </div>
       </div>
 
       <div class="field">
@@ -2580,6 +3094,18 @@
         <textarea id="set-memory" maxlength="2000" placeholder="Ví dụ: Tôi là sinh viên CNTT, thích ví dụ bằng Python, luôn trả lời ngắn gọn kèm tóm tắt gạch đầu dòng..."></textarea>
         <span class="field-hint">Áp dụng tự động cho mọi cuộc trò chuyện và lưu bền vững trên máy.</span>
       </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">
+          <span>🧠 Ký ức đã ghi nhớ (Auto-Memory)</span>
+        </div>
+        <div id="memory-list" class="memory-list"></div>
+        <div class="memory-add-row">
+          <input id="memory-new-input" type="text" maxlength="300" placeholder="Thêm ký ức mới (hoặc nhắn 'nhớ giúp tôi...' trong chat)">
+          <button id="memory-add-btn" class="edit-save" type="button">Thêm</button>
+        </div>
+      </div>
+
       <div class="modal-foot">
         <span id="settings-status" class="save-status"></span>
         <div style="display:flex;gap:8px;">
@@ -2590,7 +3116,68 @@
     </div>
   </div>
 
+  <!-- Live Code Preview Modal (HTML/SVG) -->
+  <div id="preview-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="preview-card">
+      <div class="preview-head">
+        <span id="preview-title">▶ Xem trước trực tiếp</span>
+        <button id="preview-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <iframe id="preview-frame" class="preview-frame" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+  <!-- Tasks / To-Do Modal -->
+  <div id="tasks-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📝 Việc cần làm &amp; Ghi chú</h2>
+        <button id="tasks-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="memory-add-row">
+        <input id="task-new-input" type="text" maxlength="240" placeholder="Thêm việc cần làm (hoặc nhắn 'Nhắc tôi...' trong chat)..." style="flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13.5px;outline:0;">
+        <button id="task-add-btn" class="edit-save" type="button">Thêm</button>
+      </div>
+      <div id="tasks-list" style="display:flex;flex-direction:column;gap:7px;max-height:320px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Personal Knowledge Base (RAG) Modal -->
+  <div id="kb-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📚 Kho tài liệu cá nhân (RAG)</h2>
+        <button id="kb-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="field-hint">Tải lên tài liệu (.docx, .txt, .md, .csv, .json, code). J.A.R.V.I.S sẽ tự động tra cứu kho này khi trả lời câu hỏi ở mọi phiên chat!</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input id="kb-file-input" type="file" multiple hidden accept=".docx,.txt,.md,.csv,.json,.py,.js,.ts,.html,.css,.sql,.xml,.log">
+        <button id="kb-upload-btn" class="edit-save" type="button">+ Tải tài liệu lên</button>
+        <span id="kb-status" class="save-status"></span>
+      </div>
+      <div id="kb-list" style="display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
 <script>
+  function showToast(message, type = "info", duration = 2800) {
+    const stack = document.getElementById("toast-stack");
+    if (!stack || !message) return;
+    const el = document.createElement("div");
+    el.className = "toast" + (type === "warn" ? " warn" : "");
+    el.textContent = message;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.classList.add("out");
+      setTimeout(() => el.remove(), 220);
+    }, duration);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    document.body.classList.toggle("jarvis-paused", document.hidden);
+  });
   const sidebar = document.getElementById("sidebar");
   const sidebarBackdrop = document.getElementById("sidebar-backdrop");
   const sidebarToggle = document.getElementById("sidebar-toggle");
@@ -2616,7 +3203,35 @@
   const modelTriggerIcon = document.getElementById("model-trigger-icon");
   const modelTriggerLabel = document.getElementById("model-trigger-label");
   const modelMenu = document.getElementById("model-menu");
+  const exportBtn = document.getElementById("export-btn");
   const reloadBtn = document.getElementById("reload-btn");
+  const scrollBottomBtn = document.getElementById("scroll-bottom-btn");
+  const memoryListEl = document.getElementById("memory-list");
+  const memoryNewInput = document.getElementById("memory-new-input");
+  const memoryAddBtn = document.getElementById("memory-add-btn");
+  const previewModal = document.getElementById("preview-modal");
+  const previewTitle = document.getElementById("preview-title");
+  const previewFrame = document.getElementById("preview-frame");
+  const previewClose = document.getElementById("preview-close");
+  const voiceModeBtn = document.getElementById("voice-mode-btn");
+  const tasksBtn = document.getElementById("tasks-btn");
+  const tasksBadge = document.getElementById("tasks-badge");
+  const tasksModal = document.getElementById("tasks-modal");
+  const tasksClose = document.getElementById("tasks-close");
+  const tasksListEl = document.getElementById("tasks-list");
+  const taskNewInput = document.getElementById("task-new-input");
+  const taskAddBtn = document.getElementById("task-add-btn");
+  const kbBtn = document.getElementById("kb-btn");
+  const kbBadge = document.getElementById("kb-badge");
+  const kbModal = document.getElementById("kb-modal");
+  const kbClose = document.getElementById("kb-close");
+  const kbListEl = document.getElementById("kb-list");
+  const kbFileInput = document.getElementById("kb-file-input");
+  const kbUploadBtn = document.getElementById("kb-upload-btn");
+  const kbStatus = document.getElementById("kb-status");
+  const slashMenu = document.getElementById("slash-menu");
+
+  let handsFreeMode = false;
   const settingsBtn = document.getElementById("settings-btn");
   const settingsModal = document.getElementById("settings-modal");
   const settingsClose = document.getElementById("settings-close");
@@ -2652,14 +3267,570 @@
   let pendingAttachments = [];
   let speechRecognition = null;
   let isRecording = false;
+  let manualStopRecording = false;
   let activeSpeakBtn = null;
   let selectedModel = "";
 
   // --- Dynamic Theme & Color Palette Engine ---
   const APPEARANCE_KEY = "jarvis_appearance";
-  const DEFAULT_APPEARANCE = { theme: "dark", accent_color: "#006400", bg_color: "#010c03" };
+  const DEFAULT_APPEARANCE = {
+    theme: "dark",
+    accent_color: "#006400",
+    bg_color: "#010c03",
+    mascot: "astronaut",
+    mascot_custom_url: "",
+  };
   let savedAppearance = { ...DEFAULT_APPEARANCE };
   let draftAppearance = { ...DEFAULT_APPEARANCE };
+
+  const mainStageEl = document.querySelector(".main-stage");
+  const mascotOrbit = document.getElementById("mascot-orbit");
+  const bgEarthEl = document.getElementById("bg-earth");
+  const mascotItemEl = document.getElementById("mascot-item");
+  const mascotGrid = document.getElementById("mascot-grid");
+  const mascotFileInput = document.getElementById("mascot-file-input");
+  const mascotUploadBtn = document.getElementById("mascot-upload-btn");
+
+  const MASCOT_SVGS = {
+    astronaut: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="33" y="64" width="64" height="44" rx="12" fill="var(--bg-subtle)" stroke="var(--accent-text)" stroke-width="2.5"/>
+      <line x1="90" y1="64" x2="96" y2="45" stroke="var(--accent-text)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="astro-led" cx="97" cy="43" r="4" fill="var(--accent-text)"/>
+      <g class="astro-leg-l">
+        <rect x="44" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
+        <rect x="41" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+      </g>
+      <g class="astro-leg-r">
+        <rect x="70" y="102" width="16" height="30" rx="8" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="2.8"/>
+        <rect x="68" y="124" width="21" height="11" rx="5.5" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+      </g>
+      <g class="astro-arm-l">
+        <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M40 74 C24 72, 16 83, 21 94" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="21" cy="95" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--bg-elevated)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M90 74 C106 68, 114 55, 108 44" stroke="var(--accent-text)" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="108" cy="43" r="7" fill="var(--accent)" stroke="var(--accent-text)" stroke-width="2.2"/>
+      </g>
+      <rect x="39" y="64" width="52" height="44" rx="16" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
+      <rect x="40" y="94" width="50" height="7" rx="3.5" fill="var(--accent)"/>
+      <rect x="51" y="73" width="28" height="15" rx="5" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2"/>
+      <circle class="astro-led" cx="59" cy="80.5" r="2.8" fill="var(--accent-text)"/>
+      <rect x="65" y="78" width="9" height="5" rx="2" fill="var(--accent)"/>
+      <circle cx="65" cy="40" r="27" fill="var(--bg-elevated)" stroke="var(--accent-text)" stroke-width="3"/>
+      <rect x="34" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
+      <rect x="90" y="34" width="6" height="13" rx="3" fill="var(--accent)"/>
+      <rect x="44" y="24" width="42" height="30" rx="14" fill="var(--bg)" stroke="var(--accent-text)" stroke-width="2.2"/>
+      <path d="M51 31 Q58 27 66 29" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="72" cy="31" r="1.8" fill="#ffffff" fill-opacity="0.6"/>
+      <g class="mascot-eyes">
+        <circle cx="57" cy="41" r="2.6" fill="var(--accent-text)"/>
+        <circle cx="73" cy="41" r="2.6" fill="var(--accent-text)"/>
+      </g>
+      <path d="M61 46 Q65 49 69 46" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>`,
+
+    ironman: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Boot thrusters -->
+      <path class="mascot-thruster" d="M47 132 L52 149 L57 132 Z" fill="#38bdf8"/>
+      <path class="mascot-thruster" d="M73 132 L78 149 L83 132 Z" fill="#38bdf8"/>
+      <!-- Legs -->
+      <g class="astro-leg-l">
+        <rect x="45" y="102" width="15" height="29" rx="7" fill="#b91c1c" stroke="#facc15" stroke-width="2.2"/>
+        <rect x="45" y="114" width="15" height="7" fill="#facc15"/>
+      </g>
+      <g class="astro-leg-r">
+        <rect x="70" y="102" width="15" height="29" rx="7" fill="#b91c1c" stroke="#facc15" stroke-width="2.2"/>
+        <rect x="70" y="114" width="15" height="7" fill="#facc15"/>
+      </g>
+      <!-- Arms with repulsors -->
+      <g class="astro-arm-l">
+        <path d="M40 74 C25 78, 19 92, 24 102" stroke="#b91c1c" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="24" cy="103" r="6" fill="#facc15" stroke="#b91c1c" stroke-width="2"/>
+        <circle class="astro-led" cx="24" cy="103" r="3" fill="#7dd3fc"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M90 74 C105 78, 111 92, 106 102" stroke="#b91c1c" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="106" cy="103" r="6" fill="#facc15" stroke="#b91c1c" stroke-width="2"/>
+        <circle class="astro-led" cx="106" cy="103" r="3" fill="#7dd3fc"/>
+      </g>
+      <!-- Torso armor -->
+      <rect x="40" y="64" width="50" height="42" rx="14" fill="#dc2626" stroke="#facc15" stroke-width="2.6"/>
+      <path d="M46 94 L65 101 L84 94" stroke="#facc15" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Glowing Arc Reactor -->
+      <circle cx="65" cy="80" r="10" fill="#0ea5e9" fill-opacity="0.35"/>
+      <circle class="astro-led" cx="65" cy="80" r="6.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.2"/>
+      <!-- Helmet -->
+      <rect x="37" y="14" width="56" height="54" rx="24" fill="#dc2626" stroke="#facc15" stroke-width="2.6"/>
+      <!-- Gold faceplate -->
+      <path d="M48 24 L56 24 L58 29 L72 29 L74 24 L82 24 C86 32, 86 52, 79 60 L72 64 L58 64 L51 60 C44 52, 44 32, 48 24 Z" fill="#facc15"/>
+      <!-- Glowing eyes -->
+      <g class="mascot-eyes">
+        <rect class="astro-led" x="49" y="39" width="12" height="5" rx="2.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect class="astro-led" x="69" y="39" width="12" height="5" rx="2.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.2"/>
+      </g>
+      <!-- Chin line -->
+      <line x1="57" y1="56" x2="73" y2="56" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+
+    spiderman: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Silk web thread -->
+      <line x1="65" y1="0" x2="65" y2="18" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="3 2"/>
+      <!-- Legs -->
+      <g class="astro-leg-l">
+        <rect x="45" y="102" width="15" height="28" rx="7" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="44" y="118" width="17" height="12" rx="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
+      </g>
+      <g class="astro-leg-r">
+        <rect x="70" y="102" width="15" height="28" rx="7" fill="#1d4ed8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="69" y="118" width="17" height="12" rx="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
+      </g>
+      <!-- Arms -->
+      <g class="astro-arm-l">
+        <path d="M40 76 C24 72, 18 82, 23 93" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="23" cy="94" r="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M90 76 C106 66, 113 54, 106 43" stroke="#dc2626" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="106" cy="43" r="6" fill="#dc2626" stroke="#0f172a" stroke-width="1.8"/>
+      </g>
+      <!-- Torso -->
+      <rect x="40" y="65" width="50" height="41" rx="14" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="48" y="65" width="34" height="34" rx="10" fill="#dc2626"/>
+      <!-- Spider emblem -->
+      <circle cx="65" cy="82" r="4.5" fill="#0f172a"/>
+      <path d="M58 77 L65 81 L72 77 M57 83 L73 83 M58 88 L65 84 L72 88" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Head mask -->
+      <circle cx="65" cy="41" r="27" fill="#dc2626" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- Subtle web lines -->
+      <path d="M65 14 L65 68 M38 41 L92 41 M45 22 L85 60 M85 22 L45 60" stroke="#7f1d1d" stroke-width="1.1" stroke-opacity="0.55"/>
+      <!-- Iconic white lenses -->
+      <g class="mascot-eyes">
+        <path d="M45 36 C49 30, 59 33, 61 42 C56 47, 46 44, 45 36 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+        <path d="M85 36 C81 30, 71 33, 69 42 C74 47, 84 44, 85 36 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+      </g>
+    </svg>`,
+
+    batman: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fluttering cape -->
+      <path class="mascot-cape" d="M38 66 L16 122 Q36 112 52 122 Q65 112 78 122 Q94 112 114 122 L92 66 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Legs -->
+      <g class="astro-leg-l">
+        <rect x="46" y="102" width="14" height="28" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+        <rect x="45" y="120" width="16" height="11" rx="5" fill="#0f172a"/>
+      </g>
+      <g class="astro-leg-r">
+        <rect x="70" y="102" width="14" height="28" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+        <rect x="69" y="120" width="16" height="11" rx="5" fill="#0f172a"/>
+      </g>
+      <!-- Arms -->
+      <g class="astro-arm-l">
+        <path d="M42 76 C28 80, 22 92, 26 101" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M88 76 C102 80, 108 92, 104 101" stroke="#1e293b" stroke-width="11" stroke-linecap="round"/>
+      </g>
+      <!-- Torso -->
+      <rect x="41" y="65" width="48" height="41" rx="13" fill="#475569" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- Utility belt -->
+      <rect x="42" y="93" width="46" height="7" rx="3" fill="#eab308" stroke="#0f172a" stroke-width="1.5"/>
+      <rect x="60" y="92" width="10" height="9" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="1.4"/>
+      <!-- Bat emblem -->
+      <ellipse cx="65" cy="79" rx="11" ry="6.5" fill="#facc15" stroke="#0f172a" stroke-width="1.6"/>
+      <path d="M57 79 Q61 75 65 78 Q69 75 73 79 Q69 81 65 82 Q61 81 57 79 Z" fill="#0f172a"/>
+      <!-- Cowl with bat ears -->
+      <path d="M40 36 L42 10 L54 24 Q65 20 76 24 L88 10 L90 36 C91 54, 80 67, 65 67 C50 67, 39 54, 40 36 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- Chin / lower face -->
+      <path d="M51 51 Q65 55 79 51 C78 61, 72 65, 65 65 C58 65, 52 61, 51 51 Z" fill="#f1c29b"/>
+      <line x1="60" y1="58" x2="70" y2="58" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      <!-- Glowing white eyes -->
+      <g class="mascot-eyes">
+        <polygon class="astro-led" points="48,41 59,44 50,46" fill="#f8fafc"/>
+        <polygon class="astro-led" points="82,41 71,44 80,46" fill="#f8fafc"/>
+      </g>
+    </svg>`,
+
+    doraemon: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bamboo-copter (chong chóng tre) -->
+      <rect x="63" y="8" width="4" height="12" rx="2" fill="#facc15" stroke="#92400e" stroke-width="1.2"/>
+      <ellipse class="mascot-propeller" cx="65" cy="9" rx="22" ry="3.5" fill="#fde047" stroke="#b45309" stroke-width="1.4"/>
+      <circle cx="65" cy="9" r="3" fill="#f59e0b"/>
+      <!-- Feet -->
+      <g class="astro-leg-l">
+        <ellipse cx="52" cy="126" rx="13" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+      </g>
+      <g class="astro-leg-r">
+        <ellipse cx="78" cy="126" rx="13" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+      </g>
+      <!-- Arms -->
+      <g class="astro-arm-l">
+        <path d="M40 80 C25 76, 20 86, 24 94" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="23" cy="95" r="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M90 80 C105 74, 110 62, 105 54" stroke="#0ea5e9" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="105" cy="53" r="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      </g>
+      <!-- Round body -->
+      <rect x="38" y="68" width="54" height="54" rx="22" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.4"/>
+      <!-- White belly + 4D pocket -->
+      <ellipse cx="65" cy="96" rx="20" ry="18" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M51 95 L79 95 A14 13 0 0 1 51 95 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- Red collar & golden bell -->
+      <rect x="42" y="66" width="46" height="7" rx="3.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="65" cy="74" r="6" fill="#facc15" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="65" cy="75.5" r="1.6" fill="#0f172a"/>
+      <!-- Head -->
+      <circle cx="65" cy="44" r="27" fill="#0ea5e9" stroke="#0f172a" stroke-width="2.4"/>
+      <ellipse cx="65" cy="49" rx="22" ry="19" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- Eyes -->
+      <ellipse cx="58" cy="36" rx="5.5" ry="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <ellipse cx="72" cy="36" rx="5.5" ry="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+      <g class="mascot-eyes">
+        <circle cx="60" cy="37" r="2.2" fill="#0f172a"/>
+        <circle cx="70" cy="37" r="2.2" fill="#0f172a"/>
+      </g>
+      <!-- Red nose & smile -->
+      <circle cx="65" cy="44" r="4.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.6"/>
+      <line x1="65" y1="48.5" x2="65" y2="58" stroke="#0f172a" stroke-width="1.8"/>
+      <path d="M51 55 Q65 65 79 55" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Whiskers -->
+      <path d="M43 46 L54 48 M42 51 L54 51 M43 56 L54 54 M87 46 L76 48 M88 51 L76 51 M87 56 L76 54" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+
+    goku: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Flying Nimbus (Cân Đẩu Vân) -->
+      <g class="mascot-cloud">
+        <path d="M18 128 C12 128, 10 116, 20 114 C22 103, 38 100, 46 108 C54 98, 76 98, 84 108 C94 101, 109 105, 110 115 C120 117, 118 129, 108 129 L24 129 Z" fill="#facc15" stroke="#d97706" stroke-width="2.2"/>
+        <path d="M26 122 Q45 117 65 122 Q86 117 104 122" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- Boots -->
+      <rect x="47" y="102" width="13" height="14" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="70" y="102" width="13" height="14" rx="5" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>
+      <!-- Arms -->
+      <g class="astro-arm-l">
+        <path d="M42 78 C28 74, 22 82, 26 92" stroke="#f5c29b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="26" cy="92" r="5" fill="#1d4ed8"/>
+      </g>
+      <g class="astro-arm-r">
+        <path d="M88 78 C102 70, 108 58, 102 48" stroke="#f5c29b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="102" cy="48" r="5" fill="#1d4ed8"/>
+      </g>
+      <!-- Orange Gi -->
+      <rect x="42" y="66" width="46" height="40" rx="13" fill="#f97316" stroke="#0f172a" stroke-width="2.2"/>
+      <!-- Blue undershirt V & belt -->
+      <path d="M55 66 L65 78 L75 66 Z" fill="#1d4ed8"/>
+      <rect x="42" y="92" width="46" height="7" rx="3" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.6"/>
+      <!-- Spiky Black Hair -->
+      <path d="M36 44 L22 34 L38 30 L28 16 L49 22 L56 6 L68 18 L82 8 L83 24 L103 18 L93 32 L108 38 L92 46 C92 60, 80 68, 65 68 C50 68, 38 60, 36 44 Z" fill="#111827" stroke="#030712" stroke-width="2"/>
+      <!-- Face -->
+      <circle cx="65" cy="47" r="20" fill="#f5c29b" stroke="#0f172a" stroke-width="2"/>
+      <!-- Hair bangs -->
+      <path d="M46 40 L54 28 L59 39 L66 27 L72 39 L79 29 L84 41 Q65 34 46 40 Z" fill="#111827"/>
+      <!-- Confident eyes & grin -->
+      <g class="mascot-eyes">
+        <circle cx="57" cy="48" r="2.8" fill="#0f172a"/>
+        <circle cx="73" cy="48" r="2.8" fill="#0f172a"/>
+      </g>
+      <path d="M53 43 L61 45 M77 43 L69 45" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M59 56 Q65 61 71 56" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>`,
+
+    pikachu: `<svg class="astro-mascot" viewBox="0 0 130 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floating balloons -->
+      <g class="mascot-cloud">
+        <line x1="65" y1="68" x2="46" y2="28" stroke="#e2e8f0" stroke-width="1.4"/>
+        <line x1="65" y1="68" x2="65" y2="22" stroke="#e2e8f0" stroke-width="1.4"/>
+        <line x1="65" y1="68" x2="84" y2="28" stroke="#e2e8f0" stroke-width="1.4"/>
+        <circle cx="44" cy="20" r="10" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+        <circle cx="65" cy="14" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+        <circle cx="86" cy="20" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+      </g>
+      <!-- Lightning tail -->
+      <path class="astro-arm-r" d="M84 114 L100 104 L94 96 L114 82 L106 106 L112 112 L88 122 Z" fill="#facc15" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Ears -->
+      <path d="M46 62 L32 34 L56 54 Z" fill="#facc15" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M32 34 L42 42 L37 46 Z" fill="#111827"/>
+      <path d="M84 62 L98 34 L74 54 Z" fill="#facc15" stroke="#854d0e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M98 34 L88 42 L93 46 Z" fill="#111827"/>
+      <!-- Round yellow body -->
+      <ellipse cx="65" cy="108" rx="23" ry="24" fill="#facc15" stroke="#854d0e" stroke-width="2.2"/>
+      <!-- Cute feet -->
+      <ellipse cx="53" cy="132" rx="7" ry="4.5" fill="#facc15" stroke="#854d0e" stroke-width="1.8"/>
+      <ellipse cx="77" cy="132" rx="7" ry="4.5" fill="#facc15" stroke="#854d0e" stroke-width="1.8"/>
+      <!-- Head -->
+      <circle cx="65" cy="75" r="24" fill="#facc15" stroke="#854d0e" stroke-width="2.2"/>
+      <!-- Eyes -->
+      <g class="mascot-eyes">
+        <circle cx="56" cy="73" r="3.6" fill="#111827"/>
+        <circle cx="55" cy="71.8" r="1.2" fill="#ffffff"/>
+        <circle cx="74" cy="73" r="3.6" fill="#111827"/>
+        <circle cx="73" cy="71.8" r="1.2" fill="#ffffff"/>
+      </g>
+      <!-- Rosy red cheeks -->
+      <circle class="astro-led" cx="48" cy="81" r="4.8" fill="#ef4444"/>
+      <circle class="astro-led" cx="82" cy="81" r="4.8" fill="#ef4444"/>
+      <!-- Nose & smile -->
+      <polygon points="63,77 67,77 65,79.5" fill="#111827"/>
+      <path d="M59 83 Q62 86 65 83 Q68 86 71 83" stroke="#111827" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </svg>`,
+  };
+
+  const MASCOT_ITEMS = [
+    { id: "astronaut", name: "Phi hành gia", cat: "Vũ trụ" },
+    { id: "ironman", name: "Iron Man", cat: "Siêu anh hùng" },
+    { id: "spiderman", name: "Spider-Man", cat: "Siêu anh hùng" },
+    { id: "batman", name: "Batman", cat: "Siêu anh hùng" },
+    { id: "doraemon", name: "Doraemon", cat: "Hoạt hình" },
+    { id: "goku", name: "Son Goku", cat: "Anime" },
+    { id: "pikachu", name: "Pikachu", cat: "Hoạt hình" },
+    { id: "custom", name: "Ảnh / GIF riêng", cat: "Tự tải lên" },
+    { id: "none", name: "Tắt nhân vật", cat: "Chỉ sao" },
+  ];
+
+  const mascotPhys = {
+    x: 80,
+    y: 70,
+    vx: 28,
+    vy: 17,
+    angle: -6,
+    vAngle: 7,
+    spinBoost: 0,
+    bobPhase: 0,
+    eyeX: 0,
+    eyeY: 0,
+    cursorX: 0,
+    cursorY: 0,
+    hasCursor: false,
+    nextBlink: performance.now() + 3200,
+    blinkUntil: 0,
+    dragging: false,
+    pointerId: null,
+    grabOffsetX: 0,
+    grabOffsetY: 0,
+    lastPx: 0,
+    lastPy: 0,
+    lastPt: 0,
+    dragVx: 0,
+    dragVy: 0,
+    initialized: false,
+    lastFrame: performance.now(),
+  };
+
+  const MASCOT_ITEM_SVGS = {
+    astronaut: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mini Satellite -->
+      <rect x="5" y="16" width="12" height="16" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+      <rect x="31" y="16" width="12" height="16" rx="2" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+      <line x1="17" y1="24" x2="31" y2="24" stroke="#cbd5e1" stroke-width="2.5"/>
+      <rect x="19" y="17" width="10" height="14" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+      <line x1="24" y1="17" x2="24" y2="10" stroke="#e2e8f0" stroke-width="1.8"/>
+      <circle cx="24" cy="9" r="2.6" fill="#22c55e"/>
+    </svg>`,
+    ironman: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Arc Reactor -->
+      <circle cx="24" cy="24" r="19" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="24" cy="24" r="12" fill="#0ea5e9" fill-opacity="0.45" stroke="#7dd3fc" stroke-width="2"/>
+      <polygon points="24,13 33,29 15,29" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="24" cy="24" r="4" fill="#ffffff"/>
+    </svg>`,
+    spiderman: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Spider Web Emblem -->
+      <circle cx="24" cy="24" r="18" fill="#dc2626" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M24 6 L24 42 M6 24 L42 24 M11 11 L37 37 M37 11 L11 37" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.4"/>
+      <circle cx="24" cy="24" r="10" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3" fill="none"/>
+      <circle cx="24" cy="24" r="4.5" fill="#0f172a"/>
+    </svg>`,
+    batman: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Golden Batarang -->
+      <path d="M4 21 C10 17, 16 18, 20 22 L22 15 L24 19 L26 15 L28 22 C32 18, 38 17, 44 21 C38 26, 33 27, 30 33 C27 29, 25 29, 24 34 C23 29, 21 29, 18 33 C15 27, 10 26, 4 21 Z" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+    </svg>`,
+    doraemon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Dorayaki Pancake -->
+      <ellipse cx="24" cy="28" rx="18" ry="10" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+      <ellipse cx="24" cy="24" rx="17" ry="6" fill="#451a03"/>
+      <ellipse cx="24" cy="20" rx="18" ry="10" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+      <path d="M13 17 Q24 12 35 17" stroke="#fde68a" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+    goku: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 4-Star Dragon Ball -->
+      <defs>
+        <radialGradient id="dball" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="55%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#c2410c"/>
+        </radialGradient>
+      </defs>
+      <circle cx="24" cy="24" r="18" fill="url(#dball)" stroke="#9a3412" stroke-width="2"/>
+      <circle cx="19" cy="19" r="2.4" fill="#dc2626"/>
+      <circle cx="29" cy="19" r="2.4" fill="#dc2626"/>
+      <circle cx="20" cy="29" r="2.4" fill="#dc2626"/>
+      <circle cx="29" cy="28" r="2.4" fill="#dc2626"/>
+      <path d="M13 15 Q18 10 25 11" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`,
+    pikachu: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Poké Ball -->
+      <circle cx="24" cy="24" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+      <path d="M6 24 A18 18 0 0 1 42 24 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.4"/>
+      <line x1="6" y1="24" x2="42" y2="24" stroke="#0f172a" stroke-width="3.2"/>
+      <circle cx="24" cy="24" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+      <circle cx="24" cy="24" r="2.4" fill="#e2e8f0"/>
+    </svg>`,
+    custom: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Energy Star -->
+      <polygon points="24,5 29.5,17.5 43,19 32.8,28 35.8,41.5 24,34.5 12.2,41.5 15.2,28 5,19 18.5,17.5" fill="#facc15" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+    </svg>`,
+  };
+
+  const mascotItemState = {
+    mode: "home", // "home" | "dragging" | "chasing" | "returning"
+    x: 0,
+    y: 0,
+    initialized: false,
+    pointerId: null,
+    grabOffsetX: 0,
+    grabOffsetY: 0,
+    chaseStart: 0,
+    returnStart: 0,
+    returnDuration: 3200,
+    returnFromX: 0,
+    returnFromY: 0,
+  };
+
+  function getEarthHomePos() {
+    const stageW = mainStageEl ? mainStageEl.clientWidth : window.innerWidth;
+    const stageH = mainStageEl ? mainStageEl.clientHeight : window.innerHeight;
+    const earthW = bgEarthEl ? (bgEarthEl.offsetWidth || 112) : 112;
+    const earthH = bgEarthEl ? (bgEarthEl.offsetHeight || 112) : 112;
+    const itemW = mascotItemEl ? (mascotItemEl.offsetWidth || 46) : 46;
+    const itemH = mascotItemEl ? (mascotItemEl.offsetHeight || 46) : 46;
+    const earthRight = stageW <= 720 ? 14 : 34;
+    const earthBottom = stageW <= 720 ? 14 : 24;
+    return {
+      x: Math.max(8, stageW - earthRight - earthW * 0.52 - itemW / 2),
+      y: Math.max(8, stageH - earthBottom - earthH * 0.92 - itemH / 2),
+      earthCenterX: stageW - earthRight - earthW / 2,
+      earthCenterY: stageH - earthBottom - earthH / 2,
+      itemW,
+      itemH,
+    };
+  }
+
+  function syncMascotItemTransform(now = performance.now()) {
+    if (!mascotItemEl) return;
+    const bob = mascotItemState.mode === "home" ? Math.sin(now * 0.0032) * 4.5 : 0;
+    const scale = mascotItemState.mode === "dragging" ? 1.15 : (mascotItemState.mode === "returning" ? 0.92 : 1);
+    const rot = mascotItemState.mode === "home" ? Math.sin(now * 0.002) * 8 : 0;
+    mascotItemEl.style.transform = `translate3d(${mascotItemState.x.toFixed(1)}px, ${(mascotItemState.y + bob).toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${scale})`;
+  }
+
+  function renderMascot(mascotId, customUrl = "") {
+    if (!mascotOrbit) return;
+    const id = mascotId || "astronaut";
+    if (id === "none") {
+      mascotOrbit.innerHTML = "";
+      mascotOrbit.style.display = "none";
+      if (bgEarthEl) bgEarthEl.style.display = "none";
+      if (mascotItemEl) mascotItemEl.style.display = "none";
+      return;
+    }
+    mascotOrbit.style.display = "";
+    if (bgEarthEl) bgEarthEl.style.display = "";
+    if (mascotItemEl) {
+      mascotItemEl.style.display = "";
+      mascotItemEl.innerHTML = MASCOT_ITEM_SVGS[id] || MASCOT_ITEM_SVGS.astronaut;
+    }
+    if (id === "custom" && customUrl && customUrl.startsWith("data:image/")) {
+      mascotOrbit.innerHTML = `<div class="astro-mascot mascot-custom-wrap"><img class="mascot-custom-img" src="${customUrl}" alt="Custom Mascot"></div>`;
+    } else {
+      mascotOrbit.innerHTML = MASCOT_SVGS[id] || MASCOT_SVGS.astronaut;
+    }
+    if (typeof syncMascotTransform === "function") syncMascotTransform();
+    syncMascotItemTransform();
+  }
+
+  function renderMascotGrid() {
+    if (!mascotGrid) return;
+    mascotGrid.innerHTML = "";
+    MASCOT_ITEMS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mascot-card" + (draftAppearance.mascot === item.id ? " active" : "");
+      let thumbHtml = "";
+      if (item.id === "none") {
+        thumbHtml = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;opacity:0.75;"><circle cx="12" cy="12" r="9"></circle><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line></svg>`;
+      } else if (item.id === "custom") {
+        if (draftAppearance.mascot_custom_url) {
+          thumbHtml = `<img src="${draftAppearance.mascot_custom_url}" alt="Custom">`;
+        } else {
+          thumbHtml = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px;opacity:0.85;"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
+        }
+      } else {
+        thumbHtml = MASCOT_SVGS[item.id].replace('class="astro-mascot"', "");
+      }
+      btn.innerHTML = `
+        <span class="mascot-thumb">${thumbHtml}</span>
+        <span class="mascot-name">${item.name}</span>
+        <span class="mascot-cat">${item.cat}</span>
+      `;
+      btn.addEventListener("click", () => {
+        if (item.id === "custom" && !draftAppearance.mascot_custom_url) {
+          mascotFileInput.click();
+          return;
+        }
+        draftAppearance.mascot = item.id;
+        renderMascotGrid();
+        renderMascot(draftAppearance.mascot, draftAppearance.mascot_custom_url);
+      });
+      mascotGrid.appendChild(btn);
+    });
+  }
+
+  mascotUploadBtn.addEventListener("click", () => mascotFileInput.click());
+  mascotFileInput.addEventListener("change", () => {
+    const file = mascotFileInput.files && mascotFileInput.files[0];
+    mascotFileInput.value = "";
+    if (!file) return;
+    const isGif = file.type === "image/gif";
+    if (isGif) {
+      if (file.size > 420 * 1024) {
+        showToast("Ảnh GIF quá lớn (tối đa 420KB). Hãy chọn GIF nhẹ hơn hoặc ảnh PNG nhé!", "warn", 3800);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftAppearance.mascot_custom_url = String(reader.result || "");
+        draftAppearance.mascot = "custom";
+        renderMascotGrid();
+        renderMascot(draftAppearance.mascot, draftAppearance.mascot_custom_url);
+      };
+      reader.readAsDataURL(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 220;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        draftAppearance.mascot_custom_url = canvas.toDataURL("image/png");
+        draftAppearance.mascot = "custom";
+        renderMascotGrid();
+        renderMascot(draftAppearance.mascot, draftAppearance.mascot_custom_url);
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
 
   function hexToRgb(hex) {
     const clean = (hex || "#006400").replace("#", "");
@@ -2739,7 +3910,15 @@
     if (metaTheme) metaTheme.setAttribute("content", accent);
 
     if (persistLocal) {
-      localStorage.setItem(APPEARANCE_KEY, JSON.stringify({ theme: isDark ? "dark" : "light", accent_color: accent, bg_color: bg }));
+      try {
+        localStorage.setItem(APPEARANCE_KEY, JSON.stringify({
+          theme: isDark ? "dark" : "light",
+          accent_color: accent,
+          bg_color: bg,
+          mascot: savedAppearance.mascot || "astronaut",
+          mascot_custom_url: savedAppearance.mascot_custom_url || "",
+        }));
+      } catch (_) {}
     }
   }
 
@@ -2765,6 +3944,7 @@
     document.querySelectorAll("#bg-swatches .swatch").forEach(btn => {
       btn.classList.toggle("selected", btn.dataset.color.toLowerCase() === app.bg_color.toLowerCase());
     });
+    renderMascotGrid();
   }
 
   // Áp dụng ngay từ localStorage để không bị chớp màu khi F5
@@ -2774,6 +3954,7 @@
   } catch (_) {}
   draftAppearance = { ...savedAppearance };
   applyAppearance(savedAppearance.theme, savedAppearance.accent_color, savedAppearance.bg_color);
+  renderMascot(savedAppearance.mascot, savedAppearance.mascot_custom_url);
 
   themeDarkBtn.addEventListener("click", () => {
     draftAppearance.theme = "dark";
@@ -2846,6 +4027,7 @@
     draftAppearance = { ...DEFAULT_APPEARANCE };
     syncAppearanceInputs(draftAppearance);
     applyAppearance(draftAppearance.theme, draftAppearance.accent_color, draftAppearance.bg_color);
+    renderMascot(draftAppearance.mascot, draftAppearance.mascot_custom_url);
   });
 
   const MODEL_ICONS = {
@@ -2945,10 +4127,13 @@
         theme: s.theme || savedAppearance.theme || "dark",
         accent_color: s.accent_color || savedAppearance.accent_color || "#006400",
         bg_color: s.bg_color || savedAppearance.bg_color || ((s.theme || savedAppearance.theme) === "light" ? "#eef6ef" : "#010c03"),
+        mascot: s.mascot || savedAppearance.mascot || "astronaut",
+        mascot_custom_url: s.mascot_custom_url !== undefined ? s.mascot_custom_url : (savedAppearance.mascot_custom_url || ""),
       };
       draftAppearance = { ...savedAppearance };
       syncAppearanceInputs(savedAppearance);
       applyAppearance(savedAppearance.theme, savedAppearance.accent_color, savedAppearance.bg_color, true);
+      renderMascot(savedAppearance.mascot, savedAppearance.mascot_custom_url);
     } catch (_) {}
   }
 
@@ -2956,13 +4141,333 @@
     settingsStatus.textContent = "";
     draftAppearance = { ...savedAppearance };
     syncAppearanceInputs(draftAppearance);
+    loadMemories();
     settingsModal.classList.add("open");
+  }
+
+  async function loadMemories() {
+    try {
+      const res = await fetch("/api/memories");
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data.memories) ? data.memories : [];
+      memoryListEl.innerHTML = "";
+      if (!items.length) {
+        memoryListEl.innerHTML = `<div class="field-hint">Chưa có ký ức nào. Nhắn "Nhớ giúp tôi..." trong chat hoặc thêm bên dưới.</div>`;
+        return;
+      }
+      items.forEach(m => {
+        const row = document.createElement("div");
+        row.className = "memory-item";
+        const txt = document.createElement("span");
+        txt.textContent = m.content;
+        const rm = document.createElement("button");
+        rm.type = "button";
+        rm.className = "sess-btn danger";
+        rm.title = "Xóa ký ức này";
+        rm.innerHTML = TRASH_SVG;
+        rm.addEventListener("click", async () => {
+          try {
+            const r = await fetch(`/api/memories/${m.id}`, { method: "DELETE" });
+            if (r.ok) loadMemories();
+          } catch (_) {}
+        });
+        row.appendChild(txt);
+        row.appendChild(rm);
+        memoryListEl.appendChild(row);
+      });
+    } catch (_) {}
+  }
+
+  async function addMemoryFromInput() {
+    const val = memoryNewInput.value.trim();
+    if (!val) return;
+    try {
+      const res = await fetch("/api/memories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: val }),
+      });
+      if (res.ok) {
+        memoryNewInput.value = "";
+        loadMemories();
+      }
+    } catch (_) {}
+  }
+
+  memoryAddBtn.addEventListener("click", addMemoryFromInput);
+  memoryNewInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); addMemoryFromInput(); }
+  });
+
+  // --- Live Code Preview Modal ---
+  function openCodePreview(lang, code) {
+    previewTitle.textContent = `▶ Xem trước trực tiếp (${(lang || "HTML").toUpperCase()})`;
+    const isSvg = (lang || "").toLowerCase() === "svg" || code.trim().toLowerCase().startsWith("<svg");
+    previewFrame.srcdoc = isSvg
+      ? `<!doctype html><html><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1117;">${code}</body></html>`
+      : code;
+    previewModal.classList.add("open");
+  }
+  function closeCodePreview() {
+    previewModal.classList.remove("open");
+    previewFrame.srcdoc = "";
+  }
+  previewClose.addEventListener("click", closeCodePreview);
+  previewModal.addEventListener("click", (e) => { if (e.target === previewModal) closeCodePreview(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCodePreview(); });
+
+  exportBtn.addEventListener("click", async () => {
+    if (!activeSessionId) return;
+    try {
+      const res = await fetch(`/api/sessions/${encodeURIComponent(activeSessionId)}/export`);
+      if (!res.ok) {
+        showToast("Không thể xuất cuộc trò chuyện — hãy bấm ↻ Tải lại server.", "warn", 3800);
+        return;
+      }
+      const blob = await res.blob();
+      const activeObj = sessions.find(s => s.id === activeSessionId);
+      const rawName = (activeObj?.title || "jarvis_chat").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 60);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${rawName}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`⬇ Đã xuất "${rawName}.md"`);
+    } catch (_) {
+      showToast("Lỗi kết nối khi xuất cuộc trò chuyện.", "warn");
+    }
+  });
+
+  // --- Hands-Free Voice Mode ---
+  voiceModeBtn.addEventListener("click", () => {
+    if (!SpeechRec) {
+      showToast("Trình duyệt chưa hỗ trợ nhận diện giọng nói. Hãy dùng Chrome hoặc Edge.", "warn", 3800);
+      return;
+    }
+    handsFreeMode = !handsFreeMode;
+    voiceModeBtn.classList.toggle("active-mode", handsFreeMode);
+    voiceModeBtn.title = handsFreeMode
+      ? "Chế độ hội thoại rảnh tay ĐANG BẬT (tự nghe, tự gửi & tự đọc — bấm để tắt)"
+      : "Chế độ hội thoại rảnh tay (tự nghe, tự gửi & tự đọc)";
+    if (handsFreeMode) {
+      showToast("🎧 Đã bật chế độ rảnh tay — hãy nói câu hỏi của bạn");
+      if (!isRecording && !isLoading) {
+        micBtn.click();
+      }
+    } else {
+      showToast("🎧 Đã tắt chế độ rảnh tay");
+      stopSpeaking();
+      if (isRecording && speechRecognition) {
+        manualStopRecording = true;
+        speechRecognition.stop();
+      }
+    }
+  });
+
+  // --- Tasks / To-Do Manager ---
+  async function loadTasks() {
+    try {
+      const res = await fetch("/api/tasks");
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data.tasks) ? data.tasks : [];
+      const openCount = items.filter(t => !t.done).length;
+      tasksBadge.textContent = String(openCount);
+      tasksBadge.classList.toggle("show", openCount > 0);
+
+      tasksListEl.innerHTML = "";
+      if (!items.length) {
+        tasksListEl.innerHTML = `<div class="field-hint">Chưa có việc cần làm nào. Hãy thêm ở trên hoặc nhắn "Nhắc tôi..." trong chat.</div>`;
+        return;
+      }
+      items.forEach(t => {
+        const row = document.createElement("div");
+        row.className = "task-item" + (t.done ? " done" : "");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = Boolean(t.done);
+        cb.addEventListener("change", async () => {
+          await fetch(`/api/tasks/${t.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ done: cb.checked }),
+          });
+          loadTasks();
+        });
+        const title = document.createElement("span");
+        title.className = "task-title";
+        title.textContent = t.title;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "sess-btn danger";
+        del.innerHTML = TRASH_SVG;
+        del.title = "Xóa";
+        del.addEventListener("click", async () => {
+          await fetch(`/api/tasks/${t.id}`, { method: "DELETE" });
+          loadTasks();
+        });
+        row.appendChild(cb);
+        row.appendChild(title);
+        row.appendChild(del);
+        tasksListEl.appendChild(row);
+      });
+    } catch (_) {}
+  }
+
+  async function addTaskFromInput() {
+    const val = taskNewInput.value.trim();
+    if (!val) return;
+    const res = await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: val }),
+    });
+    if (res.ok) {
+      taskNewInput.value = "";
+      loadTasks();
+    }
+  }
+
+  tasksBtn.addEventListener("click", () => { loadTasks(); tasksModal.classList.add("open"); taskNewInput.focus(); });
+  tasksClose.addEventListener("click", () => tasksModal.classList.remove("open"));
+  tasksModal.addEventListener("click", (e) => { if (e.target === tasksModal) tasksModal.classList.remove("open"); });
+  taskAddBtn.addEventListener("click", addTaskFromInput);
+  taskNewInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addTaskFromInput(); } });
+
+  // --- Personal Knowledge Base (RAG) Manager ---
+  async function loadKB() {
+    try {
+      const res = await fetch("/api/kb");
+      if (!res.ok) return;
+      const data = await res.json();
+      const docs = Array.isArray(data.docs) ? data.docs : [];
+      kbBadge.textContent = String(docs.length);
+      kbBadge.classList.toggle("show", docs.length > 0);
+
+      kbListEl.innerHTML = "";
+      if (!docs.length) {
+        kbListEl.innerHTML = `<div class="field-hint">Kho tài liệu đang trống. Hãy tải lên ghi chú, giáo trình hoặc tài liệu dự án của bạn!</div>`;
+        return;
+      }
+      docs.forEach(d => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+        const info = document.createElement("div");
+        info.className = "task-title";
+        info.innerHTML = `<strong>${escapeHtml(d.filename)}</strong><div class="field-hint">${Number(d.char_count).toLocaleString()} ký tự</div>`;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "sess-btn danger";
+        del.innerHTML = TRASH_SVG;
+        del.title = "Xóa tài liệu";
+        del.addEventListener("click", async () => {
+          await fetch(`/api/kb/${d.id}`, { method: "DELETE" });
+          loadKB();
+        });
+        row.appendChild(info);
+        row.appendChild(del);
+        kbListEl.appendChild(row);
+      });
+    } catch (_) {}
+  }
+
+  kbBtn.addEventListener("click", () => { kbStatus.textContent = ""; loadKB(); kbModal.classList.add("open"); });
+  kbClose.addEventListener("click", () => kbModal.classList.remove("open"));
+  kbModal.addEventListener("click", (e) => { if (e.target === kbModal) kbModal.classList.remove("open"); });
+  kbUploadBtn.addEventListener("click", () => kbFileInput.click());
+  kbFileInput.addEventListener("change", async () => {
+    const files = Array.from(kbFileInput.files || []);
+    kbFileInput.value = "";
+    for (const file of files) {
+      kbStatus.textContent = `Đang nạp ${file.name}...`;
+      const dataUrl = await new Promise((resolve) => {
+        const rd = new FileReader();
+        rd.onload = () => resolve(String(rd.result || ""));
+        rd.readAsDataURL(file);
+      });
+      const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+      try {
+        const res = await fetch("/api/kb", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: file.name, mime_type: file.type || "text/plain", data_b64: b64 }),
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.detail || "Lỗi tải lên");
+        kbStatus.textContent = `✓ Đã nạp ${file.name}`;
+      } catch (err) {
+        kbStatus.textContent = `Lỗi: ${err.message}`;
+      }
+    }
+    loadKB();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      tasksModal.classList.remove("open");
+      kbModal.classList.remove("open");
+    }
+  });
+
+  // --- Slash Command Palette ---
+  const SLASH_COMMANDS = [
+    { cmd: "/tomtat", desc: "Tóm tắt nội dung ngắn gọn theo gạch đầu dòng", prefix: "Hãy tóm tắt chi tiết nội dung sau theo các ý chính: " },
+    { cmd: "/dich", desc: "Dịch tự nhiên sang tiếng Việt hoặc tiếng Anh", prefix: "Hãy dịch tự nhiên đoạn sau sang tiếng Việt (nếu là tiếng Việt thì dịch sang tiếng Anh): " },
+    { cmd: "/giaithich", desc: "Giải thích dễ hiểu kèm ví dụ thực tế", prefix: "Hãy giải thích thật dễ hiểu kèm ví dụ thực tế về: " },
+    { cmd: "/code", desc: "Viết code sạch, có chú thích và xử lý lỗi", prefix: "Hãy viết code hoàn chỉnh, sạch sẽ và có chú thích cho yêu cầu: " },
+    { cmd: "/sosanh", desc: "So sánh ưu/nhược điểm dưới dạng bảng Markdown", prefix: "Hãy so sánh chi tiết dưới dạng bảng Markdown giữa: " },
+    { cmd: "/word", desc: "Tạo và xuất file Word (.docx)", prefix: "Tạo file Word báo cáo chi tiết về: " },
+    { cmd: "/excel", desc: "Tạo và xuất file Excel (.xlsx)", prefix: "Xuất file Excel bảng dữ liệu chi tiết về: " },
+    { cmd: "/pdf", desc: "Tạo và xuất file PDF (.pdf)", prefix: "Tạo file PDF tài liệu tổng hợp về: " },
+    { cmd: "/ve", desc: "Tạo hình ảnh minh họa bằng AI", prefix: "Vẽ cho tôi hình ảnh: " },
+    { cmd: "/nho", desc: "Lưu thông tin cá nhân vào Auto-Memory", prefix: "Nhớ giúp tôi là " },
+  ];
+  let slashIndex = 0;
+  let filteredSlash = [];
+
+  function renderSlashMenu() {
+    const val = input.value;
+    if (!val.startsWith("/") || val.includes(" ") || val.includes("\n")) {
+      slashMenu.classList.remove("open");
+      filteredSlash = [];
+      return;
+    }
+    const q = val.toLowerCase();
+    filteredSlash = SLASH_COMMANDS.filter(c => c.cmd.startsWith(q));
+    if (!filteredSlash.length) {
+      slashMenu.classList.remove("open");
+      return;
+    }
+    slashIndex = Math.min(slashIndex, filteredSlash.length - 1);
+    slashMenu.innerHTML = "";
+    filteredSlash.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "slash-item" + (idx === slashIndex ? " active" : "");
+      btn.innerHTML = `<span class="slash-cmd">${escapeHtml(item.cmd)}</span><span class="slash-desc">${escapeHtml(item.desc)}</span>`;
+      btn.addEventListener("click", () => applySlashCommand(item));
+      slashMenu.appendChild(btn);
+    });
+    slashMenu.classList.add("open");
+  }
+
+  function applySlashCommand(item) {
+    input.value = item.prefix;
+    slashMenu.classList.remove("open");
+    filteredSlash = [];
+    updateTextarea();
+    input.focus();
   }
   function closeSettingsModal(revert = true) {
     settingsModal.classList.remove("open");
     if (revert) {
       draftAppearance = { ...savedAppearance };
       applyAppearance(savedAppearance.theme, savedAppearance.accent_color, savedAppearance.bg_color);
+      renderMascot(savedAppearance.mascot, savedAppearance.mascot_custom_url);
     }
   }
 
@@ -3011,11 +4516,14 @@
           theme: draftAppearance.theme,
           accent_color: draftAppearance.accent_color,
           bg_color: draftAppearance.bg_color,
+          mascot: draftAppearance.mascot,
+          mascot_custom_url: draftAppearance.mascot_custom_url || "",
         }),
       });
       if (!res.ok) throw new Error();
       savedAppearance = { ...draftAppearance };
       applyAppearance(savedAppearance.theme, savedAppearance.accent_color, savedAppearance.bg_color, true);
+      renderMascot(savedAppearance.mascot, savedAppearance.mascot_custom_url);
       settingsStatus.textContent = "✓ Đã lưu cài đặt!";
       setTimeout(() => closeSettingsModal(false), 600);
     } catch (_) {
@@ -3060,6 +4568,7 @@
   const STOP_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"></rect></svg>`;
   const SPEAK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
   const TRASH_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`;
+  const PIN_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"></line><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path></svg>`;
 
   // --- Sidebar Controls ---
   function isMobile() { return window.innerWidth <= 768; }
@@ -3282,9 +4791,14 @@
       if (cbMatch) {
         closeList();
         const block = codeBlocks[Number(cbMatch[1])];
+        const lowLang = (block.lang || "").toLowerCase();
+        const canPreview = lowLang === "html" || lowLang === "svg";
+        const previewBtnHtml = canPreview
+          ? `<button type="button" class="code-copy-btn code-preview-btn" data-code-idx="${cbMatch[1]}" title="Xem trước trực tiếp">▶ Xem trước</button>`
+          : "";
         html.push(
           `<div class="code-wrap">` +
-          `<div class="code-header"><span>${escapeHtml(block.lang)}</span><div class="code-header-actions"><button type="button" class="code-copy-btn" data-code-idx="${cbMatch[1]}">Sao chép</button><button type="button" class="code-copy-btn code-dl-btn" data-code-idx="${cbMatch[1]}" title="Tải đoạn mã này thành tệp">⬇ Tải</button></div></div>` +
+          `<div class="code-header"><span>${escapeHtml(block.lang)}</span><div class="code-header-actions">${previewBtnHtml}<button type="button" class="code-copy-btn" data-code-idx="${cbMatch[1]}">Sao chép</button><button type="button" class="code-copy-btn code-dl-btn" data-code-idx="${cbMatch[1]}" title="Tải đoạn mã này thành tệp">⬇ Tải</button></div></div>` +
           `<pre><code>${escapeHtml(block.code)}</code></pre></div>`
         );
         continue;
@@ -3355,6 +4869,7 @@
     activeSessionId = id;
     if (id) localStorage.setItem(ACTIVE_SESSION_KEY, id);
     else localStorage.removeItem(ACTIVE_SESSION_KEY);
+    exportBtn.style.display = id ? "inline-flex" : "none";
     renderSessionList();
   }
 
@@ -3365,7 +4880,9 @@
       const data = await res.json();
       sessions = Array.isArray(data.sessions) ? data.sessions : [];
       renderSessionList();
-    } catch (_) {}
+    } catch (_) {
+      sessionListEl.innerHTML = `<div class="session-empty" style="color:var(--danger-text)">⚠ Không kết nối được J.A.R.V.I.S Server (cổng 8000). Hãy chạy <b>start_jarvis_silent.vbs</b> rồi nhấn Ctrl+R.</div>`;
+    }
   }
 
   function renderSessionList() {
@@ -3389,13 +4906,31 @@
 
       const info = document.createElement("div");
       info.className = "session-info";
+      const pinPrefix = s.pinned ? `<span class="pin-badge" title="Đã ghim">📌</span>` : "";
       info.innerHTML = `
-        <div class="session-title" title="${escapeHtml(s.title)}">${escapeHtml(s.title)}</div>
+        <div class="session-title" title="${escapeHtml(s.title)}">${pinPrefix}${escapeHtml(s.title)}</div>
         <div class="session-time">${escapeHtml(formatRelativeTime(s.updated_at))}</div>
       `;
 
       const actions = document.createElement("div");
       actions.className = "session-actions";
+
+      const pinBtn = document.createElement("button");
+      pinBtn.type = "button";
+      pinBtn.className = "sess-btn" + (s.pinned ? " pinned" : "");
+      pinBtn.title = s.pinned ? "Bỏ ghim" : "Ghim lên đầu";
+      pinBtn.innerHTML = PIN_SVG;
+      pinBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        try {
+          const res = await fetch(`/api/sessions/${encodeURIComponent(s.id)}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pinned: !s.pinned }),
+          });
+          if (res.ok) await fetchSessions();
+        } catch (_) {}
+      });
 
       const renameBtn = document.createElement("button");
       renameBtn.type = "button";
@@ -3436,6 +4971,7 @@
         } catch (_) {}
       });
 
+      actions.appendChild(pinBtn);
       actions.appendChild(renameBtn);
       actions.appendChild(delBtn);
       item.appendChild(info);
@@ -3487,6 +5023,23 @@
   // --- UI Rendering ---
   function scrollToBottom() {
     main.scrollTop = main.scrollHeight;
+  }
+
+  function scrollSmartForRow(row) {
+    if (!row) {
+      scrollToBottom();
+      return;
+    }
+    const mainRect = main.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    const rowTopInMain = rowRect.top - mainRect.top + main.scrollTop;
+    const maxScrollTop = Math.max(0, rowTopInMain - 24);
+    const bottomScrollTop = Math.max(0, main.scrollHeight - main.clientHeight);
+    const targetScroll = Math.min(bottomScrollTop, maxScrollTop);
+    if (main.scrollTop < targetScroll) {
+      main.scrollTop = targetScroll;
+    }
+    updateScrollBtn();
   }
 
   function renderWelcome() {
@@ -3783,6 +5336,28 @@
       pillsRow.appendChild(pill);
     }
 
+    if (data.saved_memory && data.saved_memory.content) {
+      const memPill = document.createElement("div");
+      memPill.className = "query-pill direct";
+      memPill.title = data.saved_memory.content;
+      memPill.textContent = `🧠 Đã ghi nhớ: ${data.saved_memory.content}`;
+      pillsRow.appendChild(memPill);
+    }
+
+    if (data.saved_task && data.saved_task.title) {
+      const taskPill = document.createElement("div");
+      taskPill.className = "query-pill direct";
+      taskPill.textContent = `✅ Đã thêm việc cần làm: ${data.saved_task.title}`;
+      pillsRow.appendChild(taskPill);
+    }
+
+    if (Array.isArray(data.kb_hits) && data.kb_hits.length) {
+      const kbPill = document.createElement("div");
+      kbPill.className = "query-pill direct";
+      kbPill.textContent = `📚 Kho tài liệu: ${data.kb_hits.join(", ")}`;
+      pillsRow.appendChild(kbPill);
+    }
+
     if (pillsRow.children.length) bubble.appendChild(pillsRow);
 
     if (data.youtube && safeUrl(data.youtube.url)) {
@@ -3830,7 +5405,7 @@
     const rendered = renderMarkdown(data.answer || "", data.sources || []);
     body.innerHTML = rendered.html;
 
-    body.querySelectorAll(".code-copy-btn:not(.code-dl-btn)").forEach(btn => {
+    body.querySelectorAll(".code-copy-btn:not(.code-dl-btn):not(.code-preview-btn)").forEach(btn => {
       btn.addEventListener("click", async () => {
         const idx = Number(btn.getAttribute("data-code-idx"));
         const codeText = rendered.codeBlocks[idx]?.code || "";
@@ -3839,6 +5414,14 @@
           btn.textContent = "Đã chép!";
           setTimeout(() => { btn.textContent = "Sao chép"; }, 1500);
         } catch (_) {}
+      });
+    });
+
+    body.querySelectorAll(".code-preview-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-code-idx"));
+        const block = rendered.codeBlocks[idx];
+        if (block) openCodePreview(block.lang, block.code || "");
       });
     });
 
@@ -3910,24 +5493,6 @@
       meta.appendChild(dlBtn);
       card.appendChild(img);
       card.appendChild(meta);
-      bubble.appendChild(card);
-    }
-
-    if (data.article && safeUrl(data.article.url)) {
-      const art = data.article;
-      const artUrl = safeUrl(art.url);
-      const card = document.createElement("a");
-      card.className = "article-card";
-      card.href = artUrl;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-      card.innerHTML = `
-        <div class="article-icon">🔗</div>
-        <div class="article-meta">
-          <div class="article-title">${escapeHtml(art.title || artUrl)}</div>
-          <div class="article-domain">${escapeHtml(art.domain || getDomain(artUrl))} • Mở trang gốc ↗</div>
-        </div>
-      `;
       bubble.appendChild(card);
     }
 
@@ -4041,6 +5606,39 @@
       actions.appendChild(speakBtn);
     }
 
+    // Nút Tạo lại câu trả lời (Regenerate)
+    if (!data._stopped) {
+      const regenBtn = document.createElement("button");
+      regenBtn.type = "button";
+      regenBtn.className = "mini-btn";
+      regenBtn.title = "Tạo lại câu trả lời này với model hiện tại";
+      regenBtn.textContent = "↻ Tạo lại";
+      regenBtn.addEventListener("click", async () => {
+        if (isLoading) return;
+        const prevUserRow = row.previousElementSibling;
+        if (!prevUserRow || !prevUserRow.classList.contains("user")) return;
+        const promptText = prevUserRow.dataset.text || "";
+        if (!promptText) return;
+        const msgId = prevUserRow.dataset.msgId;
+        if (msgId && activeSessionId) {
+          try {
+            await fetch(
+              `/api/sessions/${encodeURIComponent(activeSessionId)}/messages/from/${encodeURIComponent(msgId)}`,
+              { method: "DELETE" }
+            );
+          } catch (_) {}
+        }
+        let node = prevUserRow;
+        while (node) {
+          const next = node.nextElementSibling;
+          node.remove();
+          node = next;
+        }
+        submitQuestion(promptText);
+      });
+      actions.appendChild(regenBtn);
+    }
+
     if (data._stopped && data._retryArgs) {
       const note = document.createElement("div");
       note.className = "stopped-note";
@@ -4060,9 +5658,19 @@
       actions.appendChild(retryBtn);
     }
 
+    if (data.model || data._elapsedSec) {
+      const mObj = data.model ? availableModels.find(m => m.id === data.model) : null;
+      const modelLabel = data.model ? (mObj ? cleanModelLabel(mObj.label) : data.model) : "";
+      const tag = document.createElement("span");
+      tag.className = "model-tag";
+      tag.textContent = [modelLabel, data._elapsedSec ? `${data._elapsedSec}s` : ""].filter(Boolean).join(" • ");
+      actions.appendChild(tag);
+    }
+
     bubble.appendChild(actions);
 
-    scrollToBottom();
+    if (isNearBottom()) scrollSmartForRow(row);
+    else updateScrollBtn();
   }
 
   // --- Text-to-Speech (Đọc câu trả lời) ---
@@ -4120,10 +5728,13 @@
   } else {
     micBtn.addEventListener("click", () => {
       if (isRecording && speechRecognition) {
+        manualStopRecording = true;
         speechRecognition.stop();
         return;
       }
       stopSpeaking();
+      manualStopRecording = false;
+      let hadSpeechError = false;
       const rec = new SpeechRec();
       rec.lang = "vi-VN";
       rec.interimResults = true;
@@ -4134,7 +5745,9 @@
         isRecording = true;
         speechRecognition = rec;
         micBtn.classList.add("recording");
-        micBtn.title = "Đang nghe... Bấm để dừng";
+        micBtn.title = handsFreeMode
+          ? "Đang nghe (rảnh tay)... Ngừng nói để tự gửi"
+          : "Đang nghe... Bấm để dừng";
       };
 
       rec.onresult = (event) => {
@@ -4147,6 +5760,7 @@
       };
 
       rec.onerror = () => {
+        hadSpeechError = true;
         isRecording = false;
         micBtn.classList.remove("recording");
         micBtn.title = "Nói chuyện bằng giọng nói (Micro)";
@@ -4157,7 +5771,13 @@
         speechRecognition = null;
         micBtn.classList.remove("recording");
         micBtn.title = "Nói chuyện bằng giọng nói (Micro)";
-        input.focus();
+        const shouldAutoSend = handsFreeMode && !hadSpeechError && !manualStopRecording && !isLoading && input.value.trim();
+        manualStopRecording = false;
+        if (shouldAutoSend) {
+          submitQuestion(input.value);
+        } else {
+          input.focus();
+        }
       };
 
       rec.start();
@@ -4207,11 +5827,11 @@
     const files = Array.from(fileList || []);
     for (const file of files) {
       if (pendingAttachments.length >= 4) {
-        alert("Mỗi tin nhắn chỉ đính kèm tối đa 4 tệp.");
+        showToast("Mỗi tin nhắn chỉ đính kèm tối đa 4 tệp.", "warn");
         break;
       }
       if (file.size > 12 * 1024 * 1024) {
-        alert(`Tệp "${file.name}" lớn hơn 12 MB.`);
+        showToast(`Tệp "${file.name}" lớn hơn 12 MB.`, "warn");
         continue;
       }
       const reader = new FileReader();
@@ -4378,6 +5998,28 @@
         pill.textContent = "⚡ Trả lời trực tiếp";
         pillsRow.appendChild(pill);
       }
+      if (meta.saved_memory && meta.saved_memory.content) {
+        const memPill = document.createElement("div");
+        memPill.className = "query-pill direct";
+        memPill.title = meta.saved_memory.content;
+        memPill.textContent = `🧠 Đã ghi nhớ: ${meta.saved_memory.content}`;
+        pillsRow.appendChild(memPill);
+      }
+
+      if (meta.saved_task && meta.saved_task.title) {
+        const taskPill = document.createElement("div");
+        taskPill.className = "query-pill direct";
+        taskPill.textContent = `✅ Đã thêm việc cần làm: ${meta.saved_task.title}`;
+        pillsRow.appendChild(taskPill);
+      }
+
+      if (Array.isArray(meta.kb_hits) && meta.kb_hits.length) {
+        const kbPill = document.createElement("div");
+        kbPill.className = "query-pill direct";
+        kbPill.textContent = `📚 Kho tài liệu: ${meta.kb_hits.join(", ")}`;
+        pillsRow.appendChild(kbPill);
+      }
+
       if (pillsRow.children.length) bubble.appendChild(pillsRow);
 
       if (meta.youtube && safeUrl(meta.youtube.url)) {
@@ -4408,7 +6050,8 @@
     }
     const rendered = renderMarkdown(text, meta.sources || []);
     body.innerHTML = (rendered.html || "") + '<span class="stream-cursor"></span>';
-    if (isNearBottom()) scrollToBottom();
+    if (isNearBottom()) scrollSmartForRow(row);
+    else updateScrollBtn();
   }
 
   // --- Chat Logic (SSE Streaming) ---
@@ -4418,9 +6061,20 @@
     setLoadingState(true);
     const pendingRow = appendLoadingMessage(isDeep, mode, question);
 
+    const reqStart = performance.now();
     let currentMeta = {};
     let streamedText = "";
     let finished = false;
+    let streamRafId = null;
+    const scheduleStreamRender = () => {
+      if (streamRafId !== null) return;
+      streamRafId = requestAnimationFrame(() => {
+        streamRafId = null;
+        if (!finished) {
+          renderStreamingShell(pendingRow, currentMeta, streamedText);
+        }
+      });
+    };
 
     const payloadAttachments = attachments.map(a => ({
       name: a.name,
@@ -4478,15 +6132,39 @@
               }
             } else if (ev.type === "delta") {
               streamedText += ev.text || "";
-              renderStreamingShell(pendingRow, currentMeta, streamedText);
+              scheduleStreamRender();
             } else if (ev.type === "done") {
               finished = true;
+              if (streamRafId !== null) { cancelAnimationFrame(streamRafId); streamRafId = null; }
               if (ev.session_id) setActiveSession(ev.session_id);
               if (userRow && ev.user_message_id != null) {
                 userRow.dataset.msgId = String(ev.user_message_id);
               }
-              populateBotMessage(pendingRow, ev);
+              const elapsedSec = ((performance.now() - reqStart) / 1000).toFixed(1);
+              populateBotMessage(pendingRow, { ...ev, _elapsedSec: elapsedSec });
               await fetchSessions();
+              if (ev.saved_task) loadTasks();
+              if (handsFreeMode && ev.answer && "speechSynthesis" in window) {
+                const speakBtn = pendingRow.querySelector(".mini-btn");
+                const clean = stripForSpeech(ev.answer);
+                if (clean) {
+                  stopSpeaking();
+                  const utter = new SpeechSynthesisUtterance(clean);
+                  const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(clean);
+                  utter.lang = hasVi ? "vi-VN" : "en-US";
+                  const voices = window.speechSynthesis.getVoices();
+                  const match = voices.find(v => v.lang.toLowerCase().startsWith(hasVi ? "vi" : "en"));
+                  if (match) utter.voice = match;
+                  utter.onend = () => {
+                    if (handsFreeMode && !isLoading && !isRecording && SpeechRec) {
+                      setTimeout(() => {
+                        if (handsFreeMode && !isLoading && !isRecording) micBtn.click();
+                      }, 350);
+                    }
+                  };
+                  window.speechSynthesis.speak(utter);
+                }
+              }
             } else if (ev.type === "error") {
               throw new Error(ev.detail || "Có lỗi xảy ra");
             }
@@ -4521,11 +6199,24 @@
     }
   }
 
+  const DRAFT_KEY = "jarvis_input_draft";
+  let lastSentPrompt = "";
+  try {
+    const savedDraft = localStorage.getItem(DRAFT_KEY);
+    if (savedDraft) {
+      input.value = savedDraft;
+      updateTextarea();
+    }
+  } catch (_) {}
+
   function submitQuestion(rawText) {
     const text = (rawText || "").trim();
     const attachments = pendingAttachments.slice();
     if ((!text && !attachments.length) || isLoading) return;
     if (isRecording && speechRecognition) speechRecognition.stop();
+
+    if (text) lastSentPrompt = text;
+    try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
 
     const mode = imageGenMode ? "image_gen" : "auto";
     input.value = "";
@@ -4545,9 +6236,46 @@
     charCount.textContent = `${input.value.length} / 1000`;
   }
 
-  input.addEventListener("input", updateTextarea);
+  input.addEventListener("input", () => {
+    updateTextarea();
+    renderSlashMenu();
+    try {
+      if (input.value) localStorage.setItem(DRAFT_KEY, input.value);
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch (_) {}
+  });
 
   input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" && !input.value && lastSentPrompt && !slashMenu.classList.contains("open")) {
+      e.preventDefault();
+      input.value = lastSentPrompt;
+      updateTextarea();
+      return;
+    }
+    if (slashMenu.classList.contains("open") && filteredSlash.length) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        slashIndex = (slashIndex + 1) % filteredSlash.length;
+        renderSlashMenu();
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        slashIndex = (slashIndex - 1 + filteredSlash.length) % filteredSlash.length;
+        renderSlashMenu();
+        return;
+      }
+      if (e.key === "Enter" || e.key === "Tab") {
+        e.preventDefault();
+        applySlashCommand(filteredSlash[slashIndex]);
+        return;
+      }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        slashMenu.classList.remove("open");
+        return;
+      }
+    }
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       submitQuestion(input.value);
@@ -4567,9 +6295,35 @@
     input.focus();
   });
 
+  // Floating Scroll-to-Bottom Button
+  function updateScrollBtn() {
+    const farUp = main.scrollHeight - main.scrollTop - main.clientHeight > 220;
+    scrollBottomBtn.classList.toggle("visible", farUp);
+  }
+  main.addEventListener("scroll", updateScrollBtn, { passive: true });
+  scrollBottomBtn.addEventListener("click", () => {
+    main.scrollTo({ top: main.scrollHeight, behavior: "smooth" });
+  });
+
+  // Keyboard Shortcuts: Ctrl+K (Phiên mới), Ctrl+/ (Tìm lịch sử)
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (!isLoading) {
+        setActiveSession(null);
+        renderWelcome();
+        input.focus();
+      }
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "/") {
+      e.preventDefault();
+      sidebar.classList.remove("collapsed");
+      sessionFilter.focus();
+    }
+  });
+
   // --- Init (khôi phục phiên sau khi refresh) ---
   async function init() {
-    await Promise.all([loadSettings(), fetchSessions()]);
+    await Promise.all([loadSettings(), fetchSessions(), loadTasks(), loadKB()]);
     if (activeSessionId && sessions.some(s => s.id === activeSessionId)) {
       await loadSession(activeSessionId);
     } else {
@@ -4609,6 +6363,399 @@
       field.appendChild(s);
     }
   })();
+
+  // --- Interactive Zero-Gravity Mascot Physics (Drag & Fling) ---
+
+  function getMascotEl() {
+    return mascotOrbit ? mascotOrbit.querySelector(".astro-mascot") : null;
+  }
+
+  function getMascotBounds() {
+    const el = getMascotEl();
+    const stageW = mainStageEl ? mainStageEl.clientWidth : window.innerWidth;
+    const stageH = mainStageEl ? mainStageEl.clientHeight : window.innerHeight;
+    const w = el ? (el.offsetWidth || 108) : 108;
+    const h = el ? (el.offsetHeight || 126) : 126;
+    return { stageW, stageH, w, h };
+  }
+
+  function syncMascotTransform(now = performance.now()) {
+    const el = getMascotEl();
+    if (!el) return;
+    const scale = mascotPhys.dragging ? 1.08 : 1;
+    const bobY = mascotPhys.dragging ? 0 : Math.sin(mascotPhys.bobPhase) * (document.body.classList.contains("jarvis-busy") ? 7 : 4.5);
+    const totalAngle = mascotPhys.angle + mascotPhys.spinBoost;
+    el.style.transform = `translate3d(${mascotPhys.x.toFixed(1)}px, ${(mascotPhys.y + bobY).toFixed(1)}px, 0) rotate(${totalAngle.toFixed(1)}deg) scale(${scale})`;
+
+    // Ánh mắt dõi theo vật biểu tượng (khi đang đuổi bắt) hoặc con trỏ chuột + chớp mắt tự nhiên
+    const eyes = el.querySelector(".mascot-eyes");
+    if (eyes) {
+      let targetX = 0;
+      let targetY = 0;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height * 0.36;
+      let lookX = null;
+      let lookY = null;
+      if (mascotItemState.mode === "chasing" && mascotItemEl) {
+        const ir = mascotItemEl.getBoundingClientRect();
+        lookX = ir.left + ir.width / 2;
+        lookY = ir.top + ir.height / 2;
+      } else if (mascotItemState.mode === "returning" && bgEarthEl) {
+        const er = bgEarthEl.getBoundingClientRect();
+        lookX = er.left + er.width / 2;
+        lookY = er.top + er.height / 2;
+      } else if (mascotPhys.hasCursor && !mascotPhys.dragging) {
+        lookX = mascotPhys.cursorX;
+        lookY = mascotPhys.cursorY;
+      }
+      if (lookX !== null && lookY !== null) {
+        const dx = lookX - cx;
+        const dy = lookY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 6) {
+          const factor = Math.min(1, dist / 240);
+          targetX = (dx / dist) * 3.2 * factor;
+          targetY = (dy / dist) * 2.3 * factor;
+        }
+      }
+      mascotPhys.eyeX += (targetX - mascotPhys.eyeX) * 0.18;
+      mascotPhys.eyeY += (targetY - mascotPhys.eyeY) * 0.18;
+
+      if (now >= mascotPhys.nextBlink) {
+        mascotPhys.blinkUntil = now + 130;
+        mascotPhys.nextBlink = now + 3200 + Math.random() * 3400;
+      }
+      const isBlinking = now < mascotPhys.blinkUntil;
+      eyes.style.transformBox = "fill-box";
+      eyes.style.transformOrigin = "center";
+      eyes.style.transform = `translate(${mascotPhys.eyeX.toFixed(2)}px, ${mascotPhys.eyeY.toFixed(2)}px) scaleY(${isBlinking ? 0.14 : 1})`;
+    }
+  }
+
+  function isInteractiveChatTarget(target) {
+    if (!target || !target.closest) return false;
+    return Boolean(target.closest(
+      ".bubble, .welcome-core, .welcome-badge, .welcome h1, .welcome p, .suggestion-card, .suggestion-preview, button, a, input, textarea, select, .scroll-bottom-btn, .modal-card"
+    ));
+  }
+
+  function hitTestMascot(clientX, clientY) {
+    const el = getMascotEl();
+    if (!el || mascotOrbit.style.display === "none") return false;
+    const r = el.getBoundingClientRect();
+    return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+  }
+
+  function hitTestMascotItem(clientX, clientY) {
+    if (!mascotItemEl || mascotItemEl.style.display === "none") return false;
+    const r = mascotItemEl.getBoundingClientRect();
+    const pad = 6;
+    return clientX >= r.left - pad && clientX <= r.right + pad && clientY >= r.top - pad && clientY <= r.bottom + pad;
+  }
+
+  window.addEventListener("pointermove", (e) => {
+    mascotPhys.cursorX = e.clientX;
+    mascotPhys.cursorY = e.clientY;
+    mascotPhys.hasCursor = true;
+  }, { passive: true });
+
+  if (mainStageEl) {
+    mainStageEl.addEventListener("dblclick", (e) => {
+      if (isInteractiveChatTarget(e.target)) return;
+      if (!hitTestMascot(e.clientX, e.clientY)) return;
+      mascotPhys.spinBoost += 360;
+      mascotPhys.vy = Math.min(mascotPhys.vy, -110);
+    });
+
+    mainStageEl.addEventListener("pointermove", (e) => {
+      if (mascotPhys.dragging || mascotItemState.mode === "dragging") return;
+      const canGrab = !isInteractiveChatTarget(e.target) && (hitTestMascotItem(e.clientX, e.clientY) || hitTestMascot(e.clientX, e.clientY));
+      mainStageEl.style.cursor = canGrab ? "grab" : "";
+    }, { passive: true });
+
+    mainStageEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      if (isInteractiveChatTarget(e.target)) return;
+
+      const stageRect = mainStageEl.getBoundingClientRect();
+      const px = e.clientX - stageRect.left;
+      const py = e.clientY - stageRect.top;
+
+      // Ưu tiên bắt kéo vật biểu tượng trước
+      if (hitTestMascotItem(e.clientX, e.clientY)) {
+        mascotItemState.mode = "dragging";
+        mascotItemState.pointerId = e.pointerId;
+        mascotItemState.grabOffsetX = px - mascotItemState.x;
+        mascotItemState.grabOffsetY = py - mascotItemState.y;
+        if (mascotItemEl) {
+          mascotItemEl.classList.remove("carried");
+          mascotItemEl.classList.add("dragging");
+        }
+        document.body.classList.add("mascot-dragging");
+        mainStageEl.style.cursor = "grabbing";
+        e.preventDefault();
+        syncMascotItemTransform();
+        return;
+      }
+
+      if (!hitTestMascot(e.clientX, e.clientY)) return;
+
+      mascotPhys.dragging = true;
+      mascotPhys.pointerId = e.pointerId;
+      mascotPhys.grabOffsetX = px - mascotPhys.x;
+      mascotPhys.grabOffsetY = py - mascotPhys.y;
+      mascotPhys.lastPx = px;
+      mascotPhys.lastPy = py;
+      mascotPhys.lastPt = performance.now();
+      mascotPhys.dragVx = 0;
+      mascotPhys.dragVy = 0;
+
+      const el = getMascotEl();
+      if (el) el.classList.add("dragging");
+      document.body.classList.add("mascot-dragging");
+      mainStageEl.style.cursor = "grabbing";
+      e.preventDefault();
+      syncMascotTransform();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (mascotItemState.mode === "dragging" && e.pointerId === mascotItemState.pointerId) {
+        const stageRect = mainStageEl.getBoundingClientRect();
+        const { stageW, stageH } = getMascotBounds();
+        const itemW = mascotItemEl ? (mascotItemEl.offsetWidth || 46) : 46;
+        const itemH = mascotItemEl ? (mascotItemEl.offsetHeight || 46) : 46;
+        const px = e.clientX - stageRect.left;
+        const py = e.clientY - stageRect.top;
+        mascotItemState.x = Math.max(4, Math.min(stageW - itemW - 4, px - mascotItemState.grabOffsetX));
+        mascotItemState.y = Math.max(4, Math.min(stageH - itemH - 4, py - mascotItemState.grabOffsetY));
+        syncMascotItemTransform();
+        return;
+      }
+      if (!mascotPhys.dragging || e.pointerId !== mascotPhys.pointerId) return;
+      const stageRect = mainStageEl.getBoundingClientRect();
+      const { stageW, stageH, w, h } = getMascotBounds();
+      const px = e.clientX - stageRect.left;
+      const py = e.clientY - stageRect.top;
+      const now = performance.now();
+      const dt = Math.max(0.008, (now - mascotPhys.lastPt) / 1000);
+
+      const instVx = (px - mascotPhys.lastPx) / dt;
+      const instVy = (py - mascotPhys.lastPy) / dt;
+      mascotPhys.dragVx = mascotPhys.dragVx * 0.55 + instVx * 0.45;
+      mascotPhys.dragVy = mascotPhys.dragVy * 0.55 + instVy * 0.45;
+
+      mascotPhys.x = Math.max(0, Math.min(stageW - w, px - mascotPhys.grabOffsetX));
+      mascotPhys.y = Math.max(0, Math.min(stageH - h, py - mascotPhys.grabOffsetY));
+      mascotPhys.angle = Math.max(-28, Math.min(28, mascotPhys.dragVx * 0.04));
+
+      mascotPhys.lastPx = px;
+      mascotPhys.lastPy = py;
+      mascotPhys.lastPt = now;
+      syncMascotTransform();
+    });
+
+    function releaseMascot(e) {
+      if (mascotItemState.mode === "dragging" && (!e || e.pointerId === mascotItemState.pointerId)) {
+        mascotItemState.pointerId = null;
+        if (mascotItemEl) mascotItemEl.classList.remove("dragging");
+        document.body.classList.remove("mascot-dragging");
+        mainStageEl.style.cursor = "";
+
+        const home = getEarthHomePos();
+        const distFromHome = Math.hypot(mascotItemState.x - home.x, mascotItemState.y - home.y);
+        if (distFromHome > 55) {
+          mascotItemState.mode = "chasing";
+          mascotItemState.chaseStart = performance.now();
+        } else {
+          mascotItemState.mode = "home";
+          mascotItemState.x = home.x;
+          mascotItemState.y = home.y;
+        }
+        syncMascotItemTransform();
+        return;
+      }
+      if (!mascotPhys.dragging || (e && e.pointerId !== mascotPhys.pointerId)) return;
+      mascotPhys.dragging = false;
+      mascotPhys.pointerId = null;
+      const el = getMascotEl();
+      if (el) el.classList.remove("dragging");
+      document.body.classList.remove("mascot-dragging");
+      mainStageEl.style.cursor = "";
+
+      const maxFling = 560;
+      const speed = Math.hypot(mascotPhys.dragVx, mascotPhys.dragVy);
+      if (speed > 25) {
+        const scale = speed > maxFling ? maxFling / speed : 1;
+        mascotPhys.vx = mascotPhys.dragVx * scale;
+        mascotPhys.vy = mascotPhys.dragVy * scale;
+        mascotPhys.vAngle = Math.max(-45, Math.min(45, mascotPhys.vx * 0.12));
+      } else {
+        // Thả nhẹ tại chỗ: giữ trôi chậm theo hướng nhẹ nhàng mới
+        const ang = Math.random() * Math.PI * 2;
+        mascotPhys.vx = Math.cos(ang) * 28;
+        mascotPhys.vy = Math.sin(ang) * 28;
+        mascotPhys.vAngle = (Math.random() - 0.5) * 14;
+      }
+      mascotPhys.lastFrame = performance.now();
+      syncMascotTransform();
+    }
+
+    window.addEventListener("pointerup", releaseMascot);
+    window.addEventListener("pointercancel", releaseMascot);
+  }
+
+  (function runMascotLoop(now) {
+    requestAnimationFrame(runMascotLoop);
+    if (document.hidden || mascotPhys.dragging) {
+      mascotPhys.lastFrame = now;
+      return;
+    }
+    const el = getMascotEl();
+    if (!el || mascotOrbit.style.display === "none") {
+      mascotPhys.lastFrame = now;
+      return;
+    }
+    const { stageW, stageH, w, h } = getMascotBounds();
+    if (!mascotPhys.initialized && stageW > 0 && stageH > 0) {
+      mascotPhys.x = Math.max(12, Math.min(stageW - w - 12, stageW * 0.08));
+      mascotPhys.y = Math.max(12, Math.min(stageH - h - 12, stageH * 0.12));
+      mascotPhys.initialized = true;
+    }
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - mascotPhys.lastFrame) / 1000));
+    mascotPhys.lastFrame = now;
+    mascotPhys.bobPhase += dt * (document.body.classList.contains("jarvis-busy") ? 4.4 : 2.3);
+    if (Math.abs(mascotPhys.spinBoost) > 0.4) {
+      mascotPhys.spinBoost *= Math.pow(0.04, dt);
+    } else {
+      mascotPhys.spinBoost = 0;
+    }
+
+    // Đồng bộ vị trí vật biểu tượng tại Trái Đất
+    const home = getEarthHomePos();
+    if (!mascotItemState.initialized && stageW > 0 && stageH > 0) {
+      mascotItemState.x = home.x;
+      mascotItemState.y = home.y;
+      mascotItemState.initialized = true;
+    }
+
+    if (mascotItemState.mode === "chasing") {
+      // Nhân vật lao tới bắt lấy vật biểu tượng (~1.5 - 2s)
+      const targetX = mascotItemState.x + home.itemW / 2 - w / 2;
+      const targetY = mascotItemState.y + home.itemH / 2 - h * 0.56;
+      const dx = targetX - mascotPhys.x;
+      const dy = targetY - mascotPhys.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 22) {
+        // Đã bắt được vật -> ôm giữ vật mang về Trái Đất (tổng hành trình ~5 giây)
+        mascotItemState.mode = "returning";
+        mascotItemState.returnStart = now;
+        const elapsedChase = now - mascotItemState.chaseStart;
+        mascotItemState.returnDuration = Math.max(2600, Math.min(4200, 5000 - elapsedChase));
+        mascotItemState.returnFromX = mascotPhys.x;
+        mascotItemState.returnFromY = mascotPhys.y;
+        if (mascotItemEl) mascotItemEl.classList.add("carried");
+      } else {
+        const chaseSpeed = Math.max(220, Math.min(460, dist * 1.45));
+        mascotPhys.vx = (dx / dist) * chaseSpeed;
+        mascotPhys.vy = (dy / dist) * chaseSpeed;
+        mascotPhys.x += mascotPhys.vx * dt;
+        mascotPhys.y += mascotPhys.vy * dt;
+        mascotPhys.angle = Math.max(-22, Math.min(22, mascotPhys.vx * 0.05));
+      }
+    } else if (mascotItemState.mode === "returning") {
+      // Ôm giữ vật bay mượt về Trái Đất
+      const destX = Math.max(0, Math.min(stageW - w, home.x + home.itemW / 2 - w / 2));
+      const destY = Math.max(0, Math.min(stageH - h, home.y + home.itemH / 2 - h * 0.58));
+      const tRaw = Math.min(1, (now - mascotItemState.returnStart) / mascotItemState.returnDuration);
+      const ease = tRaw < 0.5 ? 4 * tRaw * tRaw * tRaw : 1 - Math.pow(-2 * tRaw + 2, 3) / 2;
+      const prevX = mascotPhys.x;
+      mascotPhys.x = mascotItemState.returnFromX + (destX - mascotItemState.returnFromX) * ease;
+      mascotPhys.y = mascotItemState.returnFromY + (destY - mascotItemState.returnFromY) * ease - Math.sin(tRaw * Math.PI) * 32;
+      mascotPhys.angle = Math.max(-18, Math.min(18, (mascotPhys.x - prevX) / Math.max(dt, 0.01) * 0.04));
+
+      // Vật nằm gọn trong tay / trước ngực nhân vật
+      mascotItemState.x = mascotPhys.x + w * 0.5 - home.itemW / 2;
+      mascotItemState.y = mascotPhys.y + h * 0.6 - home.itemH / 2;
+
+      if (tRaw >= 1) {
+        mascotItemState.mode = "home";
+        mascotItemState.x = home.x;
+        mascotItemState.y = home.y;
+        if (mascotItemEl) mascotItemEl.classList.remove("carried");
+        if (bgEarthEl) {
+          bgEarthEl.classList.add("earth-celebrate");
+          setTimeout(() => bgEarthEl.classList.remove("earth-celebrate"), 750);
+        }
+        // Ăn mừng nhẹ rồi bay lơ lửng tự do tiếp
+        mascotPhys.spinBoost += 360;
+        mascotPhys.vx = -36;
+        mascotPhys.vy = -26;
+      }
+    } else {
+      if (mascotItemState.mode === "home") {
+        mascotItemState.x = home.x;
+        mascotItemState.y = home.y;
+      }
+
+      // Giảm tốc mượt về tốc độ trôi không trọng lực (~32 px/s) sau khi ném
+      const cruiseSpeed = 32;
+      const speed = Math.hypot(mascotPhys.vx, mascotPhys.vy);
+      if (speed > cruiseSpeed) {
+        const damping = Math.pow(0.28, dt);
+        const nextSpeed = cruiseSpeed + (speed - cruiseSpeed) * damping;
+        const ratio = nextSpeed / speed;
+        mascotPhys.vx *= ratio;
+        mascotPhys.vy *= ratio;
+      } else if (speed < 14 && speed > 0.01) {
+        const ratio = 18 / speed;
+        mascotPhys.vx *= ratio;
+        mascotPhys.vy *= ratio;
+      }
+
+      mascotPhys.x += mascotPhys.vx * dt;
+      mascotPhys.y += mascotPhys.vy * dt;
+
+      // Đập nhẹ vào 4 cạnh màn hình sẽ đổi hướng quỹ đạo tự nhiên
+      const maxX = Math.max(0, stageW - w);
+      const maxY = Math.max(0, stageH - h);
+      if (mascotPhys.x <= 0) {
+        mascotPhys.x = 0;
+        mascotPhys.vx = Math.abs(mascotPhys.vx);
+        mascotPhys.vAngle = -mascotPhys.vAngle * 0.85;
+      } else if (mascotPhys.x >= maxX) {
+        mascotPhys.x = maxX;
+        mascotPhys.vx = -Math.abs(mascotPhys.vx);
+        mascotPhys.vAngle = -mascotPhys.vAngle * 0.85;
+      }
+      if (mascotPhys.y <= 0) {
+        mascotPhys.y = 0;
+        mascotPhys.vy = Math.abs(mascotPhys.vy);
+        mascotPhys.vAngle = -mascotPhys.vAngle * 0.85;
+      } else if (mascotPhys.y >= maxY) {
+        mascotPhys.y = maxY;
+        mascotPhys.vy = -Math.abs(mascotPhys.vy);
+        mascotPhys.vAngle = -mascotPhys.vAngle * 0.85;
+      }
+
+      // Nghiêng bồng bềnh nhẹ nhàng trong khoảng -16° .. +16°
+      mascotPhys.angle += mascotPhys.vAngle * dt;
+      if (mascotPhys.angle > 16) {
+        mascotPhys.angle = 16;
+        mascotPhys.vAngle = -Math.abs(mascotPhys.vAngle);
+      } else if (mascotPhys.angle < -16) {
+        mascotPhys.angle = -16;
+        mascotPhys.vAngle = Math.abs(mascotPhys.vAngle);
+      }
+      if (Math.abs(mascotPhys.vAngle) > 10) {
+        mascotPhys.vAngle *= Math.pow(0.45, dt);
+      }
+    }
+
+    syncMascotTransform(now);
+    syncMascotItemTransform(now);
+  })(performance.now());
 
   // --- PWA Registration & Install Prompt ---
   const installBtn = document.getElementById("install-btn");

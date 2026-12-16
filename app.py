@@ -13,12 +13,14 @@ import re
 import sqlite3
 import subprocess
 import threading
+import time
 from urllib.parse import quote, urlparse
 import uuid
 
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from google import genai
 from google.genai import errors as genai_errors
@@ -31,8 +33,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 # Model chat/tổng hợp. Nếu báo lỗi quyền hoặc hết hạn mức, thử "gemini-3.8-flash".
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-# Model tạo ảnh Gemini (cần gói có hạn mức ảnh; nếu 429 sẽ tự chuyển sang engine miễn phí dự phòng).
-IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
+# Model tạo ảnh Gemini (tùy chọn; để trống trên gói Free để dùng thẳng Pollinations AI và tránh lỗi 429).
+IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL", "").strip()
 # Tùy chọn: API key Pollinations để tạo ảnh không bị giới hạn 45 giây/ảnh.
 POLLINATIONS_API_KEY = os.getenv("POLLINATIONS_API_KEY")
 
@@ -53,24 +55,78 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 app = FastAPI(title="J.A.R.V.I.S — AI Web & Visual Assistant")
 
 
+class _SelectiveGZipMiddleware:
+    """Nén GZip cho HTML/JSON nhưng bỏ qua SSE stream để không bị đệm (buffer)."""
+    def __init__(self, asgi_app, minimum_size: int = 1024):
+        self.raw_app = asgi_app
+        self.gzip_app = GZipMiddleware(asgi_app, minimum_size=minimum_size)
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http" and scope.get("path", "").endswith("/stream"):
+            await self.raw_app(scope, receive, send)
+        else:
+            await self.gzip_app(scope, receive, send)
+
+
+app.add_middleware(_SelectiveGZipMiddleware, minimum_size=1024)
+
+
 # --- SQLite Persistence ---
 def get_db() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH, timeout=15)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA synchronous = NORMAL")
+    conn.execute("PRAGMA temp_store = MEMORY")
     return conn
 
 
 def init_db() -> None:
     with get_db() as conn:
         conn.execute("PRAGMA journal_mode = WAL")
+        conn.execute("PRAGMA cache_size = -16000")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS sessions (
                 id TEXT PRIMARY KEY,
                 title TEXT NOT NULL,
                 created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
+                updated_at TEXT NOT NULL,
+                pinned INTEGER NOT NULL DEFAULT 0
+            )
+            """
+        )
+        # Tự động nâng cấp DB cũ chưa có cột pinned
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(sessions)").fetchall()}
+        if "pinned" not in cols:
+            conn.execute("ALTER TABLE sessions ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS memories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS tasks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                done INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS kb_docs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                filename TEXT NOT NULL,
+                content TEXT NOT NULL,
+                char_count INTEGER NOT NULL,
+                created_at TEXT NOT NULL
             )
             """
         )
@@ -90,6 +146,8 @@ def init_db() -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_messages_session ON messages(session_id, id)"
         )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_messages_session_id ON messages(session_id, id)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_pin_upd ON sessions(pinned DESC, updated_at DESC)")
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS settings (
@@ -127,7 +185,74 @@ def resolve_model(model_id: str | None) -> str:
     return MODEL
 
 
+def _is_transient_gemini_error(exc: Exception) -> bool:
+    """Nhận diện lỗi quá tải / giới hạn tạm thời của Gemini API (503, 429, high demand)."""
+    msg = str(exc).lower()
+    return any(
+        k in msg
+        for k in ("503", "unavailable", "high demand", "overloaded", "429", "resource_exhausted")
+    )
+
+
+def _format_gemini_error(exc: Exception) -> str:
+    msg = str(exc)
+    low = msg.lower()
+    if any(k in low for k in ("503", "unavailable", "high demand", "overloaded")):
+        return (
+            "Máy chủ Google Gemini đang quá tải tạm thời (503). "
+            "J.A.R.V.I.S đã tự thử lại và chuyển model dự phòng nhưng vẫn đang kẹt — bạn hãy bấm ↻ Tạo lại sau vài giây nhé."
+        )
+    if "429" in low or "resource_exhausted" in low:
+        return (
+            "Gemini API tạm hết hạn mức (429). "
+            "Bạn hãy đợi khoảng 30–60 giây hoặc chuyển sang model Nhanh rồi thử lại nhé."
+        )
+    return f"Lỗi từ API Gemini: {msg}"
+
+
+def _fallback_model_chain(primary_model: str) -> list[str]:
+    """Trả về danh sách model ưu tiên: model chính trước, sau đó các model dự phòng khác."""
+    chain = [primary_model]
+    for m in AVAILABLE_MODELS:
+        mid = m["id"]
+        if mid not in chain:
+            chain.append(mid)
+    return chain
+
+
+def _gemini_generate_with_retry(
+    model_name: str,
+    contents,
+    config: types.GenerateContentConfig,
+):
+    """Gọi Gemini có tự động thử lại và chuyển model dự phòng khi gặp 503/429."""
+    last_exc: Exception | None = None
+    models = _fallback_model_chain(model_name)
+    for idx, candidate in enumerate(models):
+        attempts = 2 if idx == 0 else 1
+        for attempt in range(attempts):
+            try:
+                return client.models.generate_content(
+                    model=candidate,
+                    contents=contents,
+                    config=config,
+                )
+            except Exception as exc:
+                last_exc = exc
+                if not _is_transient_gemini_error(exc):
+                    raise
+                if attempt + 1 < attempts:
+                    time.sleep(1.2)
+    if last_exc:
+        raise last_exc
+    raise RuntimeError("Không thể gọi Gemini API.")
+
+
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+ALLOWED_MASCOTS = {
+    "astronaut", "ironman", "spiderman", "batman",
+    "doraemon", "goku", "pikachu", "custom", "none",
+}
 
 
 def db_get_settings() -> dict:
@@ -139,6 +264,8 @@ def db_get_settings() -> dict:
         "theme": "dark",
         "accent_color": "#006400",
         "bg_color": "#010c03",
+        "mascot": "astronaut",
+        "mascot_custom_url": "",
     }
     with get_db() as conn:
         rows = conn.execute("SELECT key, value FROM settings").fetchall()
@@ -154,6 +281,10 @@ def db_get_settings() -> dict:
         defaults["accent_color"] = "#006400"
     if not HEX_COLOR_RE.match(defaults["bg_color"]):
         defaults["bg_color"] = "#010c03" if defaults["theme"] == "dark" else "#eef6ef"
+    if defaults["mascot"] not in ALLOWED_MASCOTS:
+        defaults["mascot"] = "astronaut"
+    if not isinstance(defaults["mascot_custom_url"], str) or not defaults["mascot_custom_url"].startswith("data:image/"):
+        defaults["mascot_custom_url"] = ""
     return defaults
 
 
@@ -173,6 +304,12 @@ def db_save_settings(data: dict) -> dict:
         current["accent_color"] = data["accent_color"].strip().lower()
     if "bg_color" in data and isinstance(data["bg_color"], str) and HEX_COLOR_RE.match(data["bg_color"].strip()):
         current["bg_color"] = data["bg_color"].strip().lower()
+    if "mascot" in data and data["mascot"] in ALLOWED_MASCOTS:
+        current["mascot"] = data["mascot"]
+    if "mascot_custom_url" in data and isinstance(data["mascot_custom_url"], str):
+        val = data["mascot_custom_url"].strip()
+        if val == "" or (val.startswith("data:image/") and len(val) <= 600_000):
+            current["mascot_custom_url"] = val
 
     with get_db() as conn:
         for k, v in current.items():
@@ -181,6 +318,206 @@ def db_save_settings(data: dict) -> dict:
                 (k, v),
             )
     return current
+
+
+def db_list_memories() -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, content, created_at FROM memories ORDER BY id DESC LIMIT 40"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def db_add_memory(content: str) -> dict:
+    clean = " ".join(content.strip().split())[:400]
+    if not clean:
+        raise HTTPException(status_code=400, detail="Nội dung ký ức không được để trống.")
+    now = now_iso()
+    with get_db() as conn:
+        existing = conn.execute(
+            "SELECT id, content, created_at FROM memories WHERE LOWER(content) = LOWER(?)",
+            (clean,),
+        ).fetchone()
+        if existing:
+            return dict(existing)
+        cur = conn.execute(
+            "INSERT INTO memories (content, created_at) VALUES (?, ?)",
+            (clean, now),
+        )
+        return {"id": int(cur.lastrowid), "content": clean, "created_at": now}
+
+
+def db_delete_memory(memory_id: int) -> bool:
+    with get_db() as conn:
+        cur = conn.execute("DELETE FROM memories WHERE id = ?", (memory_id,))
+        return cur.rowcount > 0
+
+
+EXPLICIT_MEMORY_RE = re.compile(
+    r"(?:^|[.!?]\s*)(?:hãy\s+)?(?:ghi\s+nhớ|nhớ\s+giúp\s+(?:tôi|mình)|nhớ\s+cho\s+(?:tôi|mình)|lưu\s+vào\s+bộ\s+nhớ|remember\s+that|save\s+to\s+memory)\s*(?:rằng|là|:)?\s*(.+)",
+    re.IGNORECASE,
+)
+
+
+def extract_explicit_memory(text: str) -> str | None:
+    """Trích xuất nội dung người dùng chủ động yêu cầu J.A.R.V.I.S ghi nhớ lâu dài."""
+    m = EXPLICIT_MEMORY_RE.search(text.strip())
+    if not m:
+        return None
+    fact = m.group(1).strip(" .!?,;")
+    if 4 <= len(fact) <= 300:
+        return fact
+    return None
+
+
+# --- Tasks / To-Do & Personal Knowledge Base (RAG) ---
+def db_list_tasks() -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, title, done, created_at FROM tasks ORDER BY done ASC, id DESC LIMIT 80"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def db_add_task(title: str) -> dict:
+    clean = " ".join(title.strip().split())[:240]
+    if not clean:
+        raise HTTPException(status_code=400, detail="Nội dung việc cần làm không được để trống.")
+    now = now_iso()
+    with get_db() as conn:
+        cur = conn.execute(
+            "INSERT INTO tasks (title, done, created_at) VALUES (?, 0, ?)",
+            (clean, now),
+        )
+        return {"id": int(cur.lastrowid), "title": clean, "done": 0, "created_at": now}
+
+
+def db_update_task(task_id: int, done: bool | None = None, title: str | None = None) -> dict | None:
+    updates = []
+    params: list = []
+    if done is not None:
+        updates.append("done = ?")
+        params.append(1 if done else 0)
+    if title is not None:
+        clean = " ".join(title.strip().split())[:240]
+        if not clean:
+            raise HTTPException(status_code=400, detail="Nội dung không được để trống.")
+        updates.append("title = ?")
+        params.append(clean)
+    if not updates:
+        return None
+    params.append(task_id)
+    with get_db() as conn:
+        cur = conn.execute(f"UPDATE tasks SET {', '.join(updates)} WHERE id = ?", params)
+        if cur.rowcount == 0:
+            return None
+        row = conn.execute(
+            "SELECT id, title, done, created_at FROM tasks WHERE id = ?", (task_id,)
+        ).fetchone()
+    return dict(row) if row else None
+
+
+def db_delete_task(task_id: int) -> bool:
+    with get_db() as conn:
+        cur = conn.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        return cur.rowcount > 0
+
+
+EXPLICIT_TASK_RE = re.compile(
+    r"(?:^|[.!?]\s*)(?:nhắc\s+(?:tôi|mình)|thêm\s+(?:việc\s+cần\s+làm|task|to-?do|ghi\s+chú)|tạo\s+(?:nhắc\s+nhở|to-?do)|todo\s*:|remind\s+me\s+to)\s*[:,-]?\s*(.+)",
+    re.IGNORECASE,
+)
+
+
+def extract_explicit_task(text: str) -> str | None:
+    m = EXPLICIT_TASK_RE.search(text.strip())
+    if not m:
+        return None
+    item = m.group(1).strip(" .!?,;")
+    if 3 <= len(item) <= 220:
+        return item
+    return None
+
+
+def db_list_kb() -> list[dict]:
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, filename, char_count, created_at FROM kb_docs ORDER BY id DESC LIMIT 50"
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def db_add_kb_doc(filename: str, raw_bytes: bytes, mime_type: str = "") -> dict:
+    ext = Path(filename).suffix.lower()
+    text = ""
+    if ext == ".docx":
+        import io
+        from docx import Document
+        doc = Document(io.BytesIO(raw_bytes))
+        parts = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+        for tbl in doc.tables:
+            for row in tbl.rows:
+                row_txt = " | ".join(c.text.strip() for c in row.cells if c.text.strip())
+                if row_txt:
+                    parts.append(row_txt)
+        text = "\n".join(parts)
+    elif ext in TEXT_EXTS or mime_type.startswith("text/") or mime_type in ("application/json", "application/xml"):
+        text = raw_bytes.decode("utf-8", errors="replace")
+    else:
+        raise HTTPException(
+            status_code=400,
+            detail="Kho tài liệu hiện hỗ trợ .docx, .txt, .md, .csv, .json và các tệp mã nguồn.",
+        )
+
+    text = text.strip()[:120_000]
+    if not text:
+        raise HTTPException(status_code=400, detail="Không trích xuất được văn bản từ tệp này.")
+
+    safe_name = Path(filename).name[:120] or "document.txt"
+    now = now_iso()
+    with get_db() as conn:
+        cur = conn.execute(
+            "INSERT INTO kb_docs (filename, content, char_count, created_at) VALUES (?, ?, ?, ?)",
+            (safe_name, text, len(text), now),
+        )
+        return {"id": int(cur.lastrowid), "filename": safe_name, "char_count": len(text), "created_at": now}
+
+
+def db_delete_kb_doc(doc_id: int) -> bool:
+    with get_db() as conn:
+        cur = conn.execute("DELETE FROM kb_docs WHERE id = ?", (doc_id,))
+        return cur.rowcount > 0
+
+
+def search_kb_snippets(query: str, max_chunks: int = 3) -> list[dict]:
+    """Tìm các đoạn liên quan nhất trong Kho tài liệu cá nhân (RAG cục bộ, không tốn API)."""
+    tokens = [t for t in re.findall(r"[\w]{2,}", query.lower(), flags=re.UNICODE) if t not in {"của", "và", "là", "có", "cho", "về", "trong", "này", "đó", "tôi", "mình", "bạn", "the", "and", "for", "with"}]
+    if not tokens:
+        return []
+    with get_db() as conn:
+        docs = conn.execute("SELECT id, filename, content FROM kb_docs").fetchall()
+    if not docs:
+        return []
+
+    scored = []
+    for d in docs:
+        content = d["content"]
+        fname_low = d["filename"].lower()
+        # Tách thành đoạn ~900 ký tự có gối đầu nhẹ
+        step = 750
+        for start in range(0, len(content), step):
+            chunk = content[start : start + 950].strip()
+            if not chunk:
+                continue
+            low = chunk.lower()
+            score = sum(2 if t in fname_low else 0 for t in tokens)
+            hits = sum(1 for t in set(tokens) if t in low)
+            score += hits * 2
+            if hits >= 2 or (len(tokens) == 1 and hits == 1 and len(tokens[0]) >= 4):
+                scored.append((score, d["filename"], chunk))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [{"filename": fn, "content": ch} for _, fn, ch in scored[:max_chunks]]
 
 
 def build_personalization_block(settings: dict) -> str:
@@ -192,6 +529,10 @@ def build_personalization_block(settings: dict) -> str:
         parts.append(f"Xưng hô với người dùng là: \"{settings['user_title']}\".")
     if settings.get("custom_instructions"):
         parts.append(f"Bộ nhớ cá nhân & chỉ dẫn riêng của người dùng:\n{settings['custom_instructions']}")
+    memories = db_list_memories()
+    if memories:
+        mem_lines = "\n".join(f"- {m['content']}" for m in memories[:20])
+        parts.append(f"Các ký ức người dùng đã nhờ J.A.R.V.I.S ghi nhớ:\n{mem_lines}")
     return "\n" + "\n".join(parts)
 
 
@@ -304,12 +645,12 @@ def db_list_sessions() -> list[dict]:
     with get_db() as conn:
         rows = conn.execute(
             """
-            SELECT s.id, s.title, s.created_at, s.updated_at,
+            SELECT s.id, s.title, s.created_at, s.updated_at, s.pinned,
                    COUNT(m.id) AS message_count
             FROM sessions s
             LEFT JOIN messages m ON m.session_id = s.id
             GROUP BY s.id
-            ORDER BY s.updated_at DESC
+            ORDER BY s.pinned DESC, s.updated_at DESC
             """
         ).fetchall()
     return [dict(r) for r in rows]
@@ -318,7 +659,7 @@ def db_list_sessions() -> list[dict]:
 def db_get_session(session_id: str) -> dict | None:
     with get_db() as conn:
         srow = conn.execute(
-            "SELECT id, title, created_at, updated_at FROM sessions WHERE id = ?",
+            "SELECT id, title, created_at, updated_at, pinned FROM sessions WHERE id = ?",
             (session_id,),
         ).fetchone()
         if not srow:
@@ -345,22 +686,34 @@ def db_get_session(session_id: str) -> dict | None:
     return {**dict(srow), "messages": messages}
 
 
-def db_rename_session(session_id: str, title: str) -> dict | None:
-    clean = " ".join(title.strip().split())[:100]
-    if not clean:
-        raise HTTPException(status_code=400, detail="Tiêu đề không được để trống.")
+def db_update_session(session_id: str, title: str | None = None, pinned: bool | None = None) -> dict | None:
+    updates = []
+    params: list = []
+    if title is not None:
+        clean = " ".join(title.strip().split())[:100]
+        if not clean:
+            raise HTTPException(status_code=400, detail="Tiêu đề không được để trống.")
+        updates.append("title = ?")
+        params.append(clean)
+    if pinned is not None:
+        updates.append("pinned = ?")
+        params.append(1 if pinned else 0)
+    if not updates:
+        return db_get_session(session_id)
+    params.append(session_id)
     with get_db() as conn:
-        cur = conn.execute(
-            "UPDATE sessions SET title = ? WHERE id = ?",
-            (clean, session_id),
-        )
+        cur = conn.execute(f"UPDATE sessions SET {', '.join(updates)} WHERE id = ?", params)
         if cur.rowcount == 0:
             return None
         row = conn.execute(
-            "SELECT id, title, created_at, updated_at FROM sessions WHERE id = ?",
+            "SELECT id, title, created_at, updated_at, pinned FROM sessions WHERE id = ?",
             (session_id,),
         ).fetchone()
     return dict(row) if row else None
+
+
+def db_rename_session(session_id: str, title: str) -> dict | None:
+    return db_update_session(session_id, title=title)
 
 
 def db_delete_session(session_id: str) -> bool:
@@ -399,10 +752,32 @@ class SettingsRequest(BaseModel):
     theme: str | None = None
     accent_color: str | None = None
     bg_color: str | None = None
+    mascot: str | None = None
+    mascot_custom_url: str | None = None
 
 
 class RenameSessionRequest(BaseModel):
-    title: str = Field(min_length=1, max_length=100)
+    title: str | None = Field(default=None, max_length=100)
+    pinned: bool | None = None
+
+
+class MemoryRequest(BaseModel):
+    content: str = Field(min_length=1, max_length=400)
+
+
+class TaskCreateRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=240)
+
+
+class TaskUpdateRequest(BaseModel):
+    done: bool | None = None
+    title: str | None = Field(default=None, max_length=240)
+
+
+class KBUploadRequest(BaseModel):
+    filename: str = Field(min_length=1, max_length=200)
+    mime_type: str = Field(default="text/plain", max_length=120)
+    data_b64: str = Field(min_length=1, max_length=16_000_000)
 
 
 def current_time_str() -> str:
@@ -433,8 +808,8 @@ def ask_gemini(
     if json_mode:
         config_kwargs["response_mime_type"] = "application/json"
 
-    resp = client.models.generate_content(
-        model=MODEL,
+    resp = _gemini_generate_with_retry(
+        model_name=MODEL,
         contents=contents,
         config=types.GenerateContentConfig(**config_kwargs),
     )
@@ -512,8 +887,18 @@ def detect_file_type_hint(text: str) -> str | None:
     return "docx"
 
 
+FAST_DIRECT_RE = re.compile(
+    r"^\s*(?:hi|hello|hey|yo|chào(?:\s+bạn|\s+jarvis|\s+j\.a\.r\.v\.i\.s)?|xin\s+chào(?:\s+jarvis|\s+j\.a\.r\.v\.i\.s)?|"
+    r"cảm\s+ơn(?:\s+bạn|\s+nhiều|\s+jarvis)?|thanks?(?:\s+you)?|thank\s+you|ok(?:e|ay)?|tuyệt(?:\s+vời)?|"
+    r"tạm\s+biệt|bye|goodbye|bạn\s+(?:là\s+ai|tên\s+gì|có\s+thể\s+làm\s+gì|làm\s+được\s+gì))\s*[!?.~]*\s*$",
+    re.IGNORECASE,
+)
+
+
 def plan_action(question: str, history: list[Message], deep_search: bool, mode: str) -> dict:
     """Bước 1: J.A.R.V.I.S phân tích ý định (trả lời trực tiếp / tìm web / tìm ảnh / tạo ảnh AI / tạo file)."""
+    if not deep_search and mode == "auto" and FAST_DIRECT_RE.match(question or ""):
+        return {"action": "direct", "queries": [], "image_query": "", "image_prompt": "", "file_ext": ""}
     convo = "\n".join(f"{m.role}: {m.content[:400]}" for m in history[-MAX_HISTORY:])
     system = (
         f"Bạn là bộ định tuyến thông minh của trợ lý AI J.A.R.V.I.S. "
@@ -693,7 +1078,9 @@ async def web_search_multi(
 
 
 def _generate_image_gemini_sync(prompt: str) -> dict | None:
-    """Thử tạo ảnh bằng Gemini Image API. Trả về None nếu model không khả dụng / hết quota."""
+    """Thử tạo ảnh bằng Gemini Image API nếu người dùng tự cấu hình GEMINI_IMAGE_MODEL trong .env."""
+    if not IMAGE_MODEL:
+        return None
     try:
         resp = client.models.generate_content(
             model=IMAGE_MODEL,
@@ -859,8 +1246,8 @@ def analyze_youtube_video(
             ],
         )
     )
-    resp = client.models.generate_content(
-        model=MODEL,
+    resp = _gemini_generate_with_retry(
+        model_name=MODEL,
         contents=contents,
         config=types.GenerateContentConfig(
             system_instruction=system,
@@ -949,6 +1336,73 @@ def update_settings(req: SettingsRequest):
     return {"settings": saved, "available_models": AVAILABLE_MODELS}
 
 
+@app.get("/api/memories")
+def list_memories():
+    return {"memories": db_list_memories()}
+
+
+@app.post("/api/memories")
+def create_memory(req: MemoryRequest):
+    return {"memory": db_add_memory(req.content)}
+
+
+@app.delete("/api/memories/{memory_id}")
+def remove_memory(memory_id: int):
+    if not db_delete_memory(memory_id):
+        raise HTTPException(status_code=404, detail="Không tìm thấy ký ức.")
+    return {"ok": True}
+
+
+# --- Tasks / To-Do Endpoints ---
+@app.get("/api/tasks")
+def list_tasks():
+    return {"tasks": db_list_tasks()}
+
+
+@app.post("/api/tasks")
+def create_task(req: TaskCreateRequest):
+    return {"task": db_add_task(req.title)}
+
+
+@app.patch("/api/tasks/{task_id}")
+def update_task(task_id: int, req: TaskUpdateRequest):
+    updated = db_update_task(task_id, done=req.done, title=req.title)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Không tìm thấy việc cần làm.")
+    return {"task": updated}
+
+
+@app.delete("/api/tasks/{task_id}")
+def remove_task(task_id: int):
+    if not db_delete_task(task_id):
+        raise HTTPException(status_code=404, detail="Không tìm thấy việc cần làm.")
+    return {"ok": True}
+
+
+# --- Personal Knowledge Base (RAG) Endpoints ---
+@app.get("/api/kb")
+def list_kb():
+    return {"docs": db_list_kb()}
+
+
+@app.post("/api/kb")
+def upload_kb(req: KBUploadRequest):
+    try:
+        raw = base64.b64decode(req.data_b64, validate=True)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Dữ liệu tệp không hợp lệ.")
+    if len(raw) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Tệp vượt quá giới hạn 10 MB.")
+    return {"doc": db_add_kb_doc(req.filename, raw, req.mime_type)}
+
+
+@app.delete("/api/kb/{doc_id}")
+def remove_kb(doc_id: int):
+    if not db_delete_kb_doc(doc_id):
+        raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu.")
+    return {"ok": True}
+
+
 # --- Session Management Endpoints ---
 @app.get("/api/sessions")
 def list_sessions():
@@ -963,9 +1417,49 @@ def get_session(session_id: str):
     return session
 
 
+@app.get("/api/sessions/{session_id}/export")
+def export_session_markdown(session_id: str):
+    """Xuất toàn bộ cuộc trò chuyện thành file Markdown (.md) để lưu trữ."""
+    session = db_get_session(session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Không tìm thấy cuộc trò chuyện.")
+    lines = [
+        f"# {session['title']}",
+        f"*Xuất từ J.A.R.V.I.S lúc {current_time_str()}*",
+        "",
+        "---",
+        "",
+    ]
+    for m in session.get("messages", []):
+        speaker = "Bạn" if m["role"] == "user" else "J.A.R.V.I.S"
+        lines.append(f"### {speaker}")
+        lines.append("")
+        lines.append(m.get("content", ""))
+        sources = m.get("sources") or []
+        if sources:
+            lines.append("")
+            lines.append("**Nguồn tham khảo:**")
+            for s in sources:
+                lines.append(f"- [{s.get('index', '')}] [{s.get('title') or s.get('url')}]({s.get('url')})")
+        lines.append("")
+        lines.append("---")
+        lines.append("")
+    md_bytes = "\n".join(lines).encode("utf-8")
+    safe_name = _sanitize_filename(session["title"], "md")
+    ascii_fallback = re.sub(r"[^A-Za-z0-9._-]+", "_", safe_name).strip("_") or "jarvis_chat.md"
+    from fastapi.responses import Response
+    return Response(
+        content=md_bytes,
+        media_type="text/markdown; charset=utf-8",
+        headers={
+            "Content-Disposition": f"attachment; filename=\"{ascii_fallback}\"; filename*=UTF-8''{quote(safe_name)}"
+        },
+    )
+
+
 @app.patch("/api/sessions/{session_id}")
 def rename_session(session_id: str, req: RenameSessionRequest):
-    updated = db_rename_session(session_id, req.title)
+    updated = db_update_session(session_id, title=req.title, pinned=req.pinned)
     if not updated:
         raise HTTPException(status_code=404, detail="Không tìm thấy cuộc trò chuyện.")
     return updated
@@ -1319,24 +1813,38 @@ async def _stream_gemini_chunks(
     queue: asyncio.Queue = asyncio.Queue()
 
     def worker():
-        try:
-            stream = client.models.generate_content_stream(
-                model=model_name,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=system,
-                    max_output_tokens=max_tokens,
-                ),
-            )
-            for chunk in stream:
-                if stop_event.is_set():
-                    break
-                text = getattr(chunk, "text", None) or ""
-                if text:
-                    loop.call_soon_threadsafe(queue.put_nowait, ("chunk", text))
-            loop.call_soon_threadsafe(queue.put_nowait, ("end", None))
-        except Exception as exc:
-            loop.call_soon_threadsafe(queue.put_nowait, ("err", exc))
+        last_exc: Exception | None = None
+        models = _fallback_model_chain(model_name)
+        for idx, candidate in enumerate(models):
+            attempts = 2 if idx == 0 else 1
+            for attempt in range(attempts):
+                emitted_any = False
+                try:
+                    stream = client.models.generate_content_stream(
+                        model=candidate,
+                        contents=contents,
+                        config=types.GenerateContentConfig(
+                            system_instruction=system,
+                            max_output_tokens=max_tokens,
+                        ),
+                    )
+                    for chunk in stream:
+                        if stop_event.is_set():
+                            break
+                        text = getattr(chunk, "text", None) or ""
+                        if text:
+                            emitted_any = True
+                            loop.call_soon_threadsafe(queue.put_nowait, ("chunk", text))
+                    loop.call_soon_threadsafe(queue.put_nowait, ("end", None))
+                    return
+                except Exception as exc:
+                    last_exc = exc
+                    if emitted_any or stop_event.is_set() or not _is_transient_gemini_error(exc):
+                        loop.call_soon_threadsafe(queue.put_nowait, ("err", exc))
+                        return
+                    if attempt + 1 < attempts:
+                        time.sleep(1.2)
+        loop.call_soon_threadsafe(queue.put_nowait, ("err", last_exc or RuntimeError("Gemini unavailable")))
 
     threading.Thread(target=worker, daemon=True).start()
 
@@ -1632,8 +2140,8 @@ def generate_document_file(
             '- "followups": mảng 2 câu hỏi gợi ý cải tiến tệp.'
         )
 
-    resp = client.models.generate_content(
-        model=active_model,
+    resp = _gemini_generate_with_retry(
+        model_name=active_model,
         contents=[types.Content(role="user", parts=[types.Part(text=prompt)])],
         config=types.GenerateContentConfig(
             system_instruction=system,
@@ -1694,9 +2202,31 @@ async def chat_stream(req: ChatRequest):
         meta_snapshot: dict = {}
 
         try:
+            saved_memory = None
+            mem_fact = extract_explicit_memory(user_msg) if user_msg else None
+            if mem_fact:
+                saved_memory = await asyncio.to_thread(db_add_memory, mem_fact)
+
+            saved_task = None
+            task_title = extract_explicit_task(user_msg) if user_msg else None
+            if task_title:
+                saved_task = await asyncio.to_thread(db_add_task, task_title)
+
+            kb_snippets = await asyncio.to_thread(search_kb_snippets, user_msg) if user_msg else []
+            kb_hits = list(dict.fromkeys(s["filename"] for s in kb_snippets))
+
             settings = await asyncio.to_thread(db_get_settings)
             active_model = resolve_model(req.model or settings["model"])
             personal_block = build_personalization_block(settings)
+            if kb_snippets:
+                kb_ctx = "\n\n".join(
+                    f"[Tài liệu cá nhân: {s['filename']}]\n{s['content']}" for s in kb_snippets
+                )
+                personal_block += (
+                    "\n\nTrích đoạn liên quan từ Kho tài liệu cá nhân của người dùng "
+                    "(hãy ưu tiên sử dụng khi trả lời câu hỏi về tài liệu của họ và nêu tên tệp):\n"
+                    + kb_ctx
+                )
 
             session_id, session_title = await asyncio.to_thread(
                 db_ensure_session, req.session_id, display_user_msg
@@ -2000,6 +2530,9 @@ async def chat_stream(req: ChatRequest):
                 "queries": queries if used_search else [],
                 "used_search": used_search,
                 "action": action,
+                "saved_memory": saved_memory,
+                "saved_task": saved_task,
+                "kb_hits": kb_hits,
                 "followups": [],
             }
             yield _sse({"type": "meta", "session_id": session_id, "session_title": session_title, **meta_snapshot})
@@ -2044,7 +2577,7 @@ async def chat_stream(req: ChatRequest):
             if getattr(e, "code", None) == 429:
                 yield _sse({"type": "error", "detail": "Đã hết hạn mức miễn phí của Gemini, hãy thử lại sau ít phút."})
             else:
-                yield _sse({"type": "error", "detail": f"Lỗi từ API Gemini: {e}"})
+                yield _sse({"type": "error", "detail": _format_gemini_error(e)})
         except Exception as e:
             yield _sse({"type": "error", "detail": f"Có lỗi xảy ra: {e}"})
         finally:
@@ -2173,7 +2706,7 @@ async def chat(req: ChatRequest):
                 status_code=429,
                 detail="Đã hết hạn mức miễn phí của Gemini, hãy thử lại sau ít phút.",
             )
-        raise HTTPException(status_code=502, detail=f"Lỗi từ API Gemini: {e}")
+        raise HTTPException(status_code=502, detail=_format_gemini_error(e))
 
     if not answer:
         answer = "J.A.R.V.I.S chưa thể tạo nội dung cho yêu cầu này (có thể bị chặn bởi bộ lọc an toàn). Hãy thử diễn đạt lại câu hỏi."
@@ -2249,25 +2782,14 @@ def restart_server(request: Request):
         raise HTTPException(status_code=403, detail="Chỉ cho phép khởi động lại từ máy cục bộ.")
 
     base_dir = Path(__file__).parent.resolve()
-    vbs_path = base_dir / "start_jarvis_silent.vbs"
-    if not vbs_path.exists():
-        raise HTTPException(status_code=404, detail="Không tìm thấy file start_jarvis_silent.vbs.")
+    restart_vbs = base_dir / "restart_jarvis.vbs"
+    if not restart_vbs.exists():
+        raise HTTPException(status_code=404, detail="Không tìm thấy file restart_jarvis.vbs.")
 
-    pid = os.getpid()
-    ps_cmd = (
-        f"Start-Sleep -Milliseconds 500; "
-        f"Stop-Process -Id {pid} -Force -ErrorAction SilentlyContinue; "
-        f"Start-Sleep -Milliseconds 800; "
-        f"Start-Process -FilePath 'wscript.exe' -ArgumentList '{vbs_path}' -WorkingDirectory '{base_dir}'"
-    )
-    flags = (
-        getattr(subprocess, "DETACHED_PROCESS", 0)
-        | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        | getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    )
     subprocess.Popen(
-        ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_cmd],
-        creationflags=flags,
+        ["wscript.exe", str(restart_vbs), str(os.getpid())],
+        cwd=str(base_dir),
+        creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
         close_fds=True,
     )
     return {"ok": True, "restarting": True}
