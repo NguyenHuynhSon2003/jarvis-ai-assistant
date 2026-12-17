@@ -4,16 +4,16 @@
 
 ## Tính năng nổi bật
 
-- **Định tuyến thông minh & Tìm kiếm web đa truy vấn**: Tự quyết định khi nào trả lời trực tiếp và khi nào tìm kiếm web (hỗ trợ chế độ **Tìm sâu** đa góc nhìn), tổng hợp kèm trích dẫn nguồn `[1]`, `[2]`...
-- **Streaming theo thời gian thực (SSE)**: Chữ hiện dần từng ký tự, hỗ trợ nút **Dừng (`■`)**, **Sao chép** và **Sửa prompt** đồng bộ lịch sử.
-- **Hình ảnh & Đa phương thức**:
-  - Tự động tìm hình ảnh liên quan trên web (Tavily Images) kèm Lightbox phóng to.
-  - Tạo hình ảnh bằng AI (ưu tiên Gemini Image, tự dự phòng Pollinations AI).
+- **Định tuyến thông minh & Tìm kiếm web đa truy vấn**: Phân biệt rõ câu hỏi vs lệnh thực thi, tự động thử lại & chuyển model dự phòng khi Gemini quá tải (`503/429`), tổng hợp kèm trích dẫn nguồn `[1]`, `[2]`...
+- **Streaming mượt 60fps (SSE)**: Hỗ trợ **Dừng (`■`)**, **Tạo lại (`↻`)**, **Sao chép**, **Sửa prompt**, **Đánh dấu lưu tin nhắn (`★`)**, và nút tinh chỉnh nhanh 1-click (**Ngắn hơn / Sâu hơn / Dịch**).
+- **Hình ảnh, Tạo tệp & Sơ đồ trực quan**:
+  - Tự động kèm hình ảnh liên quan trên web ở mọi câu trả lời; khi yêu cầu tìm ảnh cụ thể sẽ lọc AI chuẩn sắc thái và hiển thị bộ ảnh cỡ lớn.
+  - Tạo hình ảnh bằng AI, tạo & tải trực tiếp file **Word (`.docx`), Excel (`.xlsx`), PDF (`.pdf`)** và mã nguồn; tự dựng sơ đồ **Mermaid** và xem trước trực tiếp **HTML/SVG**.
   - Gửi ảnh chụp màn hình (`Ctrl+V`), kéo thả PDF và tệp văn bản/mã nguồn để phân tích.
-- **Phân tích Video YouTube & Đọc bài báo qua link**: Dán link YouTube công khai hoặc bất kỳ link bài báo/blog nào để J.A.R.V.I.S xem, đọc và tóm tắt chi tiết.
-- **Giọng nói**: Nhập bằng Micro (`vi-VN`) và nghe đọc câu trả lời trực tiếp trên trình duyệt.
-- **Lưu lịch sử bền vững (SQLite)**: Tự khôi phục cuộc trò chuyện khi F5, thanh lịch sử bên trái (tìm kiếm, đổi tên, xóa phiên).
-- **Cá nhân hóa & Giao diện**: Chuyển đổi model nhanh, cài đặt cách xưng hô / phong cách / bộ nhớ cá nhân, tùy chỉnh Sáng/Tối, 16+ màu chủ đạo tự phối màu nền, và cài thành app **PWA**.
+- **Phân tích Video YouTube, Đọc bài báo & Kho tài liệu cá nhân (RAG)**: Dán link YouTube/bài báo hoặc tải tài liệu riêng vào kho RAG để J.A.R.V.I.S tra cứu xuyên suốt mọi cuộc trò chuyện.
+- **Giọng nói & Hội thoại rảnh tay 100% (`🎧`)**: Tự bật micro nghe → tự gửi → tự đọc câu trả lời → tự nghe tiếp liên tục.
+- **Năng suất & Quản lý dữ liệu (SQLite)**: Tìm kiếm toàn văn trong mọi tin nhắn (`Ctrl+Shift+F`), **Thư viện Prompt mẫu (`⭐`)**, **Sổ việc cần làm**, **Auto-Memory**, ghim phiên, xuất Markdown, bảng thống kê & **Sao lưu / Khôi phục JSON 1-click**.
+- **Giao diện tương tác sống động**: 5 bộ giao diện 1-click, 16+ màu chủ đạo tự phối nền, tùy chỉnh cỡ chữ (`Nhỏ/Vừa/Lớn`), thanh tiến độ đọc, **Đồng hồ Trái Đất thời gian thực + Pomodoro 25 phút**, cùng **7 nhân vật siêu anh hùng/hoạt hình + tải ảnh/GIF riêng** có ánh mắt dõi theo chuột, kéo-thả đổi quỹ đạo và mini-game bắt vật biểu tượng về Trái Đất!
 
 ## Cài đặt & Chạy trên máy
 

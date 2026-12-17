@@ -701,23 +701,331 @@
       cursor: grabbing !important;
     }
 
-    /* Planet Earth & Iconic Character Collectible */
+    /* Planet Earth Real-Time Clock & Iconic Character Collectible */
     .bg-earth {
       position: absolute;
       right: 34px;
-      bottom: 24px;
-      width: 112px;
-      height: 112px;
-      opacity: 0.62;
+      bottom: 22px;
+      width: 118px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.74;
       pointer-events: none;
       filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease, opacity 0.3s ease;
     }
 
+    .bg-earth svg {
+      width: 118px;
+      height: 118px;
+      display: block;
+    }
+
+    .earth-clock-readout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(8, 18, 28, 0.58);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    .earth-clock-time {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e0f2fe;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .earth-clock-date {
+      font-size: 9.5px;
+      color: rgba(186, 230, 253, 0.85);
+      letter-spacing: 0.03em;
+    }
+
+    [data-theme="light"] .earth-clock-readout {
+      background: rgba(255, 255, 255, 0.76);
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+
+    [data-theme="light"] .earth-clock-time {
+      color: #0c4a6e;
+    }
+
+    [data-theme="light"] .earth-clock-date {
+      color: #0369a1;
+    }
+
     .bg-earth.earth-celebrate {
       transform: scale(1.13);
       filter: drop-shadow(0 0 34px rgba(74, 222, 128, 0.78));
-      opacity: 0.9;
+      opacity: 0.94;
+    }
+
+    .earth-pomo-btn {
+      pointer-events: auto;
+      cursor: pointer;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      background: rgba(8, 18, 28, 0.62);
+      color: #bae6fd;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.16s, border-color 0.16s, transform 0.14s;
+    }
+    .earth-pomo-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-text);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .earth-pomo-btn.running {
+      border-color: #4ade80;
+      color: #bbf7d0;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.35);
+    }
+    [data-theme="light"] .earth-pomo-btn {
+      background: rgba(255, 255, 255, 0.8);
+      color: #0369a1;
+    }
+
+    /* Font size preference */
+    [data-font="sm"] .bubble { font-size: 13.5px; }
+    [data-font="md"] .bubble { font-size: 14.5px; }
+    [data-font="lg"] .bubble { font-size: 16px; }
+
+    /* Stats & Health Dashboard */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .health-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .health-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .health-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .health-pill.ok {
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #4ade80;
+    }
+
+    /* Prompt Library & Global Search */
+    .prompt-card, .search-hit {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s, transform 0.14s;
+    }
+    .prompt-card:hover, .search-hit:hover {
+      border-color: var(--accent-text);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+    .prompt-card-head, .search-hit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prompt-cat-tag {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .prompt-preview, .search-snippet {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .search-snippet mark {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-radius: 3px;
+      padding: 0 2px;
+      font-weight: 600;
+    }
+
+    /* Mermaid Diagram Block */
+    .mermaid-wrap {
+      margin: 10px 0 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      overflow-x: auto;
+      text-align: center;
+    }
+    .mermaid-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Reading Progress Bar */
+    .read-progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 6;
+      background: linear-gradient(90deg, var(--accent), var(--accent-text));
+      box-shadow: 0 0 10px var(--accent-glow);
+      pointer-events: none;
+      opacity: 0;
+      transition: width 0.08s linear, opacity 0.25s ease;
+    }
+    .read-progress-bar.visible { opacity: 0.9; }
+
+    /* 1-Click Theme Presets */
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .preset-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.16s, background 0.16s;
+    }
+    .preset-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+    .preset-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* Bookmarked Message Button */
+    .mini-btn.starred {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    /* Modal Tabs */
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .modal-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .modal-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+    }
+
+    /* Keyboard Shortcuts Cheatsheet */
+    .shortcut-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .kbd-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      white-space: nowrap;
     }
 
     .earth-clouds {
@@ -759,7 +1067,10 @@
     }
 
     @media (max-width: 720px) {
-      .bg-earth { width: 78px; height: 78px; right: 14px; bottom: 14px; opacity: 0.48; }
+      .bg-earth { width: 82px; right: 14px; bottom: 14px; opacity: 0.56; }
+      .bg-earth svg { width: 82px; height: 82px; }
+      .earth-clock-time { font-size: 10px; }
+      .earth-clock-date { display: none; }
       .mascot-item { width: 36px; height: 36px; }
     }
 
@@ -2868,6 +3179,17 @@
             </svg>
             <span id="tasks-badge" class="btn-badge">0</span>
           </button>
+          <button id="global-search-btn" class="icon-btn square" type="button" title="Tìm kiếm trong toàn bộ tin nhắn (Ctrl+Shift+F)" aria-label="Tìm kiếm toàn bộ tin nhắn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button id="prompts-btn" class="icon-btn square" type="button" title="Thư viện Prompt mẫu" aria-label="Thư viện Prompt">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
           <button id="kb-btn" class="icon-btn square with-badge" type="button" title="Kho tài liệu cá nhân (RAG)" aria-label="Kho tài liệu cá nhân">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
@@ -2887,6 +3209,13 @@
               <polyline points="21 3 21 9 15 9"></polyline>
             </svg>
           </button>
+          <button id="shortcuts-btn" class="icon-btn square" type="button" title="Phím tắt & Mẹo sử dụng (Ctrl+Shift+H)" aria-label="Phím tắt">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
           <button id="settings-btn" class="icon-btn square" type="button" title="Cài đặt giao diện & Bộ nhớ J.A.R.V.I.S" aria-label="Cài đặt">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
@@ -2897,12 +3226,13 @@
       </header>
 
       <div class="main-stage">
+        <div id="read-progress-bar" class="read-progress-bar" aria-hidden="true"></div>
         <div class="main-bg-fx" aria-hidden="true">
           <div class="bg-orb bg-orb-1"></div>
           <div class="bg-orb bg-orb-2"></div>
           <div id="bg-starfield" class="bg-starfield"></div>
 
-          <!-- Stylized Planet Earth -->
+          <!-- Stylized Planet Earth Real-Time Clock -->
           <div id="bg-earth" class="bg-earth" aria-hidden="true">
             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -2917,24 +3247,50 @@
               </defs>
               <!-- Atmosphere outer glow -->
               <circle cx="60" cy="60" r="53" fill="#38bdf8" fill-opacity="0.14"/>
-              <circle cx="60" cy="60" r="46" fill="url(#earthOcean)" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="1.6"/>
+              <circle cx="60" cy="60" r="46" fill="url(#earthOcean)" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.6"/>
               <!-- Continents -->
               <g clip-path="url(#earthClip)">
-                <path d="M22 44 C30 34, 48 34, 52 44 C56 54, 44 62, 46 72 C48 80, 36 86, 28 78 C20 70, 16 54, 22 44 Z" fill="#22c55e" fill-opacity="0.88"/>
-                <path d="M68 24 C82 22, 98 34, 96 48 C94 58, 82 60, 76 54 C68 48, 60 32, 68 24 Z" fill="#16a34a" fill-opacity="0.9"/>
-                <path d="M70 68 C80 64, 94 72, 92 84 C90 94, 74 96, 68 88 C64 80, 62 72, 70 68 Z" fill="#4ade80" fill-opacity="0.82"/>
+                <path d="M22 44 C30 34, 48 34, 52 44 C56 54, 44 62, 46 72 C48 80, 36 86, 28 78 C20 70, 16 54, 22 44 Z" fill="#22c55e" fill-opacity="0.86"/>
+                <path d="M68 24 C82 22, 98 34, 96 48 C94 58, 82 60, 76 54 C68 48, 60 32, 68 24 Z" fill="#16a34a" fill-opacity="0.88"/>
+                <path d="M70 68 C80 64, 94 72, 92 84 C90 94, 74 96, 68 88 C64 80, 62 72, 70 68 Z" fill="#4ade80" fill-opacity="0.8"/>
                 <!-- Soft clouds -->
                 <g class="earth-clouds">
-                  <rect x="26" y="34" width="26" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.55"/>
-                  <rect x="60" y="54" width="32" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.5"/>
-                  <rect x="34" y="80" width="24" height="6" rx="3" fill="#ffffff" fill-opacity="0.45"/>
+                  <rect x="26" y="34" width="26" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.48"/>
+                  <rect x="60" y="54" width="32" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.44"/>
+                  <rect x="34" y="80" width="24" height="6" rx="3" fill="#ffffff" fill-opacity="0.4"/>
                 </g>
-                <!-- Subtle shadow crescent -->
-                <path d="M72 14 A46 46 0 0 1 72 106 A38 46 0 0 0 72 14 Z" fill="#082f49" fill-opacity="0.34"/>
+                <!-- Dynamic Day/Night shadow crescent -->
+                <path id="earth-night-shadow" d="M72 14 A46 46 0 0 1 72 106 A38 46 0 0 0 72 14 Z" fill="#082f49" fill-opacity="0.34"/>
               </g>
               <!-- Glossy highlight -->
-              <path d="M32 34 Q46 20 66 22" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 34 Q46 20 66 22" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- 12 Clock Hour Markers -->
+              <g stroke="#e0f2fe" stroke-linecap="round">
+                <line x1="60" y1="16" x2="60" y2="22" stroke-width="2.2" stroke-opacity="0.95"/>
+                <line x1="104" y1="60" x2="98" y2="60" stroke-width="2.2" stroke-opacity="0.95"/>
+                <line x1="60" y1="104" x2="60" y2="98" stroke-width="2.2" stroke-opacity="0.95"/>
+                <line x1="16" y1="60" x2="22" y2="60" stroke-width="2.2" stroke-opacity="0.95"/>
+                <line x1="82" y1="21.9" x2="80" y2="25.4" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="98.1" y1="38" x2="94.6" y2="40" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="98.1" y1="82" x2="94.6" y2="80" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="82" y1="98.1" x2="80" y2="94.6" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="38" y1="98.1" x2="40" y2="94.6" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="21.9" y1="82" x2="25.4" y2="80" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="21.9" y1="38" x2="25.4" y2="40" stroke-width="1.4" stroke-opacity="0.65"/>
+                <line x1="38" y1="21.9" x2="40" y2="25.4" stroke-width="1.4" stroke-opacity="0.65"/>
+              </g>
+              <!-- Real-time Clock Hands -->
+              <line id="earth-hand-hour" x1="60" y1="60" x2="60" y2="36" stroke="#fef08a" stroke-width="3.2" stroke-linecap="round"/>
+              <line id="earth-hand-min" x1="60" y1="60" x2="60" y2="26" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <line id="earth-hand-sec" x1="60" y1="65" x2="60" y2="22" stroke="#38bdf8" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Center pivot -->
+              <circle cx="60" cy="60" r="3.4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
             </svg>
+            <div class="earth-clock-readout">
+              <span id="earth-clock-time" class="earth-clock-time">--:--:--</span>
+              <span id="earth-clock-date" class="earth-clock-date"></span>
+            </div>
+            <button id="earth-pomo-btn" class="earth-pomo-btn" type="button" title="Bấm để bắt đầu / tạm dừng hẹn giờ tập trung 25 phút • Click đúp để đặt lại">⏱ 25p</button>
           </div>
 
           <!-- Collectible Iconic Item -->
@@ -3036,6 +3392,16 @@
           <button id="reset-colors" class="mini-btn" type="button">↺ Mặc định</button>
         </div>
         <div class="field">
+          <label>Bộ giao diện nhanh (1-Click)</label>
+          <div id="theme-presets" class="preset-chips">
+            <button type="button" class="preset-chip" data-preset="jarvis"><span class="preset-dot" style="background:#006400"></span>J.A.R.V.I.S</button>
+            <button type="button" class="preset-chip" data-preset="stark"><span class="preset-dot" style="background:#b91c1c"></span>Stark Iron</button>
+            <button type="button" class="preset-chip" data-preset="cosmic"><span class="preset-dot" style="background:#0891b2"></span>Cosmic Cyan</button>
+            <button type="button" class="preset-chip" data-preset="gotham"><span class="preset-dot" style="background:#6d28d9"></span>Gotham Night</button>
+            <button type="button" class="preset-chip" data-preset="daylight"><span class="preset-dot" style="background:#0f766e"></span>Daylight Sáng</button>
+          </div>
+        </div>
+        <div class="field">
           <label>Chủ đề Sáng / Tối</label>
           <div class="theme-segment">
             <button id="theme-dark-btn" class="theme-opt" type="button">🌙 Tối</button>
@@ -3095,6 +3461,14 @@
           </div>
         </div>
         <div class="field">
+          <label>Cỡ chữ tin nhắn</label>
+          <div class="theme-segment" id="font-size-segment">
+            <button type="button" class="theme-opt" data-font="sm">Nhỏ</button>
+            <button type="button" class="theme-opt active" data-font="md">Vừa</button>
+            <button type="button" class="theme-opt" data-font="lg">Lớn</button>
+          </div>
+        </div>
+        <div class="field">
           <label>Nhân vật bay trên nền</label>
           <div id="mascot-grid" class="mascot-grid"></div>
           <div class="mascot-upload-row">
@@ -3132,6 +3506,22 @@
         <div class="memory-add-row">
           <input id="memory-new-input" type="text" maxlength="300" placeholder="Thêm ký ức mới (hoặc nhắn 'nhớ giúp tôi...' trong chat)">
           <button id="memory-add-btn" class="edit-save" type="button">Thêm</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title">
+          <span>📊 Thống kê hệ thống &amp; Sao lưu</span>
+          <div style="display:flex;gap:6px;">
+            <input id="restore-file-input" type="file" accept="application/json,.json" hidden>
+            <button id="restore-btn" class="mini-btn" type="button" title="Khôi phục & gộp dữ liệu từ file JSON sao lưu">📥 Khôi phục</button>
+            <button id="backup-btn" class="mini-btn" type="button">💾 Sao lưu JSON</button>
+          </div>
+        </div>
+        <div id="stats-grid" class="stats-grid"></div>
+        <div class="health-row">
+          <div id="health-pills" class="health-pills"></div>
+          <span id="stats-db-size" class="field-hint"></span>
         </div>
       </div>
 
@@ -3185,6 +3575,70 @@
         <span id="kb-status" class="save-status"></span>
       </div>
       <div id="kb-list" style="display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Prompt Library Modal -->
+  <div id="prompts-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>⭐ Thư viện Prompt mẫu</h2>
+        <button id="prompts-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="field-hint">Bấm vào bất kỳ mẫu prompt nào để chèn nhanh vào ô chat, hoặc tự lưu mẫu bạn hay dùng!</div>
+      <div id="prompts-list" style="display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;"></div>
+      <div class="settings-section" style="margin-top:4px;">
+        <div class="settings-section-title"><span>+ Lưu mẫu Prompt mới</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:6px;">
+          <input id="prompt-new-title" type="text" maxlength="80" placeholder="Tên mẫu (vd: Viết email xin nghỉ...)" style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;outline:0;">
+          <input id="prompt-new-cat" type="text" maxlength="30" placeholder="Nhóm" value="Tùy chỉnh" style="width:110px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;outline:0;">
+        </div>
+        <div class="memory-add-row">
+          <input id="prompt-new-content" type="text" maxlength="2000" placeholder="Nội dung prompt mẫu..." style="flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;outline:0;">
+          <button id="prompt-add-btn" class="edit-save" type="button">Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Full-Text Search & Bookmarks Modal -->
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🔍 Tìm kiếm &amp; Tin nhắn đã lưu</h2>
+        <button id="search-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button id="tab-search-all" class="modal-tab active" type="button">🔍 Tìm toàn bộ tin nhắn</button>
+        <button id="tab-search-starred" class="modal-tab" type="button">★ Tin nhắn đã lưu</button>
+      </div>
+      <input id="global-search-input" type="search" placeholder="Nhập từ khóa cần tìm trong mọi cuộc trò chuyện (vd: Python, YouTube, báo cáo)..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13.5px;outline:0;">
+      <div id="global-search-results" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;">
+        <div class="field-hint">Nhập ít nhất 2 ký tự để tìm kiếm tức thì trên toàn bộ lịch sử SQLite.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts & Interactive Tips Modal -->
+  <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>⌨ Phím tắt &amp; Mẹo dùng J.A.R.V.I.S</h2>
+        <button id="shortcuts-close" class="icon-btn square" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Tạo cuộc trò chuyện mới</span><span class="kbd-key">Ctrl + K</span></div>
+        <div class="shortcut-row"><span>Tìm kiếm trong toàn bộ tin nhắn / Đã lưu</span><span class="kbd-key">Ctrl + Shift + F</span></div>
+        <div class="shortcut-row"><span>Lọc tiêu đề lịch sử ở thanh bên</span><span class="kbd-key">Ctrl + /</span></div>
+        <div class="shortcut-row"><span>Mở bảng lệnh nhanh (Tóm tắt, Sơ đồ, Word, Excel...)</span><span class="kbd-key">Gõ /</span></div>
+        <div class="shortcut-row"><span>Gọi lại câu hỏi vừa gửi (khi ô nhập trống)</span><span class="kbd-key">Phím ↑</span></div>
+        <div class="shortcut-row"><span>Xuống dòng trong ô nhập</span><span class="kbd-key">Shift + Enter</span></div>
+        <div class="shortcut-row"><span>Mở bảng phím tắt này</span><span class="kbd-key">Ctrl + Shift + H</span></div>
+        <div class="shortcut-row"><span>Kéo thả nhân vật nền / Ném đổi quỹ đạo</span><span class="kbd-key">Giữ chuột &amp; Kéo</span></div>
+        <div class="shortcut-row"><span>Nhân vật nhào lộn 360° vui vẻ</span><span class="kbd-key">Click đúp nhân vật</span></div>
+        <div class="shortcut-row"><span>Mini-game bắt vật biểu tượng về Trái Đất (~5s)</span><span class="kbd-key">Kéo vật trên Trái Đất</span></div>
+        <div class="shortcut-row"><span>Bật / tạm dừng hẹn giờ tập trung 25 phút</span><span class="kbd-key">Bấm ⏱ 25p dưới Trái Đất</span></div>
+      </div>
     </div>
   </div>
 
@@ -3308,6 +3762,7 @@
     bg_color: "#010c03",
     mascot: "astronaut",
     mascot_custom_url: "",
+    font_size: "md",
   };
   let savedAppearance = { ...DEFAULT_APPEARANCE };
   let draftAppearance = { ...DEFAULT_APPEARANCE };
@@ -3888,6 +4343,8 @@
 
     const root = document.documentElement;
     root.setAttribute("data-theme", isDark ? "dark" : "light");
+    const fsz = (draftAppearance && draftAppearance.font_size) || (savedAppearance && savedAppearance.font_size) || "md";
+    root.setAttribute("data-font", ["sm", "md", "lg"].includes(fsz) ? fsz : "md");
 
     const acRgb = hexToRgb(accent);
     const accentHover = mixHex(accent, "#ffffff", 0.14);
@@ -3946,6 +4403,7 @@
           bg_color: bg,
           mascot: savedAppearance.mascot || "astronaut",
           mascot_custom_url: savedAppearance.mascot_custom_url || "",
+          font_size: savedAppearance.font_size || "md",
         }));
       } catch (_) {}
     }
@@ -3973,8 +4431,19 @@
     document.querySelectorAll("#bg-swatches .swatch").forEach(btn => {
       btn.classList.toggle("selected", btn.dataset.color.toLowerCase() === app.bg_color.toLowerCase());
     });
+    document.querySelectorAll("#font-size-segment .theme-opt").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.font === (app.font_size || "md"));
+    });
     renderMascotGrid();
   }
+
+  document.querySelectorAll("#font-size-segment .theme-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      draftAppearance.font_size = btn.dataset.font || "md";
+      syncAppearanceInputs(draftAppearance);
+      applyAppearance(draftAppearance.theme, draftAppearance.accent_color, draftAppearance.bg_color);
+    });
+  });
 
   // Áp dụng ngay từ localStorage để không bị chớp màu khi F5
   try {
@@ -4158,6 +4627,7 @@
         bg_color: s.bg_color || savedAppearance.bg_color || ((s.theme || savedAppearance.theme) === "light" ? "#eef6ef" : "#010c03"),
         mascot: s.mascot || savedAppearance.mascot || "astronaut",
         mascot_custom_url: s.mascot_custom_url !== undefined ? s.mascot_custom_url : (savedAppearance.mascot_custom_url || ""),
+        font_size: s.font_size || savedAppearance.font_size || "md",
       };
       draftAppearance = { ...savedAppearance };
       syncAppearanceInputs(savedAppearance);
@@ -4171,6 +4641,7 @@
     draftAppearance = { ...savedAppearance };
     syncAppearanceInputs(draftAppearance);
     loadMemories();
+    if (typeof loadSystemStats === "function") loadSystemStats();
     settingsModal.classList.add("open");
   }
 
@@ -4452,6 +4923,7 @@
     { cmd: "/word", desc: "Tạo và xuất file Word (.docx)", prefix: "Tạo file Word báo cáo chi tiết về: " },
     { cmd: "/excel", desc: "Tạo và xuất file Excel (.xlsx)", prefix: "Xuất file Excel bảng dữ liệu chi tiết về: " },
     { cmd: "/pdf", desc: "Tạo và xuất file PDF (.pdf)", prefix: "Tạo file PDF tài liệu tổng hợp về: " },
+    { cmd: "/sodo", desc: "Vẽ sơ đồ trực quan bằng Mermaid (flowchart)", prefix: "Hãy vẽ một sơ đồ trực quan bằng cú pháp ```mermaid (flowchart TD) cho: " },
     { cmd: "/ve", desc: "Tạo hình ảnh minh họa bằng AI", prefix: "Vẽ cho tôi hình ảnh: " },
     { cmd: "/nho", desc: "Lưu thông tin cá nhân vào Auto-Memory", prefix: "Nhớ giúp tôi là " },
   ];
@@ -4547,6 +5019,7 @@
           bg_color: draftAppearance.bg_color,
           mascot: draftAppearance.mascot,
           mascot_custom_url: draftAppearance.mascot_custom_url || "",
+          font_size: draftAppearance.font_size || "md",
         }),
       });
       if (!res.ok) throw new Error();
@@ -5478,6 +5951,7 @@
       });
     });
     bubble.appendChild(body);
+    if (typeof renderMermaidBlocks === "function") renderMermaidBlocks(body, rendered.codeBlocks);
 
     if (data.generated_file && typeof data.generated_file.download_url === "string" && data.generated_file.download_url.startsWith("/api/files/")) {
       const gf = data.generated_file;
@@ -5675,6 +6149,48 @@
         submitQuestion(promptText);
       });
       actions.appendChild(regenBtn);
+
+      // Nút đánh dấu (Bookmark) câu trả lời hay
+      const botMsgId = data.assistant_message_id || data.id;
+      if (botMsgId) {
+        const starBtn = document.createElement("button");
+        starBtn.type = "button";
+        let isStarred = Boolean(data.starred);
+        const renderStarState = () => {
+          starBtn.className = "mini-btn" + (isStarred ? " starred" : "");
+          starBtn.textContent = isStarred ? "★ Đã lưu" : "☆ Lưu";
+          starBtn.title = isStarred ? "Bỏ đánh dấu tin nhắn này" : "Đánh dấu lưu lại câu trả lời hay";
+        };
+        renderStarState();
+        starBtn.addEventListener("click", async () => {
+          try {
+            const r = await fetch(`/api/messages/${encodeURIComponent(botMsgId)}/star`, { method: "PATCH" });
+            if (r.ok) {
+              const resData = await r.json();
+              isStarred = Boolean(resData.starred);
+              renderStarState();
+              showToast(isStarred ? "★ Đã lưu câu trả lời vào mục Tin nhắn đã lưu" : "Đã bỏ đánh dấu tin nhắn");
+            }
+          } catch (_) {}
+        });
+        actions.appendChild(starBtn);
+      }
+
+      // Các nút tinh chỉnh nhanh 1-click (Ngắn hơn / Sâu hơn / Dịch)
+      if ((data.answer || "").trim().length > 40) {
+        [
+          ["✂ Ngắn hơn", "Hãy tóm tắt ngắn gọn hơn câu trả lời vừa rồi trong 3-5 ý chính."],
+          ["🔎 Sâu hơn", "Hãy phân tích chuyên sâu hơn kèm ví dụ thực tế cho câu trả lời vừa rồi."],
+          ["🌐 Dịch", "Hãy dịch câu trả lời vừa rồi sang tiếng Anh (hoặc tiếng Việt nếu đang là tiếng Anh) thật tự nhiên."],
+        ].forEach(([lbl, prompt]) => {
+          const refBtn = document.createElement("button");
+          refBtn.type = "button";
+          refBtn.className = "mini-btn";
+          refBtn.textContent = lbl;
+          refBtn.addEventListener("click", () => { if (!isLoading) submitQuestion(prompt); });
+          actions.appendChild(refBtn);
+        });
+      }
     }
 
     if (data._stopped && data._retryArgs) {
@@ -6333,10 +6849,21 @@
     input.focus();
   });
 
-  // Floating Scroll-to-Bottom Button
+  // Floating Scroll-to-Bottom Button + Reading Progress Bar
+  const readProgressBar = document.getElementById("read-progress-bar");
   function updateScrollBtn() {
-    const farUp = main.scrollHeight - main.scrollTop - main.clientHeight > 220;
+    const scrollable = main.scrollHeight - main.clientHeight;
+    const farUp = scrollable - main.scrollTop > 220;
     scrollBottomBtn.classList.toggle("visible", farUp);
+    if (readProgressBar) {
+      if (scrollable > 120) {
+        const pct = Math.max(0, Math.min(100, (main.scrollTop / scrollable) * 100));
+        readProgressBar.style.width = pct.toFixed(1) + "%";
+        readProgressBar.classList.add("visible");
+      } else {
+        readProgressBar.classList.remove("visible");
+      }
+    }
   }
   main.addEventListener("scroll", updateScrollBtn, { passive: true });
   scrollBottomBtn.addEventListener("click", () => {
@@ -6794,6 +7321,497 @@
     syncMascotTransform(now);
     syncMascotItemTransform(now);
   })(performance.now());
+
+  // --- Real-Time Earth Clock + Focus Pomodoro Timer ---
+  (function initEarthClock() {
+    const handH = document.getElementById("earth-hand-hour");
+    const handM = document.getElementById("earth-hand-min");
+    const handS = document.getElementById("earth-hand-sec");
+    const timeEl = document.getElementById("earth-clock-time");
+    const dateEl = document.getElementById("earth-clock-date");
+    const nightEl = document.getElementById("earth-night-shadow");
+    const pomoBtn = document.getElementById("earth-pomo-btn");
+    if (!handH || !handM || !handS) return;
+
+    const daysVi = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+    const pad2 = (n) => String(n).padStart(2, "0");
+
+    let pomoRunning = false;
+    let pomoRemaining = 25 * 60;
+    let pomoLastTick = 0;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14);
+          osc.stop(ctx.currentTime + i * 0.14 + 0.6);
+        });
+      } catch (_) {}
+    }
+
+    function updatePomoBtn() {
+      if (!pomoBtn) return;
+      const mm = pad2(Math.floor(pomoRemaining / 60));
+      const ss = pad2(pomoRemaining % 60);
+      pomoBtn.classList.toggle("running", pomoRunning);
+      if (pomoRunning) {
+        pomoBtn.textContent = `⏸ ${mm}:${ss}`;
+      } else if (pomoRemaining < 25 * 60) {
+        pomoBtn.textContent = `▶ ${mm}:${ss}`;
+      } else {
+        pomoBtn.textContent = "⏱ 25p";
+      }
+    }
+
+    if (pomoBtn) {
+      pomoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        pomoRunning = !pomoRunning;
+        pomoLastTick = Date.now();
+        updatePomoBtn();
+        showToast(pomoRunning ? "⏱ Bắt đầu phiên tập trung 25 phút!" : "⏸ Đã tạm dừng đồng hồ tập trung");
+      });
+      pomoBtn.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        pomoRunning = false;
+        pomoRemaining = 25 * 60;
+        updatePomoBtn();
+        showToast("↺ Đã đặt lại đồng hồ tập trung về 25:00");
+      });
+    }
+
+    function tick() {
+      if (pomoRunning) {
+        const elapsed = Math.floor((Date.now() - pomoLastTick) / 1000);
+        if (elapsed >= 1) {
+          pomoLastTick = Date.now();
+          pomoRemaining = Math.max(0, pomoRemaining - elapsed);
+          updatePomoBtn();
+          if (pomoRemaining === 0) {
+            pomoRunning = false;
+            pomoRemaining = 25 * 60;
+            updatePomoBtn();
+            playChime();
+            showToast("🎉 Hoàn thành phiên tập trung 25 phút! Nghỉ ngơi chút nhé!", "info", 5000);
+          }
+        }
+      }
+      if (document.hidden) return;
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+
+      const hDeg = ((h % 12) + m / 60 + s / 3600) * 30;
+      const mDeg = (m + s / 60) * 6;
+      const sDeg = s * 6;
+
+      handH.setAttribute("transform", `rotate(${hDeg.toFixed(2)} 60 60)`);
+      handM.setAttribute("transform", `rotate(${mDeg.toFixed(2)} 60 60)`);
+      handS.setAttribute("transform", `rotate(${sDeg.toFixed(2)} 60 60)`);
+
+      if (timeEl) timeEl.textContent = `${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+      if (dateEl) dateEl.textContent = `${daysVi[now.getDay()]}, ${pad2(now.getDate())}/${pad2(now.getMonth() + 1)}`;
+      if (nightEl) {
+        const isNight = h < 6 || h >= 18;
+        nightEl.setAttribute("fill-opacity", isNight ? "0.48" : "0.22");
+      }
+    }
+
+    tick();
+    setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  })();
+
+  // --- System Stats & Full JSON Backup ---
+  const statsGridEl = document.getElementById("stats-grid");
+  const healthPillsEl = document.getElementById("health-pills");
+  const statsDbSizeEl = document.getElementById("stats-db-size");
+  const backupBtn = document.getElementById("backup-btn");
+
+  async function loadSystemStats() {
+    if (!statsGridEl) return;
+    try {
+      const res = await fetch("/api/stats");
+      if (!res.ok) return;
+      const d = await res.json();
+      const cards = [
+        [d.sessions, "Cuộc trò chuyện"],
+        [d.messages, "Tin nhắn"],
+        [d.memories, "Ký ức AI"],
+        [d.tasks_open, "Việc chưa xong"],
+        [d.kb_docs, "Tài liệu RAG"],
+        [d.prompts, "Mẫu Prompt"],
+      ];
+      statsGridEl.innerHTML = cards.map(([v, l]) =>
+        `<div class="stat-card"><span class="stat-val">${Number(v || 0)}</span><span class="stat-lbl">${l}</span></div>`
+      ).join("");
+      if (healthPillsEl) {
+        healthPillsEl.innerHTML = `
+          <span class="health-pill ${d.gemini_ready ? "ok" : ""}">● Gemini API ${d.gemini_ready ? "Sẵn sàng" : "Thiếu key"}</span>
+          <span class="health-pill ${d.tavily_ready ? "ok" : ""}">● Tavily Web ${d.tavily_ready ? "Sẵn sàng" : "Thiếu key"}</span>
+        `;
+      }
+      if (statsDbSizeEl) {
+        statsDbSizeEl.textContent = `DB: ${d.db_size_kb || 0} KB • ${d.generated_files || 0} tệp đã tạo`;
+      }
+    } catch (_) {}
+  }
+
+  if (backupBtn) {
+    backupBtn.addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/backup");
+        if (!res.ok) { showToast("Không thể tải sao lưu lúc này.", "warn"); return; }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jarvis_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("💾 Đã tải bản sao lưu JSON toàn bộ dữ liệu!");
+      } catch (_) {
+        showToast("Lỗi kết nối khi sao lưu.", "warn");
+      }
+    });
+  }
+
+  // 1-Click Restore from JSON Backup
+  const restoreBtn = document.getElementById("restore-btn");
+  const restoreFileInput = document.getElementById("restore-file-input");
+  if (restoreBtn && restoreFileInput) {
+    restoreBtn.addEventListener("click", () => restoreFileInput.click());
+    restoreFileInput.addEventListener("change", async () => {
+      const file = restoreFileInput.files && restoreFileInput.files[0];
+      restoreFileInput.value = "";
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const res = await fetch("/api/backup/restore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: text,
+        });
+        const data = await res.json();
+        if (!res.ok) { showToast(data.detail || "File sao lưu không hợp lệ.", "warn", 3800); return; }
+        await fetchSessions();
+        loadMemories();
+        loadTasks();
+        loadSystemStats();
+        showToast(`📥 Đã khôi phục +${data.added_sessions} phiên, +${data.added_memories} ký ức, +${data.added_tasks} việc!`, "info", 4200);
+      } catch (_) {
+        showToast("Không thể đọc file JSON sao lưu.", "warn");
+      }
+    });
+  }
+
+  // 1-Click Theme Presets
+  const THEME_PRESETS = {
+    jarvis:   { theme: "dark",  accent_color: "#006400", bg_color: "#010c03", mascot: "astronaut" },
+    stark:    { theme: "dark",  accent_color: "#b91c1c", bg_color: "#140507", mascot: "ironman" },
+    cosmic:   { theme: "dark",  accent_color: "#0891b2", bg_color: "#020c14", mascot: "doraemon" },
+    gotham:   { theme: "dark",  accent_color: "#6d28d9", bg_color: "#0d0718", mascot: "batman" },
+    daylight: { theme: "light", accent_color: "#0f766e", bg_color: "#eef6f5", mascot: "pikachu" },
+  };
+  document.querySelectorAll("#theme-presets .preset-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = THEME_PRESETS[btn.dataset.preset];
+      if (!p) return;
+      draftAppearance = { ...draftAppearance, ...p };
+      syncAppearanceInputs(draftAppearance);
+      applyAppearance(draftAppearance.theme, draftAppearance.accent_color, draftAppearance.bg_color);
+      renderMascot(draftAppearance.mascot, draftAppearance.mascot_custom_url);
+      showToast(`🎨 Đã xem trước giao diện "${btn.textContent.trim()}" — bấm Lưu cài đặt để giữ lại`);
+    });
+  });
+
+  // Keyboard Shortcuts Cheatsheet Modal
+  const shortcutsBtn = document.getElementById("shortcuts-btn");
+  const shortcutsModal = document.getElementById("shortcuts-modal");
+  const shortcutsClose = document.getElementById("shortcuts-close");
+  if (shortcutsBtn && shortcutsModal) {
+    shortcutsBtn.addEventListener("click", () => shortcutsModal.classList.add("open"));
+    shortcutsClose.addEventListener("click", () => shortcutsModal.classList.remove("open"));
+    shortcutsModal.addEventListener("click", (e) => { if (e.target === shortcutsModal) shortcutsModal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "h") {
+        e.preventDefault();
+        shortcutsModal.classList.add("open");
+      } else if (e.key === "Escape") {
+        shortcutsModal.classList.remove("open");
+      }
+    });
+  }
+
+  // --- Prompt Library Modal ---
+  const promptsBtn = document.getElementById("prompts-btn");
+  const promptsModal = document.getElementById("prompts-modal");
+  const promptsClose = document.getElementById("prompts-close");
+  const promptsListEl = document.getElementById("prompts-list");
+  const promptNewTitle = document.getElementById("prompt-new-title");
+  const promptNewCat = document.getElementById("prompt-new-cat");
+  const promptNewContent = document.getElementById("prompt-new-content");
+  const promptAddBtn = document.getElementById("prompt-add-btn");
+
+  async function loadPrompts() {
+    if (!promptsListEl) return;
+    try {
+      const res = await fetch("/api/prompts");
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = Array.isArray(data.prompts) ? data.prompts : [];
+      promptsListEl.innerHTML = "";
+      if (!items.length) {
+        promptsListEl.innerHTML = `<div class="field-hint">Chưa có mẫu prompt nào.</div>`;
+        return;
+      }
+      items.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "prompt-card";
+        card.innerHTML = `
+          <div class="prompt-card-head">
+            <strong style="font-size:13px;">${escapeHtml(p.title)}</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="prompt-cat-tag">${escapeHtml(p.category || "Chung")}</span>
+              <button type="button" class="sess-btn danger" title="Xóa mẫu này">${TRASH_SVG}</button>
+            </div>
+          </div>
+          <div class="prompt-preview">${escapeHtml(p.content)}</div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          input.value = p.content;
+          updateTextarea();
+          promptsModal.classList.remove("open");
+          input.focus();
+          showToast(`⭐ Đã chèn mẫu "${p.title}"`);
+        });
+        const delBtn = card.querySelector("button");
+        delBtn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          try {
+            const r = await fetch(`/api/prompts/${p.id}`, { method: "DELETE" });
+            if (r.ok) loadPrompts();
+          } catch (_) {}
+        });
+        promptsListEl.appendChild(card);
+      });
+    } catch (_) {}
+  }
+
+  if (promptsBtn && promptsModal) {
+    promptsBtn.addEventListener("click", () => {
+      loadPrompts();
+      promptsModal.classList.add("open");
+    });
+    promptsClose.addEventListener("click", () => promptsModal.classList.remove("open"));
+    promptsModal.addEventListener("click", (e) => { if (e.target === promptsModal) promptsModal.classList.remove("open"); });
+    promptAddBtn.addEventListener("click", async () => {
+      const title = promptNewTitle.value.trim();
+      const category = promptNewCat.value.trim() || "Tùy chỉnh";
+      const content = promptNewContent.value.trim();
+      if (!title || !content) { showToast("Hãy nhập đủ tên và nội dung prompt.", "warn"); return; }
+      try {
+        const r = await fetch("/api/prompts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, category, content }),
+        });
+        if (r.ok) {
+          promptNewTitle.value = "";
+          promptNewContent.value = "";
+          loadPrompts();
+          showToast("⭐ Đã lưu mẫu prompt mới!");
+        }
+      } catch (_) {}
+    });
+  }
+
+  // --- Global Full-Text Search Modal (Ctrl+Shift+F) ---
+  const globalSearchBtn = document.getElementById("global-search-btn");
+  const searchModal = document.getElementById("search-modal");
+  const searchClose = document.getElementById("search-close");
+  const globalSearchInput = document.getElementById("global-search-input");
+  const globalSearchResults = document.getElementById("global-search-results");
+  let searchDebounce = null;
+
+  function highlightTerm(text, term) {
+    const safe = escapeHtml(text || "");
+    if (!term) return safe;
+    const esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(`(${esc})`, "ig"), "<mark>$1</mark>");
+  }
+
+  async function runGlobalSearch(q) {
+    if (!globalSearchResults) return;
+    const clean = (q || "").trim();
+    if (clean.length < 2) {
+      globalSearchResults.innerHTML = `<div class="field-hint">Nhập ít nhất 2 ký tự để tìm kiếm tức thì trên toàn bộ lịch sử SQLite.</div>`;
+      return;
+    }
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(clean)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const hits = Array.isArray(data.results) ? data.results : [];
+      globalSearchResults.innerHTML = "";
+      if (!hits.length) {
+        globalSearchResults.innerHTML = `<div class="field-hint">Không tìm thấy tin nhắn nào chứa "${escapeHtml(clean)}".</div>`;
+        return;
+      }
+      hits.forEach(h => {
+        const card = document.createElement("div");
+        card.className = "search-hit";
+        card.innerHTML = `
+          <div class="search-hit-head">
+            <strong style="font-size:13px;">${escapeHtml(h.session_title || "Cuộc trò chuyện")}</strong>
+            <span class="prompt-cat-tag">${h.role === "user" ? "Bạn" : "J.A.R.V.I.S"}</span>
+          </div>
+          <div class="search-snippet">${highlightTerm(h.snippet, clean)}</div>
+        `;
+        card.addEventListener("click", () => {
+          searchModal.classList.remove("open");
+          openSession(h.session_id);
+        });
+        globalSearchResults.appendChild(card);
+      });
+    } catch (_) {}
+  }
+
+  if (globalSearchBtn && searchModal) {
+    const tabAll = document.getElementById("tab-search-all");
+    const tabStarred = document.getElementById("tab-search-starred");
+    let searchMode = "all";
+
+    async function loadStarredTab() {
+      globalSearchResults.innerHTML = `<div class="field-hint">Đang tải tin nhắn đã lưu...</div>`;
+      try {
+        const res = await fetch("/api/starred");
+        if (!res.ok) return;
+        const data = await res.json();
+        const items = Array.isArray(data.starred) ? data.starred : [];
+        globalSearchResults.innerHTML = "";
+        if (!items.length) {
+          globalSearchResults.innerHTML = `<div class="field-hint">Chưa có tin nhắn nào được đánh dấu. Hãy bấm nút "☆ Lưu" dưới câu trả lời hay để lưu lại!</div>`;
+          return;
+        }
+        items.forEach(h => {
+          const card = document.createElement("div");
+          card.className = "search-hit";
+          card.innerHTML = `
+            <div class="search-hit-head">
+              <strong style="font-size:13px;">★ ${escapeHtml(h.session_title || "Cuộc trò chuyện")}</strong>
+              <span class="prompt-cat-tag">${escapeHtml(formatRelativeTime(h.created_at))}</span>
+            </div>
+            <div class="search-snippet">${escapeHtml(h.snippet)}</div>
+          `;
+          card.addEventListener("click", () => {
+            searchModal.classList.remove("open");
+            openSession(h.session_id);
+          });
+          globalSearchResults.appendChild(card);
+        });
+      } catch (_) {}
+    }
+
+    function setSearchTab(mode) {
+      searchMode = mode;
+      if (tabAll) tabAll.classList.toggle("active", mode === "all");
+      if (tabStarred) tabStarred.classList.toggle("active", mode === "starred");
+      globalSearchInput.style.display = mode === "all" ? "" : "none";
+      if (mode === "starred") loadStarredTab();
+      else runGlobalSearch(globalSearchInput.value);
+    }
+
+    if (tabAll) tabAll.addEventListener("click", () => setSearchTab("all"));
+    if (tabStarred) tabStarred.addEventListener("click", () => setSearchTab("starred"));
+
+    const openSearch = () => {
+      searchModal.classList.add("open");
+      setSearchTab(searchMode);
+      if (searchMode === "all") setTimeout(() => { globalSearchInput.focus(); globalSearchInput.select(); }, 40);
+    };
+    globalSearchBtn.addEventListener("click", openSearch);
+    searchClose.addEventListener("click", () => searchModal.classList.remove("open"));
+    searchModal.addEventListener("click", (e) => { if (e.target === searchModal) searchModal.classList.remove("open"); });
+    globalSearchInput.addEventListener("input", () => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => runGlobalSearch(globalSearchInput.value), 180);
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        setSearchTab("all");
+        openSearch();
+      } else if (e.key === "Escape") {
+        promptsModal && promptsModal.classList.remove("open");
+        searchModal.classList.remove("open");
+      }
+    });
+  }
+
+  // --- Lazy Interactive Mermaid Diagram Renderer ---
+  let mermaidLoadPromise = null;
+  function ensureMermaidLoaded() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (mermaidLoadPromise) return mermaidLoadPromise;
+    mermaidLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js";
+      s.onload = () => {
+        try {
+          window.mermaid.initialize({
+            startOnLoad: false,
+            theme: document.documentElement.getAttribute("data-theme") === "light" ? "default" : "dark",
+            securityLevel: "strict",
+          });
+          resolve(window.mermaid);
+        } catch (err) { reject(err); }
+      };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return mermaidLoadPromise;
+  }
+
+  async function renderMermaidBlocks(container, codeBlocks) {
+    if (!container || !Array.isArray(codeBlocks)) return;
+    const mermaidIndices = codeBlocks
+      .map((b, i) => ((b.lang || "").toLowerCase() === "mermaid" ? i : -1))
+      .filter(i => i >= 0);
+    if (!mermaidIndices.length) return;
+    try {
+      const mmd = await ensureMermaidLoaded();
+      for (const idx of mermaidIndices) {
+        const code = (codeBlocks[idx].code || "").trim();
+        if (!code) continue;
+        const copyBtn = container.querySelector(`.code-copy-btn[data-code-idx="${idx}"]`);
+        const codeWrap = copyBtn ? copyBtn.closest(".code-block") : null;
+        if (!codeWrap) continue;
+        try {
+          const uid = "mmd_" + Math.random().toString(36).slice(2, 9);
+          const { svg } = await mmd.render(uid, code);
+          const wrap = document.createElement("div");
+          wrap.className = "mermaid-wrap";
+          wrap.innerHTML = svg;
+          codeWrap.parentNode.insertBefore(wrap, codeWrap);
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
 
   // --- PWA Registration & Install Prompt ---
   const installBtn = document.getElementById("install-btn");

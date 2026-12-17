@@ -139,15 +139,45 @@ def init_db() -> None:
                 content TEXT NOT NULL,
                 meta_json TEXT NOT NULL DEFAULT '{}',
                 created_at TEXT NOT NULL,
+                starred INTEGER NOT NULL DEFAULT 0,
                 FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE CASCADE
             )
             """
         )
+        mcols = {r[1] for r in conn.execute("PRAGMA table_info(messages)").fetchall()}
+        if "starred" not in mcols:
+            conn.execute("ALTER TABLE messages ADD COLUMN starred INTEGER NOT NULL DEFAULT 0")
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_messages_session ON messages(session_id, id)"
         )
         conn.execute("CREATE INDEX IF NOT EXISTS idx_messages_session_id ON messages(session_id, id)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_pin_upd ON sessions(pinned DESC, updated_at DESC)")
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS prompts (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                category TEXT NOT NULL DEFAULT 'Chung',
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        p_cnt = conn.execute("SELECT COUNT(*) FROM prompts").fetchone()[0]
+        if p_cnt == 0:
+            now_iso = datetime.now().isoformat(timespec="seconds")
+            default_prompts = [
+                ("Tóm tắt & rút ý chính", "Học tập", "Hãy tóm tắt ngắn gọn văn bản sau thành 5 gạch đầu dòng quan trọng nhất và nêu 1 kết luận cốt lõi:\n\n"),
+                ("Dịch Việt ↔ Anh tự nhiên", "Ngôn ngữ", "Hãy dịch đoạn văn sau sang tiếng Anh (hoặc tiếng Việt nếu đầu vào là tiếng Anh) thật tự nhiên, mượt mà, giữ đúng sắc thái chuyên nghiệp:\n\n"),
+                ("Review & tối ưu code", "Lập trình", "Hãy review đoạn code dưới đây: chỉ ra bug tiềm ẩn, điểm yếu hiệu năng/bảo mật và đề xuất phiên bản tối ưu hơn kèm giải thích ngắn gọn:\n\n```\n\n```"),
+                ("Vẽ sơ đồ quy trình (Mermaid)", "Sơ đồ", "Hãy vẽ một sơ đồ trực quan bằng cú pháp ```mermaid (flowchart TD) minh họa rõ từng bước của quy trình sau:\n\n"),
+                ("Lập kế hoạch hành động", "Công việc", "Hãy lập kế hoạch chi tiết theo từng tuần kèm mốc hoàn thành (milestone) và ưu tiên P0/P1 cho mục tiêu sau:\n\n"),
+                ("Giải thích dễ hiểu (ELI5)", "Học tập", "Hãy giải thích khái niệm sau thật dễ hiểu như cho người mới bắt đầu, dùng ví dụ thực tế gần gũi và tránh thuật ngữ khó hiểu:\n\n"),
+            ]
+            conn.executemany(
+                "INSERT INTO prompts (title, category, content, created_at) VALUES (?, ?, ?, ?)",
+                [(t, c, body, now_iso) for t, c, body in default_prompts],
+            )
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS settings (
@@ -266,6 +296,7 @@ def db_get_settings() -> dict:
         "bg_color": "#010c03",
         "mascot": "astronaut",
         "mascot_custom_url": "",
+        "font_size": "md",
     }
     with get_db() as conn:
         rows = conn.execute("SELECT key, value FROM settings").fetchall()
@@ -285,6 +316,8 @@ def db_get_settings() -> dict:
         defaults["mascot"] = "astronaut"
     if not isinstance(defaults["mascot_custom_url"], str) or not defaults["mascot_custom_url"].startswith("data:image/"):
         defaults["mascot_custom_url"] = ""
+    if defaults["font_size"] not in ("sm", "md", "lg"):
+        defaults["font_size"] = "md"
     return defaults
 
 
@@ -310,6 +343,8 @@ def db_save_settings(data: dict) -> dict:
         val = data["mascot_custom_url"].strip()
         if val == "" or (val.startswith("data:image/") and len(val) <= 600_000):
             current["mascot_custom_url"] = val
+    if "font_size" in data and data["font_size"] in ("sm", "md", "lg"):
+        current["font_size"] = data["font_size"]
 
     with get_db() as conn:
         for k, v in current.items():
@@ -665,7 +700,7 @@ def db_get_session(session_id: str) -> dict | None:
         if not srow:
             return None
         mrows = conn.execute(
-            "SELECT id, role, content, meta_json, created_at FROM messages WHERE session_id = ? ORDER BY id ASC",
+            "SELECT id, role, content, meta_json, created_at, starred FROM messages WHERE session_id = ? ORDER BY id ASC",
             (session_id,),
         ).fetchall()
     messages = []
@@ -680,6 +715,7 @@ def db_get_session(session_id: str) -> dict | None:
                 "role": m["role"],
                 "content": m["content"],
                 "created_at": m["created_at"],
+                "starred": bool(m["starred"]),
                 **meta,
             }
         )
@@ -754,6 +790,13 @@ class SettingsRequest(BaseModel):
     bg_color: str | None = None
     mascot: str | None = None
     mascot_custom_url: str | None = None
+    font_size: str | None = None
+
+
+class PromptRequest(BaseModel):
+    title: str = Field(..., min_length=1, max_length=80)
+    category: str = Field(default="Tùy chỉnh", max_length=30)
+    content: str = Field(..., min_length=1, max_length=2000)
 
 
 class RenameSessionRequest(BaseModel):
@@ -1515,6 +1558,264 @@ def remove_kb(doc_id: int):
     if not db_delete_kb_doc(doc_id):
         raise HTTPException(status_code=404, detail="Không tìm thấy tài liệu.")
     return {"ok": True}
+
+
+# --- Saved Prompt Library Endpoints ---
+@app.get("/api/prompts")
+def list_prompts():
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT id, title, category, content, created_at FROM prompts ORDER BY id DESC"
+        ).fetchall()
+    return {"prompts": [dict(r) for r in rows]}
+
+
+@app.post("/api/prompts")
+def create_prompt(req: PromptRequest):
+    title = req.title.strip()[:80]
+    cat = (req.category or "Tùy chỉnh").strip()[:30] or "Tùy chỉnh"
+    content = req.content.strip()[:2000]
+    if not title or not content:
+        raise HTTPException(status_code=400, detail="Tiêu đề và nội dung prompt không được trống.")
+    now = datetime.now().isoformat(timespec="seconds")
+    with get_db() as conn:
+        cur = conn.execute(
+            "INSERT INTO prompts (title, category, content, created_at) VALUES (?, ?, ?, ?)",
+            (title, cat, content, now),
+        )
+        pid = cur.lastrowid
+    return {"prompt": {"id": pid, "title": title, "category": cat, "content": content, "created_at": now}}
+
+
+@app.delete("/api/prompts/{prompt_id}")
+def delete_prompt(prompt_id: int):
+    with get_db() as conn:
+        cur = conn.execute("DELETE FROM prompts WHERE id = ?", (prompt_id,))
+        if cur.rowcount == 0:
+            raise HTTPException(status_code=404, detail="Không tìm thấy mẫu prompt.")
+    return {"ok": True}
+
+
+# --- Full-Text Message Search ---
+@app.get("/api/search")
+def search_messages(q: str = ""):
+    term = (q or "").strip()
+    if len(term) < 2:
+        return {"query": term, "results": []}
+    like_pat = f"%{term}%"
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT m.id, m.session_id, s.title AS session_title, m.role, m.content, m.created_at
+            FROM messages m
+            JOIN sessions s ON s.id = m.session_id
+            WHERE m.content LIKE ? OR s.title LIKE ?
+            ORDER BY m.id DESC
+            LIMIT 30
+            """,
+            (like_pat, like_pat),
+        ).fetchall()
+    results = []
+    low_term = term.lower()
+    for r in rows:
+        txt = r["content"] or ""
+        idx = txt.lower().find(low_term)
+        if idx != -1:
+            start = max(0, idx - 60)
+            end = min(len(txt), idx + len(term) + 110)
+            snippet = ("..." if start > 0 else "") + txt[start:end].replace("\n", " ") + ("..." if end < len(txt) else "")
+        else:
+            snippet = txt[:160].replace("\n", " ") + ("..." if len(txt) > 160 else "")
+        results.append({
+            "id": r["id"],
+            "session_id": r["session_id"],
+            "session_title": r["session_title"],
+            "role": r["role"],
+            "snippet": snippet,
+            "created_at": r["created_at"],
+        })
+    return {"query": term, "results": results}
+
+
+# --- System Stats & Full JSON Backup ---
+@app.get("/api/stats")
+def get_system_stats():
+    with get_db() as conn:
+        sessions_cnt = conn.execute("SELECT COUNT(*) FROM sessions").fetchone()[0]
+        messages_cnt = conn.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+        memories_cnt = conn.execute("SELECT COUNT(*) FROM memories").fetchone()[0]
+        tasks_open = conn.execute("SELECT COUNT(*) FROM tasks WHERE done = 0").fetchone()[0]
+        tasks_done = conn.execute("SELECT COUNT(*) FROM tasks WHERE done = 1").fetchone()[0]
+        kb_cnt = conn.execute("SELECT COUNT(*) FROM kb_docs").fetchone()[0]
+        prompts_cnt = conn.execute("SELECT COUNT(*) FROM prompts").fetchone()[0]
+    db_size_kb = round(DB_PATH.stat().st_size / 1024, 1) if DB_PATH.exists() else 0.0
+    gen_files = len(list(GENERATED_DIR.glob("*"))) if GENERATED_DIR.exists() else 0
+    settings = db_get_settings()
+    return {
+        "sessions": sessions_cnt,
+        "messages": messages_cnt,
+        "memories": memories_cnt,
+        "tasks_open": tasks_open,
+        "tasks_done": tasks_done,
+        "kb_docs": kb_cnt,
+        "prompts": prompts_cnt,
+        "generated_files": gen_files,
+        "db_size_kb": db_size_kb,
+        "gemini_ready": bool(GEMINI_API_KEY),
+        "tavily_ready": bool(TAVILY_API_KEY),
+        "active_model": settings.get("model", MODEL),
+    }
+
+
+@app.get("/api/backup")
+def export_full_backup():
+    """Xuất bản sao lưu JSON toàn bộ lịch sử trò chuyện, ký ức, việc cần làm & mẫu prompt."""
+    with get_db() as conn:
+        sessions_rows = [dict(r) for r in conn.execute("SELECT * FROM sessions ORDER BY updated_at DESC").fetchall()]
+        messages_rows = [dict(r) for r in conn.execute("SELECT * FROM messages ORDER BY id ASC").fetchall()]
+        memories_rows = [dict(r) for r in conn.execute("SELECT * FROM memories ORDER BY id DESC").fetchall()]
+        tasks_rows = [dict(r) for r in conn.execute("SELECT * FROM tasks ORDER BY id DESC").fetchall()]
+        prompts_rows = [dict(r) for r in conn.execute("SELECT * FROM prompts ORDER BY id DESC").fetchall()]
+    payload = {
+        "app": "J.A.R.V.I.S",
+        "exported_at": datetime.now().isoformat(timespec="seconds"),
+        "settings": db_get_settings(),
+        "sessions": sessions_rows,
+        "messages": messages_rows,
+        "memories": memories_rows,
+        "tasks": tasks_rows,
+        "prompts": prompts_rows,
+    }
+    raw_bytes = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+    fname = f"jarvis_backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
+    return StreamingResponse(
+        iter([raw_bytes]),
+        media_type="application/json; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+@app.post("/api/backup/restore")
+async def restore_full_backup(request: Request):
+    """Khôi phục an toàn (gộp thêm, không xóa dữ liệu hiện có) từ bản sao lưu JSON."""
+    try:
+        payload = await request.json()
+    except Exception:
+        raise HTTPException(status_code=400, detail="File sao lưu JSON không hợp lệ.")
+    if not isinstance(payload, dict) or payload.get("app") != "J.A.R.V.I.S":
+        raise HTTPException(status_code=400, detail="Đây không phải file sao lưu hợp lệ của J.A.R.V.I.S.")
+
+    added_sessions = 0
+    added_messages = 0
+    added_memories = 0
+    added_tasks = 0
+    with get_db() as conn:
+        existing_sids = {r[0] for r in conn.execute("SELECT id FROM sessions").fetchall()}
+        for s in payload.get("sessions") or []:
+            sid = str(s.get("id") or "").strip()
+            if not sid or sid in existing_sids:
+                continue
+            conn.execute(
+                "INSERT INTO sessions (id, title, created_at, updated_at, pinned) VALUES (?, ?, ?, ?, ?)",
+                (
+                    sid,
+                    str(s.get("title") or "Cuộc trò chuyện")[:100],
+                    str(s.get("created_at") or now_iso()),
+                    str(s.get("updated_at") or now_iso()),
+                    1 if s.get("pinned") else 0,
+                ),
+            )
+            existing_sids.add(sid)
+            added_sessions += 1
+
+        new_sids_for_msgs = set()
+        for m in payload.get("messages") or []:
+            sid = str(m.get("session_id") or "").strip()
+            if not sid or sid not in existing_sids:
+                continue
+            # Chỉ thêm tin nhắn cho session chưa có tin nhắn nào để tránh nhân đôi
+            if sid not in new_sids_for_msgs:
+                cnt = conn.execute("SELECT COUNT(*) FROM messages WHERE session_id = ?", (sid,)).fetchone()[0]
+                if cnt == 0:
+                    new_sids_for_msgs.add(sid)
+                else:
+                    continue
+            conn.execute(
+                "INSERT INTO messages (session_id, role, content, meta_json, created_at, starred) VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    sid,
+                    str(m.get("role") or "user"),
+                    str(m.get("content") or ""),
+                    str(m.get("meta_json") or "{}"),
+                    str(m.get("created_at") or now_iso()),
+                    1 if m.get("starred") else 0,
+                ),
+            )
+            added_messages += 1
+
+        existing_mems = {r[0].lower() for r in conn.execute("SELECT content FROM memories").fetchall()}
+        for mem in payload.get("memories") or []:
+            c = str(mem.get("content") or "").strip()[:400]
+            if c and c.lower() not in existing_mems:
+                conn.execute("INSERT INTO memories (content, created_at) VALUES (?, ?)", (c, str(mem.get("created_at") or now_iso())))
+                existing_mems.add(c.lower())
+                added_memories += 1
+
+        existing_tasks = {r[0].lower() for r in conn.execute("SELECT title FROM tasks").fetchall()}
+        for t in payload.get("tasks") or []:
+            title = str(t.get("title") or "").strip()[:240]
+            if title and title.lower() not in existing_tasks:
+                conn.execute("INSERT INTO tasks (title, done, created_at) VALUES (?, ?, ?)", (title, 1 if t.get("done") else 0, str(t.get("created_at") or now_iso())))
+                existing_tasks.add(title.lower())
+                added_tasks += 1
+
+    return {
+        "ok": True,
+        "added_sessions": added_sessions,
+        "added_messages": added_messages,
+        "added_memories": added_memories,
+        "added_tasks": added_tasks,
+    }
+
+
+# --- Message Bookmarks (Starred Messages) ---
+@app.patch("/api/messages/{message_id}/star")
+def toggle_star_message(message_id: int):
+    with get_db() as conn:
+        row = conn.execute("SELECT id, starred FROM messages WHERE id = ?", (message_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Không tìm thấy tin nhắn.")
+        new_val = 0 if row["starred"] else 1
+        conn.execute("UPDATE messages SET starred = ? WHERE id = ?", (new_val, message_id))
+    return {"id": message_id, "starred": bool(new_val)}
+
+
+@app.get("/api/starred")
+def list_starred_messages():
+    with get_db() as conn:
+        rows = conn.execute(
+            """
+            SELECT m.id, m.session_id, s.title AS session_title, m.role, m.content, m.created_at
+            FROM messages m
+            JOIN sessions s ON s.id = m.session_id
+            WHERE m.starred = 1
+            ORDER BY m.id DESC
+            LIMIT 50
+            """
+        ).fetchall()
+    items = []
+    for r in rows:
+        txt = (r["content"] or "").strip()
+        snippet = txt[:220].replace("\n", " ") + ("..." if len(txt) > 220 else "")
+        items.append({
+            "id": r["id"],
+            "session_id": r["session_id"],
+            "session_title": r["session_title"],
+            "role": r["role"],
+            "snippet": snippet,
+            "created_at": r["created_at"],
+        })
+    return {"starred": items}
 
 
 # --- Session Management Endpoints ---
